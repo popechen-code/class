@@ -359,17 +359,23 @@ async function doLogin(){
   const err = document.getElementById('loginErr');
   if(!sid || !pw){ err.textContent='请填写学号和密码'; return; }
   err.textContent='登录中…';
-  const { data, error } = await db.auth.signInWithPassword({ email: sid+'@class.local', password: pw });
-  if(error){ err.textContent='登录失败：'+(error.message||'学号或密码不正确'); return; }
+  const { data: m, error } = await db
+    .from('members')
+    .select('*')
+    .eq('student_id', sid)
+    .eq('password', pw)
+    .maybeSingle();
+  if(error){
+    console.error('登录错误:', error);
+    err.textContent='登录失败：'+(error.message||'请稍后重试');
+    return;
+  }
+  if(!m){ err.textContent='学号或密码错误'; return; }
   err.textContent='';
-  enterApp(data.user);
+  enterApp(m);
 }
-async function enterApp(user){
-  if(!user){ const { data } = await db.auth.getUser(); user = data.user; }
-  if(!user) return;
-  myId = user.email.split('@')[0];
-  const { data: m, error } = await db.from('members').select('*').eq('student_id', myId).single();
-  if(error || !m){ document.getElementById('loginErr').textContent='账号未绑定成员，请联系班长'; return; }
+async function enterApp(m){
+  myId = m.student_id;
   currentUser = { no: myId, name: m.name };
   myName = m.name; myRole = m.role;
   isLeader = myRole==='leader';
@@ -380,7 +386,6 @@ async function enterApp(user){
   refreshAdminViews();
 }
 async function logout(){
-  await db.auth.signOut();
   currentUser=null; myRole=''; isLeader=isParty=isCommittee=false;
   refreshAdminViews();
   openLogin(true);
