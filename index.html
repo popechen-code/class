@@ -345,7 +345,7 @@ const defaultSlides = [
 
 /* 运行时状态 */
 let currentUser=null, myRole='', myName='', myId='';
-let isLeader=false, isParty=false, isCommittee=false;
+let isLeader=true, isParty=true, isCommittee=true;
 let albumPhotos=[], notices=[], draws=[], roster=[], curSlide=0, carTimer=null;
 
 function escapeHtml(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
