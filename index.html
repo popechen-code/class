@@ -632,11 +632,11 @@ function refreshAdminViews(){
 
 /* ================= 初始化 ================= */
 async function init(){
-  const { data:{ session } } = await db.auth.getSession();
-  if(session){ await enterApp(session.user); }
-  else { openLogin(true); renderCommittee(); renderNotice(); renderCarousel(); renderLotteryAdmin(); renderDrawLog(); document.getElementById('noticeList').innerHTML='<div class="empty">登录后加载</div>'; document.getElementById('homeNoticeList').innerHTML='<div class="empty">登录后可查看</div>'; }
-  db.auth.onAuthStateChange((event)=>{ if(event==='SIGNED_OUT'){ currentUser=null; isLeader=isParty=isCommittee=false; updateWelcome(); renderCarousel(); renderNotice(); renderLotteryAdmin(); openLogin(true);} });
+  openLogin(true);
+  renderCommittee(); renderCarousel(); renderLotteryAdmin(); renderDrawLog();
+  switchView((location.hash||'#home').slice(1));
 }
+init();
 switchView((location.hash||'#home').slice(1));
 init();
 </script>
