@@ -206,6 +206,10 @@ footer{text-align:center;color:var(--text-2);font-size:12px;padding:24px 0;}
       <input type="file" id="albumInput" accept="image/*" multiple style="display:none">
     </div>
     <div class="album-hint" id="albumHint">班级相册 · 点右上角「同学登录」进入平台</div>
+    <div class="card">
+    <h3>最新通知</h3>
+    <div id="noticeListHome"></div>
+  </div>
 
     <div class="grid-2">
       <div class="card">
@@ -521,7 +525,7 @@ document.getElementById('editCommitteeBtn').onclick=async ()=>{
 };
 
 /* ================= 通知 ================= */
-async function loadNotices(){ const { data } = await db.from('notices').select('*').order('created_at',{ascending:false}); notices=data||[]; renderNotice(); }
+  async function loadNotices(){ const { data } = await db.from('notices').select('*').order('created_at',{ascending:false}); notices=data||[]; renderNotice(); renderHomeNotice(); }
 function noticeItem(n){
   const isLeague=n.type==='party';
   const canDel=isLeader;
@@ -539,6 +543,15 @@ function renderNotice(){
   document.getElementById('leagueList').innerHTML = sorted.filter(n=>n.type==='party').map(l=>'<div class="entry"><h5>'+escapeHtml(l.title)+'</h5><p>'+escapeHtml(l.content||'')+'</p><div class="meta">'+escapeHtml(l.publisher_name||'')+' · '+fmtTime(l.created_at)+(isLeader?(' <button class="mini-btn del" onclick="delNotice('+l.id+')">删除</button>'):'')+'</div></div>').join('') || '<div class="empty">暂无党团通知</div>';
   renderNoticeAdmin(); renderLeagueAdmin();
 }
+  function renderHomeNotice(){
+       const src=document.getElementById('noticeList');
+       const dst=document.getElementById('homeNoticeList');
+       if(!src||!dst)return;
+       dst.innerHTML=src.innerHTML.replace(/<div class="item-ops">[\s\S]*?<\/div>/g,'');
+       if(!dst.innerHTML.trim()){
+         dst.innerHTML='<p style="color:#999;padding:10px 0">暂无通知</p>';
+       }
+     }
 window.delNotice=async function(id){ if(!isLeader){alert('仅班长可删除');return;} if(!confirm('删除这条通知？'))return; await db.from('notices').delete().eq('id',id); loadNotices(); };
 function formHtml(type){
   return '<div style="display:flex;flex-direction:column;gap:10px;">'
@@ -643,6 +656,21 @@ async function init(){
   switchView((location.hash||'#home').slice(1));
 }
 init();
+function renderHomeNotice(){
+  const src = document.getElementById('noticeList');
+  const dst = document.getElementById('homeNoticeList');
+  if(!src || !dst) return;
+  // 复制通知内容，去掉删除按钮
+  dst.innerHTML = src.innerHTML.replace(/<button[^>]*>[\s]*删除[\s]*<\/button>/g, '');
+  if(!dst.innerHTML.trim()){
+    dst.innerHTML = '<p style="color:#999;padding:10px 0;">暂无通知</p>';
+  }
+}
+
+// 页面加载完执行
+window.addEventListener('load', renderHomeNotice);
+
+
 </script>
 </body>
 </html>
