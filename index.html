@@ -543,15 +543,15 @@ function renderNotice(){
   document.getElementById('leagueList').innerHTML = sorted.filter(n=>n.type==='party').map(l=>'<div class="entry"><h5>'+escapeHtml(l.title)+'</h5><p>'+escapeHtml(l.content||'')+'</p><div class="meta">'+escapeHtml(l.publisher_name||'')+' · '+fmtTime(l.created_at)+(isLeader?(' <button class="mini-btn del" onclick="delNotice('+l.id+')">删除</button>'):'')+'</div></div>').join('') || '<div class="empty">暂无党团通知</div>';
   renderNoticeAdmin(); renderLeagueAdmin();
 }
-  function renderHomeNotice(){
-       const src=document.getElementById('noticeList');
-       const dst=document.getElementById('homeNoticeList');
-       if(!src||!dst)return;
-       dst.innerHTML=src.innerHTML.replace(/<div class="item-ops">[\s\S]*?<\/div>/g,'');
-       if(!dst.innerHTML.trim()){
-         dst.innerHTML='<p style="color:#999;padding:10px 0">暂无通知</p>';
-       }
-     }
+ function renderHomeNotice(){
+  const src=document.getElementById('noticeList');
+  const dst=document.getElementById('homeNoticeList');
+  if(!src||!dst)return;
+  dst.innerHTML=src.innerHTML.replace(/<div class="item-ops">[\s\S]*?<\/div>/g,'');
+  if(!dst.innerHTML.trim()){
+    dst.innerHTML='<p style="color:#999;padding:10px 0">暂无通知</p>';
+  }
+}
 window.delNotice=async function(id){ if(!isLeader){alert('仅班长可删除');return;} if(!confirm('删除这条通知？'))return; await db.from('notices').delete().eq('id',id); loadNotices(); };
 function formHtml(type){
   return '<div style="display:flex;flex-direction:column;gap:10px;">'
