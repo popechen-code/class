@@ -656,16 +656,6 @@ async function init(){
   switchView((location.hash||'#home').slice(1));
 }
 init();
-function renderHomeNotice(){
-  const src = document.getElementById('noticeList');
-  const dst = document.getElementById('homeNoticeList');
-  if(!src || !dst) return;
-  // 复制通知内容，去掉删除按钮
-  dst.innerHTML = src.innerHTML.replace(/<button[^>]*>[\s]*删除[\s]*<\/button>/g, '');
-  if(!dst.innerHTML.trim()){
-    dst.innerHTML = '<p style="color:#999;padding:10px 0;">暂无通知</p>';
-  }
-}
 
 // 页面加载完执行
 window.addEventListener('load', renderHomeNotice);
