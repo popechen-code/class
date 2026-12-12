@@ -632,6 +632,11 @@ function refreshAdminViews(){
 
 /* ================= 初始化 ================= */
 async function init(){
+  if(!window.supabaseReady){
+    await new Promise(resolve=>{
+      document.addEventListener('supabaseReady', resolve, {once:true});
+    });
+  }
   openLogin(true);
   renderCommittee(); renderCarousel(); renderLotteryAdmin(); renderDrawLog();
   await loadNotices();
