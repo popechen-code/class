@@ -4,23 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>26级人工智能3班线上智慧平台</title>
-<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Orbitron:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Orbitron:wght@500;700;900&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-/* ============ 基础 ============ */
 :root{
-  --primary:#4f7bff;
-  --primary-dark:#2f5ce0;
-  --accent:#22d8c6;
-  --bg:#0a1120;
-  --card:rgba(255,255,255,.06);
-  --text:#eef3ff;
-  --text-2:#a9b6cf;
-  --line:rgba(255,255,255,.12);
-  --danger:#ff6b62;
-  --warn:#f0a020;
-  --radius:16px;
-  --glass-border:rgba(255,255,255,.14);
-  --shadow:0 10px 30px rgba(0,0,0,.35);
+  --primary:#4f7bff;--primary-dark:#2f5ce0;--accent:#22d8c6;--bg:#0a1120;
+  --text:#eef3ff;--text-2:#a9b6cf;--line:rgba(255,255,255,.12);--danger:#ff6b62;--warn:#f0a020;
+  --radius:16px;--glass-border:rgba(255,255,255,.14);--shadow:0 10px 30px rgba(0,0,0,.35);
   --tech:"Orbitron","Noto Sans SC","PingFang SC",sans-serif;
 }
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -31,121 +21,43 @@ body{
   background-image:
     linear-gradient(rgba(8,14,26,.80), rgba(8,14,26,.86)),
     radial-gradient(900px 500px at 12% -10%, rgba(79,123,255,.20), transparent 60%),
-    radial-gradient(800px 500px at 105% 100%, rgba(34,216,198,.14), transparent 60%),
-    url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Li0BbAcBiozUY2xD2RdcXkTTngc");
-  background-size:cover, auto, auto, cover;
-  background-position:center, center, center, center;
-  background-attachment:fixed;
-  background-repeat:no-repeat;
-  color:var(--text);
-  min-height:100vh;
+    radial-gradient(800px 500px at 105% 100%, rgba(34,216,198,.14), transparent 60%);
+  background-attachment:fixed;color:var(--text);min-height:100vh;
 }
-/* 液态玻璃通用质感 */
-.glass, .card, .member, .memo-item, .admin-panel, .notice-date, .chip, .lottery-stage, .quick{
+.glass,.card,.member,.admin-panel,.notice-date,.chip,.lottery-stage,.quick{
   background:linear-gradient(135deg, rgba(255,255,255,.10), rgba(255,255,255,.03));
-  backdrop-filter:blur(20px) saturate(140%);
-  -webkit-backdrop-filter:blur(20px) saturate(140%);
-  border:1px solid var(--glass-border);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 10px 30px rgba(0,0,0,.30);
+  backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%);
+  border:1px solid var(--glass-border);box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 10px 30px rgba(0,0,0,.30);
 }
-button{font-family:inherit;cursor:pointer;}
-input,textarea,select{font-family:inherit;}
-a{text-decoration:none;color:inherit;}
-
-/* ============ 顶部 ============ */
-.brand{
-  position:relative;overflow:hidden;
-  background:linear-gradient(120deg,#10265f 0%,#2447d6 55%,#19d3c2 100%);
-  color:#fff;
-  padding:30px 20px 26px;
-  text-align:center;
-}
-.brand::before{
-  content:"";position:absolute;inset:0;
-  background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),
-                   linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);
-  background-size:36px 36px;
-  pointer-events:none;
-}
-.brand h1{
-  position:relative;font-family:var(--tech);
-  font-size:26px;font-weight:900;letter-spacing:3px;
-  text-shadow:0 2px 14px rgba(25,211,194,.35);
-}
-.brand p{
-  position:relative;margin-top:8px;font-family:var(--tech);
-  font-size:12px;letter-spacing:4px;opacity:.85;text-transform:uppercase;
-}
-.admin-switch{
-  position:absolute;right:18px;top:18px;z-index:3;
-  border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);
-  color:#fff;border-radius:10px;padding:7px 14px;font-size:12px;letter-spacing:1px;
-  backdrop-filter:blur(10px);transition:.2s;
-}
+button{font-family:inherit;cursor:pointer;}input,textarea,select{font-family:inherit;}a{text-decoration:none;color:inherit;}
+.brand{position:relative;overflow:hidden;background:linear-gradient(120deg,#10265f 0%,#2447d6 55%,#19d3c2 100%);color:#fff;padding:30px 20px 26px;text-align:center;}
+.brand::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:36px 36px;pointer-events:none;}
+.brand h1{position:relative;font-family:var(--tech);font-size:26px;font-weight:900;letter-spacing:3px;text-shadow:0 2px 14px rgba(25,211,194,.35);}
+.brand p{position:relative;margin-top:8px;font-family:var(--tech);font-size:12px;letter-spacing:4px;opacity:.85;text-transform:uppercase;}
+.admin-switch{position:absolute;right:18px;top:18px;z-index:3;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;border-radius:10px;padding:7px 14px;font-size:12px;letter-spacing:1px;backdrop-filter:blur(10px);transition:.2s;}
 .admin-switch:hover{background:rgba(255,255,255,.24);}
-@media(max-width:560px){
-  .admin-switch{position:static;margin-top:12px;}
-}
-
-nav{
-  position:sticky;top:0;z-index:50;
-  background:rgba(10,17,32,.72);
-  backdrop-filter:blur(18px) saturate(140%);
-  -webkit-backdrop-filter:blur(18px) saturate(140%);
-  border-bottom:1px solid var(--line);
-}
-.nav-inner{
-  max-width:1100px;margin:0 auto;
-  display:flex;flex-wrap:wrap;justify-content:center;gap:4px;
-  padding:8px 12px;
-}
-.nav-inner a{
-  padding:10px 16px;border-radius:10px;font-size:14px;color:var(--text-2);
-  transition:.2s;
-}
+@media(max-width:560px){.admin-switch{position:static;margin-top:12px;}}
+nav{position:sticky;top:0;z-index:50;background:rgba(10,17,32,.72);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border-bottom:1px solid var(--line);}
+.nav-inner{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:8px 12px;}
+.nav-inner a{padding:10px 16px;border-radius:10px;font-size:14px;color:var(--text-2);transition:.2s;}
 .nav-inner a:hover{background:rgba(79,123,255,.18);color:var(--text);}
 .nav-inner a.active{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;font-weight:500;}
-
 .wrap{max-width:1100px;margin:0 auto;padding:24px 16px 60px;}
-
-/* ============ 卡片通用 ============ */
-.card{
-  border-radius:var(--radius);
-  padding:22px;margin-bottom:24px;
-}
-.card-title{
-  font-size:17px;font-weight:700;margin-bottom:16px;
-  display:flex;align-items:center;gap:8px;
-}
+.card{border-radius:var(--radius);padding:22px;margin-bottom:24px;}
+.card-title{font-size:17px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px;}
 .card-title .bar{width:4px;height:18px;border-radius:2px;background:linear-gradient(180deg,var(--primary),var(--accent));display:inline-block;}
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
 @media(max-width:820px){.grid-2{grid-template-columns:1fr;}}
-
-/* ============ 相册轮播 ============ */
-.carousel{
-  position:relative;border-radius:var(--radius);overflow:hidden;
-  box-shadow:var(--shadow);margin-bottom:24px;
-}
+.carousel{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);margin-bottom:24px;}
 .carousel-track{display:flex;transition:transform .5s ease;}
-.slide{
-  min-width:100%;height:320px;position:relative;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
-  color:#fff;
-}
+.slide{min-width:100%;height:320px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;}
 .slide .photo-icon{width:72px;height:72px;opacity:.9;}
 .slide.photo{background-size:cover;background-position:center;}
-.slide.photo::after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(6,12,24,.10),rgba(6,12,24,.72));
-}
+.slide.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,12,24,.10),rgba(6,12,24,.72));}
 .slide .caption,.slide .sub{position:relative;z-index:2;}
 .slide.photo .caption{position:absolute;bottom:44px;left:0;right:0;text-align:center;}
-.slide.photo .sub{position:absolute;bottom:24px;left:0;right:0;text-align:center;}
-.slide .del-photo{
-  position:absolute;top:12px;right:12px;z-index:3;
-  display:none;border:1px solid rgba(255,255,255,.3);background:rgba(229,83,75,.85);
-  color:#fff;border-radius:8px;padding:4px 10px;font-size:12px;
-}
+.slide.photo .sub{position:absolute;bottom:24px;left:0;right:0;text-align:center;z-index:2;}
+.slide .del-photo{position:absolute;top:12px;right:12px;z-index:3;display:none;border:1px solid rgba(255,255,255,.3);background:rgba(229,83,75,.85);color:#fff;border-radius:8px;padding:4px 10px;font-size:12px;}
 .carousel:hover .slide .del-photo{display:block;}
 .slide.s1{background:linear-gradient(135deg,#5b7cfa,#8ea6ff);}
 .slide.s2{background:linear-gradient(135deg,#19b8a6,#6fd9c9);}
@@ -153,90 +65,38 @@ nav{
 .slide.s4{background:linear-gradient(135deg,#8e6cf0,#c3a6ff);}
 .album-tools{position:absolute;top:12px;left:12px;z-index:4;display:none;gap:8px;}
 .carousel.admin .album-tools{display:flex;}
-.album-btn{
-  border:1px solid var(--glass-border);background:rgba(10,17,32,.72);color:#fff;
-  border-radius:9px;padding:6px 12px;font-size:12px;backdrop-filter:blur(10px);
-}
+.album-btn{border:1px solid var(--glass-border);background:rgba(10,17,32,.72);color:#fff;border-radius:9px;padding:6px 12px;font-size:12px;backdrop-filter:blur(10px);}
 .album-btn:hover{background:rgba(79,123,255,.6);}
-.album-tip{
-  position:absolute;top:56px;left:12px;z-index:4;display:none;
-  font-size:12px;color:#fff;background:rgba(10,17,32,.8);border-radius:8px;padding:4px 10px;
-}
+.album-tip{position:absolute;top:56px;left:12px;z-index:4;display:none;font-size:12px;color:#fff;background:rgba(10,17,32,.8);border-radius:8px;padding:4px 10px;}
 .album-hint{font-size:12px;color:var(--text-2);margin:-14px 0 22px;text-align:center;}
-
-/* ============ 登录 ============ */
-.login-mask{
-  position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:20px;
-  background:rgba(4,9,18,.90);backdrop-filter:blur(10px);
-}
+.login-mask{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(4,9,18,.90);backdrop-filter:blur(10px);}
 .login-mask.show{display:flex;}
-.login-card{
-  width:100%;max-width:430px;max-height:calc(100vh - 40px);overflow-y:auto;border-radius:18px;padding:24px;
-  background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.04));
-  border:1px solid var(--glass-border);backdrop-filter:blur(26px) saturate(140%);
-  box-shadow:0 26px 70px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.16);
-}
+.login-card{width:100%;max-width:430px;max-height:calc(100vh - 40px);overflow-y:auto;border-radius:18px;padding:24px;background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.04));border:1px solid var(--glass-border);backdrop-filter:blur(26px) saturate(140%);box-shadow:0 26px 70px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.16);}
 body.locked{overflow:hidden;}
-
-/* ============ 欢迎条 ============ */
 .welcome{max-width:1100px;margin:0 auto;padding:0 16px;display:none;text-align:center;}
 .welcome.show{display:block;}
-.welcome-txt{
-  display:inline-block;margin-top:16px;
-  font-family:var(--tech);font-size:14px;letter-spacing:1.5px;color:var(--text);
-  background:linear-gradient(135deg,rgba(79,123,255,.22),rgba(34,216,198,.12));
-  border:1px solid var(--glass-border);border-radius:11px;
-  padding:9px 18px;backdrop-filter:blur(16px);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.14);
-}
+.welcome-txt{display:inline-block;margin-top:16px;font-family:var(--tech);font-size:14px;letter-spacing:1.5px;color:var(--text);background:linear-gradient(135deg,rgba(79,123,255,.22),rgba(34,216,198,.12));border:1px solid var(--glass-border);border-radius:11px;padding:9px 18px;backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 rgba(255,255,255,.14);}
 .welcome-meta{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap;}
-.welcome-tag{
-  font-size:12px;letter-spacing:1px;color:var(--accent);
-  border:1px solid rgba(34,216,198,.45);border-radius:20px;padding:3px 12px;
-  background:rgba(34,216,198,.10);
-}
-.welcome-tag.tag-monitor{
-  color:#fff;border-color:transparent;
-  background:linear-gradient(135deg,var(--primary),var(--accent));
-}
+.welcome-tag{font-size:12px;letter-spacing:1px;color:var(--accent);border:1px solid rgba(34,216,198,.45);border-radius:20px;padding:3px 12px;background:rgba(34,216,198,.10);}
+.welcome-tag.tag-monitor{color:#fff;border-color:transparent;background:linear-gradient(135deg,var(--primary),var(--accent));}
 .welcome-date{font-family:var(--tech);font-size:12px;color:var(--text-2);letter-spacing:1px;}
 .welcome-sub{display:block;font-size:12px;color:var(--text-2);margin-top:6px;letter-spacing:1px;}
 .login-card h2{font-family:var(--tech);font-size:19px;letter-spacing:2px;margin-bottom:6px;}
 .login-card .sub{font-size:12px;color:var(--text-2);line-height:1.6;margin-bottom:16px;}
-.login-card input{
-  width:100%;padding:12px 14px;border-radius:11px;border:1px solid var(--line);
-  background:rgba(255,255,255,.07);color:var(--text);font-size:15px;letter-spacing:1px;
-}
+.login-card input{width:100%;padding:12px 14px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--text);font-size:15px;letter-spacing:1px;margin-bottom:12px;}
 .login-card input::placeholder{color:#7c8aa5;}
 .login-card input:focus{outline:none;border-color:var(--primary);}
-.login-err{color:var(--danger);font-size:12px;min-height:18px;margin-top:8px;}
+.login-err{color:var(--danger);font-size:12px;min-height:18px;margin-top:4px;}
 .login-actions{display:flex;gap:10px;margin-top:4px;}
 .login-actions .btn{flex:1;padding:11px 0;}
-
-.carousel-btn{
-  position:absolute;top:50%;transform:translateY(-50%);
-  width:38px;height:38px;border-radius:50%;border:1px solid var(--glass-border);
-  background:rgba(255,255,255,.12);color:#fff;font-size:18px;
-  display:flex;align-items:center;justify-content:center;
-  backdrop-filter:blur(10px);
-  box-shadow:0 2px 10px rgba(0,0,0,.25);
-}
-.carousel-btn.prev{left:14px;}
-.carousel-btn.next{right:14px;}
+.carousel-btn{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:1px solid var(--glass-border);background:rgba(255,255,255,.12);color:#fff;font-size:18px;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(10px);box-shadow:0 2px 10px rgba(0,0,0,.25);}
+.carousel-btn.prev{left:14px;}.carousel-btn.next{right:14px;}
 .dots{position:absolute;bottom:14px;left:0;right:0;display:flex;justify-content:center;gap:8px;}
 .dots span{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.55);cursor:pointer;transition:.2s;}
 .dots span.on{background:#fff;width:22px;border-radius:4px;}
-
-/* ============ 通知列表 ============ */
-.notice-item{
-  padding:14px 4px;border-bottom:1px dashed var(--line);
-  display:flex;gap:14px;align-items:flex-start;
-}
+.notice-item{padding:14px 4px;border-bottom:1px dashed var(--line);display:flex;gap:14px;align-items:flex-start;}
 .notice-item:last-child{border-bottom:none;}
-.notice-date{
-  flex-shrink:0;width:58px;text-align:center;
-  color:var(--primary);border-radius:10px;padding:6px 4px;
-}
+.notice-date{flex-shrink:0;width:58px;text-align:center;color:var(--primary);border-radius:10px;padding:6px 4px;}
 .notice-date .d{font-family:var(--tech);font-size:18px;font-weight:700;}
 .notice-date .m{font-size:11px;}
 .notice-body{flex:1;}
@@ -245,127 +105,64 @@ body.locked{overflow:hidden;}
 .notice-tag{display:inline-block;font-size:11px;color:var(--accent);border:1px solid var(--accent);border-radius:6px;padding:1px 6px;margin-left:6px;}
 .notice-tag.tag-league{color:#ff6b6b;border-color:#ff6b6b;background:rgba(255,107,107,.14);}
 .item-ops{display:flex;gap:6px;flex-shrink:0;}
-.mini-btn{
-  border:1px solid var(--line);background:rgba(255,255,255,.06);border-radius:8px;
-  padding:4px 10px;font-size:12px;color:var(--text-2);white-space:nowrap;
-}
-.mini-btn:hover{background:rgba(79,123,255,.18);}
-.mini-btn:hover{border-color:var(--primary);color:var(--primary);}
+.mini-btn{border:1px solid var(--line);background:rgba(255,255,255,.06);border-radius:8px;padding:4px 10px;font-size:12px;color:var(--text-2);white-space:nowrap;}
+.mini-btn:hover{background:rgba(79,123,255,.18);border-color:var(--primary);color:var(--primary);}
 .mini-btn.del:hover{border-color:var(--danger);color:var(--danger);}
 .empty{color:var(--text-2);font-size:13px;text-align:center;padding:24px 0;}
-
-/* ============ 班委一览 ============ */
 .committee-tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;}
 .committee-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
 .committee-grid.mini{grid-template-columns:repeat(2,1fr);gap:12px;}
 @media(max-width:900px){.committee-grid{grid-template-columns:repeat(2,1fr);}}
-@media(max-width:520px){
-  .committee-grid{grid-template-columns:repeat(2,1fr);gap:10px;}
-  .member{padding:12px 8px;}
-  .member .avatar{width:42px;height:42px;font-size:17px;margin-bottom:8px;}
-  .member .name{font-size:14px;}
-  .member .contact{font-size:11px;word-break:break-all;}
-}
-.member{
-  border-radius:14px;
-  padding:18px;text-align:center;transition:.2s;
-}
+@media(max-width:520px){.committee-grid{grid-template-columns:repeat(2,1fr);gap:10px;}.member{padding:12px 8px;}.member .avatar{width:42px;height:42px;font-size:17px;margin-bottom:8px;}.member .name{font-size:14px;}.member .contact{font-size:11px;word-break:break-all;}}
+.member{border-radius:14px;padding:18px;text-align:center;transition:.2s;}
 .member:hover{transform:translateY(-3px);box-shadow:var(--shadow);}
-.member .avatar{
-  width:56px;height:56px;border-radius:50%;margin:0 auto 10px;
-  background:linear-gradient(135deg,#4f6ef7,#19b8a6);
-  color:#fff;font-size:22px;font-weight:700;
-  display:flex;align-items:center;justify-content:center;
-}
+.member .avatar{width:56px;height:56px;border-radius:50%;margin:0 auto 10px;background:linear-gradient(135deg,#4f6ef7,#19b8a6);color:#fff;font-size:22px;font-weight:700;display:flex;align-items:center;justify-content:center;}
 .member .role{font-size:13px;color:var(--primary);font-weight:500;}
 .member .name{font-size:16px;font-weight:700;margin:6px 0 4px;}
 .member .contact{font-size:12px;color:var(--text-2);}
-
-/* ============ 快捷入口 ============ */
 .quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
 @media(max-width:820px){.quick-grid{grid-template-columns:1fr;}}
-.quick{
-  border-radius:14px;padding:20px;color:#fff;display:block;transition:.2s;
-}
+.quick{border-radius:14px;padding:20px;color:#fff;display:block;transition:.2s;}
 .quick:hover{transform:translateY(-3px);}
 .quick h3{font-size:16px;margin-bottom:6px;}
 .quick p{font-size:12px;opacity:.9;}
 .quick.q1{background:linear-gradient(135deg, rgba(79,123,255,.35), rgba(79,123,255,.10));}
 .quick.q2{background:linear-gradient(135deg, rgba(34,216,198,.32), rgba(34,216,198,.08));}
 .quick.q3{background:linear-gradient(135deg, rgba(240,138,93,.32), rgba(247,178,103,.08));}
-
-/* ============ 抽号系统 ============ */
 .lottery-box{text-align:center;padding:10px 0;}
-.lottery-stage{
-  width:220px;height:220px;border-radius:50%;margin:10px auto;
-  display:flex;align-items:center;justify-content:center;
-  border:3px dashed rgba(79,123,255,.45);
-}
-.lottery-num{font-family:var(--tech);font-size:72px;font-weight:900;color:var(--primary);letter-spacing:2px;}
-.lottery-controls{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:18px 0;}
+.lottery-stage{width:260px;min-height:170px;border-radius:22px;margin:10px auto;display:flex;align-items:center;justify-content:center;padding:20px;border:3px dashed rgba(79,123,255,.45);}
+.lottery-num{font-family:var(--tech);font-size:40px;font-weight:900;color:var(--primary);letter-spacing:1px;line-height:1.2;word-break:break-all;}
+.lottery-num.rolling{font-size:52px;}
+.lottery-controls{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:18px 0;align-items:center;}
 .lottery-controls label{font-size:13px;color:var(--text-2);}
-.lottery-controls input{
-  width:80px;padding:8px;border:1px solid var(--line);border-radius:10px;text-align:center;
-  background:rgba(255,255,255,.06);color:var(--text);
-}
-.btn{
-  border:none;border-radius:12px;padding:11px 24px;font-size:15px;font-weight:500;
-  background:var(--primary);color:#fff;transition:.2s;
-}
+.lottery-controls select,.lottery-controls input{width:auto;min-width:90px;padding:8px;border:1px solid var(--line);border-radius:10px;text-align:center;background:rgba(255,255,255,.06);color:var(--text);}
+.lottery-controls select option{background:#0a1120;color:#eef3ff;}
+.btn{border:none;border-radius:12px;padding:11px 24px;font-size:15px;font-weight:500;background:var(--primary);color:#fff;transition:.2s;}
 .btn:hover{background:var(--primary-dark);}
 .btn.ghost{background:rgba(255,255,255,.06);color:var(--primary);border:1px solid var(--primary);}
 .btn:disabled{opacity:.45;cursor:not-allowed;}
 .btn.danger{background:var(--danger);}
-.history-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px;}
-.result-ops{margin-top:14px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;}
-.chip{
-  color:var(--primary);border-radius:20px;padding:6px 14px;font-size:13px;
-  font-family:var(--tech);letter-spacing:1px;
-}
-.admin-panel{
-  margin-top:18px;border:1px dashed var(--line);border-radius:14px;padding:16px;
-}
+.draw-log{text-align:left;margin-top:10px;}
+.draw-row{display:flex;align-items:center;gap:10px;padding:11px 4px;border-bottom:1px dashed var(--line);}
+.draw-row:last-child{border-bottom:none;}
+.draw-row .who{font-weight:700;font-size:15px;}
+.draw-row .who .id{font-family:var(--tech);font-size:11px;color:var(--text-2);font-weight:400;margin-left:6px;}
+.draw-row .info{flex:1;font-size:12px;color:var(--text-2);line-height:1.5;}
+.filter-bar{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap;}
+.filter-bar select{padding:8px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.06);color:var(--text);font-size:13px;min-width:140px;}
+.filter-bar select option{background:#0a1120;color:#eef3ff;}
+.admin-panel{margin-top:18px;border:1px dashed var(--line);border-radius:14px;padding:16px;}
 .admin-panel h4{font-size:14px;margin-bottom:10px;color:var(--text-2);}
-
-/* ============ 备忘录 ============ */
-.memo-form{display:flex;gap:10px;margin-bottom:18px;}
-.memo-form input{
-  flex:1;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:14px;
-  background:rgba(255,255,255,.06);color:var(--text);
-}
-.memo-form input::placeholder,.form-row input::placeholder,.form-row textarea::placeholder{color:#7c8aa5;}
-.memo-list{display:grid;gap:12px;}
-.memo-item{
-  border-radius:14px;padding:14px 16px;
-}
-.memo-item .meta{font-size:12px;color:var(--text-2);margin-top:6px;}
-.memo-item .ops{display:flex;gap:8px;margin-top:8px;}
-.memo-edit textarea{
-  width:100%;min-height:60px;padding:10px;border:1px solid var(--line);border-radius:10px;resize:vertical;
-  background:rgba(255,255,255,.06);color:var(--text);
-}
-
-/* ============ 团支部专区 ============ */
 .league-board{margin-bottom:22px;}
-.league-board h3{font-size:15px;margin-bottom:12px;color:var(--primary);}
 .entry{padding:12px 0;border-bottom:1px dashed var(--line);}
 .entry:last-child{border-bottom:none;}
 .entry h5{font-size:14px;margin-bottom:4px;}
 .entry p{font-size:13px;color:var(--text-2);line-height:1.6;}
 .entry .meta{font-size:12px;color:var(--text-2);margin-top:4px;}
-.form-row{display:flex;flex-direction:column;gap:10px;margin-bottom:14px;}
-.form-row input,.form-row textarea{
-  padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;
-  background:rgba(255,255,255,.06);color:var(--text);
-}
-.form-row textarea{resize:vertical;min-height:64px;}
-
-/* ============ 页脚 ============ */
+.committee-note{white-space:pre-wrap;font-size:14px;color:var(--text);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:16px;min-height:40px;}
+.committee-note.empty-note{color:var(--text-2);}
 footer{text-align:center;color:var(--text-2);font-size:12px;padding:24px 0;}
-
-/* 视图切换 */
-.view{display:none;}
-.view.active{display:block;animation:fade .25s ease;}
+.view{display:none;}.view.active{display:block;animation:fade .25s ease;}
 @keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
 </style>
 </head>
@@ -391,127 +188,113 @@ footer{text-align:center;color:var(--text-2);font-size:12px;padding:24px 0;}
     <a href="#committee" data-view="committee">班委一览</a>
     <a href="#notice" data-view="notice">最新通知</a>
     <a href="#lottery" data-view="lottery">抽号系统</a>
-    <a href="#memo" data-view="memo">班级备忘录</a>
     <a href="#league" data-view="league">党团通知</a>
   </div>
 </nav>
 
 <div class="wrap">
 
-<!-- ================= 首页 ================= -->
-<section class="view active" id="view-home">
-
-  <!-- 班级相册：首页正中间置顶轮播 -->
-  <div class="carousel" id="carousel">
-    <div class="carousel-track" id="carouselTrack"></div>
-    <button class="carousel-btn prev" id="carPrev" aria-label="上一张">‹</button>
-    <button class="carousel-btn next" id="carNext" aria-label="下一张">›</button>
-    <div class="dots" id="carDots"></div>
-    <div class="album-tools">
-      <button class="album-btn" id="albumAdd">＋ 上传照片</button>
-      <button class="album-btn" id="albumClear">清空相册</button>
+  <section class="view active" id="view-home">
+    <div class="carousel" id="carousel">
+      <div class="carousel-track" id="carouselTrack"></div>
+      <button class="carousel-btn prev" id="carPrev" aria-label="上一张">‹</button>
+      <button class="carousel-btn next" id="carNext" aria-label="下一张">›</button>
+      <div class="dots" id="carDots"></div>
+      <div class="album-tools">
+        <button class="album-btn" id="albumAdd">＋ 上传照片</button>
+      </div>
+      <div class="album-tip" id="albumTip"></div>
+      <input type="file" id="albumInput" accept="image/*" multiple style="display:none">
     </div>
-    <div class="album-tip" id="albumTip"></div>
-    <input type="file" id="albumInput" accept="image/*" multiple style="display:none">
-  </div>
-  <div class="album-hint" id="albumHint">班级相册 · 点右上角「同学登录」进入平台</div>
+    <div class="album-hint" id="albumHint">班级相册 · 点右上角「同学登录」进入平台</div>
 
-  <div class="grid-2">
-    <!-- 最新通知 -->
-    <div class="card">
-      <div class="card-title"><span class="bar"></span>最新通知</div>
-      <div id="homeNoticeList"></div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title"><span class="bar"></span>最新通知</div>
+        <div id="homeNoticeList"></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="bar"></span>班委一览</div>
+        <div id="homeCommittee"></div>
+      </div>
     </div>
-    <!-- 班委一览（摘要） -->
+
+    <div class="quick-grid">
+      <a class="quick q1" href="#lottery"><h3>班级抽号系统</h3><p>班长控制 · 随机抽人 · 记录备查</p></a>
+      <a class="quick q2" href="#notice"><h3>班级通知</h3><p>日常通知 · 班委发布 · 全员可查</p></a>
+      <a class="quick q3" href="#league"><h3>党团通知</h3><p>党团公告 · 活动传达 · 要求传达</p></a>
+    </div>
+  </section>
+
+  <section class="view" id="view-committee">
     <div class="card">
       <div class="card-title"><span class="bar"></span>班委一览</div>
-      <div id="homeCommittee"></div>
+      <div class="committee-grid" id="committeeGrid"></div>
+      <div class="card-title" style="margin-top:22px;"><span class="bar"></span>班委联系与说明
+        <button class="mini-btn" id="editCommitteeBtn" style="margin-left:auto;display:none;">编辑</button>
+      </div>
+      <div class="committee-note" id="committeeNote"></div>
     </div>
-  </div>
+  </section>
 
-  <!-- 快捷入口 -->
-  <div class="quick-grid">
-    <a class="quick q1" href="#lottery"><h3>班级抽号系统</h3><p>班长控制 · 随机抽号 · 记录留痕</p></a>
-    <a class="quick q2" href="#memo"><h3>班级备忘录</h3><p>工作备忘 · 自主编辑 · 随时删除</p></a>
-    <a class="quick q3" href="#league"><h3>党团通知</h3><p>党团公告 · 活动传达 · 要求传达</p></a>
-  </div>
-</section>
-
-<!-- ================= 班委一览 ================= -->
-<section class="view" id="view-committee">
-  <div class="card">
-    <div class="card-title"><span class="bar"></span>班委一览</div>
-    <div class="committee-tools" id="committeeTools"></div>
-    <div class="committee-grid" id="committeeGrid"></div>
-  </div>
-</section>
-
-<!-- ================= 最新通知 ================= -->
-<section class="view" id="view-notice">
-  <div class="card">
-    <div class="card-title"><span class="bar"></span>最新通知</div>
-    <div class="admin-panel" id="noticeAdmin"></div>
-    <div id="noticeList"></div>
-  </div>
-</section>
-
-<!-- ================= 抽号系统 ================= -->
-<section class="view" id="view-lottery">
-  <div class="card lottery-box">
-    <div class="card-title" style="justify-content:center;"><span class="bar"></span>班级抽号系统</div>
-    <div class="lottery-stage"><div class="lottery-num" id="lotteryNum">--</div></div>
-    <div class="lottery-controls">
-      <label>起始号 <input type="number" id="lotteryMin" value="1" min="1"></label>
-      <label>结束号 <input type="number" id="lotteryMax" value="45" min="1"></label>
-      <label><input type="checkbox" id="lotteryRepeat"> 允许重复抽取</label>
-      <button class="btn" id="lotteryStart">开始抽号</button>
-      <button class="btn ghost" id="lotteryReset">清空记录</button>
+  <section class="view" id="view-notice">
+    <div class="card">
+      <div class="card-title"><span class="bar"></span>最新通知</div>
+      <div class="admin-panel" id="noticeAdmin"></div>
+      <div id="noticeList"></div>
     </div>
-    <div class="history-chips" id="lotteryHistory"></div>
-    <div class="result-ops" id="resultOps"></div>
-    <div class="admin-panel">
-      <h4>班长控制台（班长账号登录后可用）</h4>
-      <div id="lotteryAdmin"></div>
-    </div>
-  </div>
-</section>
+  </section>
 
-<!-- ================= 备忘录 ================= -->
-<section class="view" id="view-memo">
-  <div class="card">
-    <div class="card-title"><span class="bar"></span>班级备忘录</div>
-    <div class="memo-form">
-      <input type="text" id="memoInput" placeholder="记录一条工作备忘，例如：周五前收齐实践报告…">
-      <button class="btn" id="memoAdd">添加</button>
+  <section class="view" id="view-lottery">
+    <div class="card lottery-box">
+      <div class="card-title" style="justify-content:center;"><span class="bar"></span>班级抽号系统</div>
+      <div class="lottery-stage"><div class="lottery-num" id="lotteryNum">--</div></div>
+      <div class="lottery-controls">
+        <label>范围
+          <select id="lotteryScope">
+            <option value="all">全班</option>
+            <option value="committee">只抽班委</option>
+            <option value="student">只抽普通同学</option>
+          </select>
+        </label>
+        <label>人数 <input type="number" id="lotteryCount" value="1" min="1" max="10"></label>
+        <label><input type="checkbox" id="lotteryExclude"> 排除今日已抽中</label>
+      </div>
+      <div class="lottery-controls">
+        <input type="text" id="lotteryNote" placeholder="备注（如：课堂提问）" style="width:220px;">
+        <button class="btn" id="lotteryStart">开始抽号</button>
+      </div>
+      <div class="admin-panel" id="lotteryAdmin" style="display:none;"></div>
     </div>
-    <div class="memo-list" id="memoList"></div>
-  </div>
-</section>
+    <div class="card">
+      <div class="card-title"><span class="bar"></span>抽取记录</div>
+      <div class="filter-bar">
+        <span style="font-size:13px;color:var(--text-2);">按人员筛选：</span>
+        <select id="drawFilter"><option value="">全部人员</option></select>
+        <span style="font-size:12px;color:var(--text-2);margin-left:auto;">记录永久保留 · 仅可查不可删</span>
+      </div>
+      <div class="draw-log" id="drawLog"></div>
+    </div>
+  </section>
 
-<!-- ================= 党团通知 ================= -->
-<section class="view" id="view-league">
-  <div class="card league-board">
-    <div class="card-title"><span class="bar"></span>党团通知</div>
-    <div class="form-row" id="leagueAdmin">
-      <input type="text" id="leagueTitle" placeholder="通知标题，例如：十二月主题团日活动通知">
-      <textarea id="leagueContent" placeholder="通知内容：时间、地点、参与对象、要求…"></textarea>
-      <button class="btn" id="leagueAdd" style="align-self:flex-start;">发布通知</button>
+  <section class="view" id="view-league">
+    <div class="card league-board">
+      <div class="card-title"><span class="bar"></span>党团通知</div>
+      <div class="admin-panel" id="leagueAdmin"></div>
+      <div id="leagueList"></div>
     </div>
-    <div id="leagueList"></div>
-  </div>
-</section>
+  </section>
 
 </div>
 
 <footer>26级人工智能3班 · 线上智慧平台</footer>
 
-<!-- ================= 登录面板 ================= -->
 <div class="login-mask" id="loginMask">
   <div class="login-card">
     <h2>进入班级平台</h2>
-    <div class="sub">本平台仅限本班同学使用，请输入本人学号登录后进入。</div>
+    <div class="sub">本平台仅限本班同学使用，请输入本人学号与密码登录。</div>
     <input type="text" id="loginNo" placeholder="请输入本人学号" autocomplete="off">
-    <input type="password" id="loginPin" placeholder="请输入密码" autocomplete="off" style="display:none;">
+    <input type="password" id="loginPin" placeholder="密码（学号后6位）" autocomplete="off">
     <div class="login-err" id="loginErr"></div>
     <div class="login-actions">
       <button class="btn" id="loginBtn">登录进入</button>
@@ -521,736 +304,330 @@ footer{text-align:center;color:var(--text-2);font-size:12px;padding:24px 0;}
 </div>
 
 <script>
-/* ==================================================================
- * 数据层：localStorage 持久化，键名前缀 ai3_
- * ================================================================== */
-const LS_KEY = {
-  notice: 'ai3_notice',
-  memo: 'ai3_memo',
-  committee: 'ai3_committee',
-  league: 'ai3_league',
-  album: 'ai3_album',
-  lottery: 'ai3_lottery'
-};
-const MONITOR_NO = '26408030320';   // 班长：陈梓超
-const MONITOR_PIN = '202603';       // 班长登录密码（不在页面展示）
-const CLASS_ROSTER = [
-  { no:'26408030301', name:'吴欣蔓' },
-  { no:'26408030302', name:'丁小涵' },
-  { no:'26408030303', name:'李圆圆' },
-  { no:'26408030304', name:'陈阳' },
-  { no:'26408030305', name:'欧阳汗青' },
-  { no:'26408030306', name:'毛艺蓉' },
-  { no:'26408030307', name:'王施滢' },
-  { no:'26408030308', name:'吕欣欣' },
-  { no:'26408030309', name:'谢美姣' },
-  { no:'26408030310', name:'刘晨曦' },
-  { no:'26408030311', name:'孙佳蓉' },
-  { no:'26408030312', name:'邓茜' },
-  { no:'26408030313', name:'杨瑢' },
-  { no:'26408030314', name:'程若瑶' },
-  { no:'26408030315', name:'郝立鑫' },
-  { no:'26408030316', name:'赵宇伟' },
-  { no:'26408030317', name:'李灿' },
-  { no:'26408030318', name:'毕明军' },
-  { no:'26408030319', name:'廖逸韬' },
-  { no:'26408030320', name:'陈梓超' },
-  { no:'26408030321', name:'张湖川' },
-  { no:'26408030322', name:'周奥' },
-  { no:'26408030323', name:'阳昊宇' },
-  { no:'26408030324', name:'廖昭武' },
-  { no:'26408030325', name:'张俊杰' },
-  { no:'26408030326', name:'黄鑫辉' },
-  { no:'26408030327', name:'张其瑞' },
-  { no:'26408030328', name:'袁沛' },
-  { no:'26408030329', name:'公永清' },
-  { no:'26408030330', name:'王翔宇' },
-  { no:'26408030331', name:'刘伟华' },
-  { no:'26408030332', name:'武思成' },
-  { no:'26408030333', name:'陈际权' },
-  { no:'26408030334', name:'彭涛' },
-  { no:'26408030335', name:'汤涵宇' },
-  { no:'26408030336', name:'谭金涛' },
-  { no:'26408030337', name:'刘心田' },
-  { no:'26408030338', name:'杨浩' },
-  { no:'26408030339', name:'敖家诚' },
-  { no:'26408030340', name:'吴承和' },
-  { no:'26408030341', name:'谢东霖' },
-  { no:'26408030342', name:'谭正杰' }
-];
+/* ================= 配置：填 anon key ================= */
+const SUPABASE_URL = "https://gkmzxnpfvfkhumbgeexj.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_HeymgGzXhw0rAYxIFeZQ6w_7AX_5Q90";
+/* ==================================================== */
+const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-function load(key, fallback){
-  try{
-    const raw = localStorage.getItem(LS_KEY[key]);
-    return raw ? JSON.parse(raw) : fallback;
-  }catch(e){ return fallback; }
-}
-function save(key, val){
-  localStorage.setItem(LS_KEY[key], JSON.stringify(val));
-}
-
-/* ---------- 默认数据 ---------- */
-const defaultNotices = [
-  { id: 1, title: '班委例会通知', content: '本周日晚 19:00 在教室召开班委例会，请全体班委准时参加。', date: '2026-12-12', tag: '班委' },
-  { id: 2, title: '期末复习安排', content: '各科复习范围与答疑时间已由学习委员汇总，详见班级群文件。', date: '2026-12-10', tag: '学习' },
-  { id: 3, title: '团日活动报名', content: '十二月主题团日活动开始报名，有意参加的同学请联系团支书。', date: '2026-12-08', tag: '团务' }
-];
-
-/* 班委正式名单：role 职务，no 学号，name 姓名 */
+/* 班委展示名单（相对固定的职务信息） */
 const OFFICIAL_COMMITTEE = [
-  { role: '辅导员',     no: '',             name: '罗文杏', contact: '18670014753' },
-  { role: '班长',       no: '26408030320', name: '陈梓超' },
-  { role: '团支书',     no: '26408030306', name: '毛艺蓉' },
-  { role: '副班长',     no: '26408030329', name: '公永清' },
-  { role: '学习委员',   no: '26408030311', name: '孙佳蓉' },
-  { role: '学习委员',   no: '26408030319', name: '廖逸韬' },
-  { role: '生活委员',   no: '26408030309', name: '谢美姣' },
-  { role: '生活委员',   no: '26408030318', name: '毕明军' },
-  { role: '体育委员',   no: '26408030316', name: '赵宇伟' },
-  { role: '文娱委员',   no: '26408030322', name: '周奥' },
-  { role: '治保心育委员', no: '26408030305', name: '欧阳汗青' },
-  { role: '组织委员',   no: '26408030328', name: '袁沛' },
-  { role: '青年委员',   no: '26408030308', name: '吕欣欣' },
-  { role: '宣传委员',   no: '26408030301', name: '吴欣蔓' },
-  { role: '纪检委员',   no: '26408030326', name: '黄鑫辉' },
-  { role: '实践委员',   no: '26408030323', name: '阳昊宇' }
+  { role:'辅导员', name:'罗文杏', contact:'18670014753' },
+  { role:'班长', name:'陈梓超', contact:'26408030320' },
+  { role:'团支书', name:'毛艺蓉', contact:'26408030306' },
+  { role:'副班长', name:'公永清', contact:'26408030329' },
+  { role:'学习委员', name:'孙佳蓉', contact:'26408030311' },
+  { role:'学习委员', name:'廖逸韬', contact:'26408030319' },
+  { role:'生活委员', name:'谢美姣', contact:'26408030309' },
+  { role:'生活委员', name:'毕明军', contact:'26408030318' },
+  { role:'体育委员', name:'赵宇伟', contact:'26408030316' },
+  { role:'文娱委员', name:'周奥', contact:'26408030322' },
+  { role:'治保心育委员', name:'欧阳汗青', contact:'26408030305' },
+  { role:'组织委员', name:'袁沛', contact:'26408030328' },
+  { role:'青年委员', name:'吕欣欣', contact:'26408030308' },
+  { role:'宣传委员', name:'吴欣蔓', contact:'26408030301' },
+  { role:'纪检委员', name:'黄鑫辉', contact:'26408030326' },
+  { role:'实践委员', name:'阳昊宇', contact:'26408030323' }
 ];
-
-/* 党团通知权限：团支书、组织委员（班长默认拥有） */
-const LEAGUE_NO = ['26408030306', '26408030328'];
-/* 全体班委学号（可发布日常通知；班长默认拥有） */
-const COMMITTEE_NO = OFFICIAL_COMMITTEE.map(m => m.no);
-
-const defaultLeague = [
-  { id: 1, title: '十二月主题团日活动通知', content: '全体团员参加，具体时间地点以团支书通知为准，请提前做好准备。', date: '2026-12-10' }
-];
-
-let notices = load('notice', defaultNotices);
-let memos = load('memo', []);
-let committee = OFFICIAL_COMMITTEE.map((m, i) => ({ id: 1000 + i, ...m, contact: m.contact || '待填写' }));
-save('committee', committee);
-let league = load('league', defaultLeague);
-let lotteryHistory = load('lottery', []);
-
-/* ---------- 登录状态 ---------- */
-let currentUser = null;
-try{
-  const rawUser = sessionStorage.getItem('ai3_user');
-  if(rawUser) currentUser = JSON.parse(rawUser);
-}catch(e){ currentUser = null; }
-let adminMode = false, isLeague = false, isCommittee = false;
-function refreshRoles(){
-  adminMode = !!(currentUser && currentUser.no === MONITOR_NO);
-  isLeague = adminMode || !!(currentUser && LEAGUE_NO.includes(currentUser.no));
-  isCommittee = adminMode || !!(currentUser && COMMITTEE_NO.includes(currentUser.no));
-}
-refreshRoles();
-
-/* ==================================================================
- * 视图路由
- * ================================================================== */
-function switchView(name){
-  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-  const el = document.getElementById('view-' + name);
-  if(el) el.classList.add('active');
-  document.querySelectorAll('#nav a').forEach(a => {
-    a.classList.toggle('active', a.dataset.view === name);
-  });
-  window.scrollTo({top:0, behavior:'smooth'});
-}
-window.addEventListener('hashchange', () => {
-  const v = (location.hash || '#home').slice(1);
-  switchView(v);
-});
-
-/* ==================================================================
- * 班级相册轮播（支持在线上传照片，存浏览器本地）
- * ================================================================== */
 const defaultSlides = [
-  { cls: 's1', caption: '开学第一课', sub: '26级人工智能3班 · 初见' },
-  { cls: 's2', caption: '班级团建合影', sub: '一起走过的时光' },
-  { cls: 's3', caption: '运动会风采', sub: '青春无畏 · 逐梦扬威' },
-  { cls: 's4', caption: '期末合照', sub: '未来可期' }
+  { cls:'s1', caption:'开学第一课', sub:'26级人工智能3班 · 初见' },
+  { cls:'s2', caption:'班级团建合影', sub:'一起走过的时光' },
+  { cls:'s3', caption:'运动会风采', sub:'青春无畏 · 逐梦扬威' },
+  { cls:'s4', caption:'期末合照', sub:'未来可期' }
 ];
-let albumPhotos = load('album', []);   // [{id, src, caption}]
-let curSlide = 0;
-const track = document.getElementById('carouselTrack');
-const dotsBox = document.getElementById('carDots');
 
-function currentSlides(){
-  if(albumPhotos.length){
-    return albumPhotos.map(p => ({ cls:'photo', src:p.src, caption:p.caption||'', id:p.id }));
-  }
-  return defaultSlides;
-}
+/* 运行时状态 */
+let currentUser=null, myRole='', myName='', myId='';
+let isLeader=false, isParty=false, isCommittee=false;
+let albumPhotos=[], notices=[], draws=[], roster=[], curSlide=0, carTimer=null;
 
-function renderCarousel(){
-  const list = currentSlides();
-  document.getElementById('carousel').classList.toggle('admin', adminMode);
-  const hint = document.getElementById('albumHint');
-  hint.textContent = adminMode
-    ? '班长已登录 · 鼠标移到相册左上角即可上传或清空照片'
-    : (currentUser ? '班级相册 · 上传照片需班长账号登录' : '班级相册 · 点右上角「同学登录」进入平台');
-  document.getElementById('adminSwitch').textContent = currentUser
-    ? `${currentUser.name}${adminMode ? ' · 班长' : ''}｜退出`
-    : '同学登录';
-  track.innerHTML = list.map((s,i) => {
-    if(s.cls === 'photo'){
-      return `<div class="slide photo" style="background-image:url('${s.src}')">
-        ${adminMode ? `<button class="del-photo" onclick="delPhoto(${s.id})">删除</button>` : ''}
-      </div>`;
-    }
-    return `<div class="slide ${s.cls}">
-      <svg class="photo-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="6" y="12" width="52" height="40" rx="6" stroke="#fff" stroke-width="3"/>
-        <circle cx="22" cy="26" r="4" fill="#fff"/>
-        <path d="M10 46 L24 32 L34 42 L42 34 L54 46" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
-      </svg>
-      <div class="caption">${s.caption}</div>
-      <div class="sub">${s.sub}</div>
-    </div>`;
-  }).join('');
-  dotsBox.innerHTML = list.map((_,i) => `<span data-i="${i}"></span>`).join('');
-  dotsBox.querySelectorAll('span').forEach(d => {
-    d.onclick = () => goSlide(+d.dataset.i);
-  });
-  goSlide(Math.min(curSlide, list.length-1));
-}
-function goSlide(i){
-  const n = currentSlides().length;
-  curSlide = ((i % n) + n) % n;
-  track.style.transform = `translateX(-${curSlide*100}%)`;
-  dotsBox.querySelectorAll('span').forEach((d,idx) => d.classList.toggle('on', idx===curSlide));
-}
-document.getElementById('carPrev').onclick = () => goSlide(curSlide-1);
-document.getElementById('carNext').onclick = () => goSlide(curSlide+1);
-let carTimer = setInterval(() => goSlide(curSlide+1), 4000);
-document.getElementById('carousel').addEventListener('mouseenter', () => clearInterval(carTimer));
-document.getElementById('carousel').addEventListener('mouseleave', () => {
-  carTimer = setInterval(() => goSlide(curSlide+1), 4000);
-});
+function escapeHtml(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function fmtDate(iso){const d=new Date(iso);return (d.getMonth()+1)+'月'+d.getDate()+'日';}
+function fmtTime(iso){const d=new Date(iso);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
 
-/* ---- 上传 / 删除照片 ---- */
-function albumTip(msg){
-  const t = document.getElementById('albumTip');
-  t.textContent = msg; t.style.display = 'block';
-  setTimeout(() => { t.style.display = 'none'; }, 2600);
+/* ================= 登录 ================= */
+async function doLogin(){
+  const sid = document.getElementById('loginNo').value.trim();
+  const pw  = document.getElementById('loginPin').value;
+  const err = document.getElementById('loginErr');
+  if(!sid || !pw){ err.textContent='请填写学号和密码'; return; }
+  err.textContent='登录中…';
+  const { data, error } = await db.auth.signInWithPassword({ email: sid+'@class.local', password: pw });
+  if(error){ err.textContent='登录失败：'+(error.message||'学号或密码不正确'); return; }
+  err.textContent='';
+  enterApp(data.user);
 }
-function saveAlbum(){
-  const backup = localStorage.getItem('ai3_album');
-  try{
-    localStorage.setItem('ai3_album', JSON.stringify(albumPhotos));
-    return true;
-  }catch(e){
-    if(backup) localStorage.setItem('ai3_album', backup);
-    return false;
-  }
+async function enterApp(user){
+  if(!user){ const { data } = await db.auth.getUser(); user = data.user; }
+  if(!user) return;
+  myId = user.email.split('@')[0];
+  const { data: m, error } = await db.from('members').select('*').eq('student_id', myId).single();
+  if(error || !m){ document.getElementById('loginErr').textContent='账号未绑定成员，请联系班长'; return; }
+  currentUser = { no: myId, name: m.name };
+  myName = m.name; myRole = m.role;
+  isLeader = myRole==='leader';
+  isParty  = isLeader || myRole==='party';
+  isCommittee = isParty || myRole==='committee';
+  closeLogin();
+  await Promise.all([loadRoster()]);
+  refreshAdminViews();
 }
-function compressImage(file, maxW, quality){
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    const objUrl = URL.createObjectURL(file);
-    img.onload = () => {
-      const scale = Math.min(1, maxW / img.width);
-      const w = Math.round(img.width * scale);
-      const h = Math.round(img.height * scale);
-      const cv = document.createElement('canvas');
-      cv.width = w; cv.height = h;
-      cv.getContext('2d').drawImage(img, 0, 0, w, h);
-      URL.revokeObjectURL(objUrl);
-      resolve(cv.toDataURL('image/jpeg', quality));
-    };
-    img.onerror = () => { URL.revokeObjectURL(objUrl); reject(new Error('读取失败')); };
-    img.src = objUrl;
-  });
-}
-document.getElementById('albumAdd').onclick = () => {
-  if(!adminMode){ alert('上传照片需班长账号登录后操作'); return; }
-  document.getElementById('albumInput').click();
-};
-document.getElementById('albumInput').onchange = async (e) => {
-  const files = Array.from(e.target.files || []);
-  e.target.value = '';
-  if(!files.length) return;
-  let ok = 0, fail = 0;
-  for(const f of files){
-    try{
-      const src = await compressImage(f, 1280, 0.7);
-      albumPhotos.push({ id: Date.now() + Math.floor(Math.random()*1000), src });
-      if(!saveAlbum()){ albumPhotos.pop(); fail++; }
-      else ok++;
-    }catch(err){ fail++; }
-  }
-  albumTip(`已上传 ${ok} 张${fail ? '，' + fail + ' 张失败（图片过多或过大）' : ''}`);
-  renderCarousel();
-};
-document.getElementById('albumClear').onclick = () => {
-  if(!adminMode){ alert('清空相册需班长账号登录后操作'); return; }
-  if(!albumPhotos.length){ albumTip('相册里还没有照片'); return; }
-  if(!confirm('清空相册里的全部照片？此操作不可恢复。')) return;
-  albumPhotos = [];
-  saveAlbum();
-  curSlide = 0;
-  renderCarousel();
-};
-window.delPhoto = function(id){
-  if(!confirm('删除这张照片？')) return;
-  albumPhotos = albumPhotos.filter(p => p.id !== id);
-  saveAlbum();
-  renderCarousel();
-};
-
-/* ==================================================================
- * 班委一览
- * ================================================================== */
-function memberCard(m){
-  const initial = m.name && m.name !== '待填写' ? m.name.charAt(0) : '班';
-  const contactLine = (m.contact && m.contact !== '待填写') ? `<div class="contact">${escapeHtml(m.contact)}</div>` : '';
-  return `<div class="member">
-    <div class="avatar">${initial}</div>
-    <div class="role">${escapeHtml(m.role)}</div>
-    <div class="name">${escapeHtml(m.name)}</div>
-    ${contactLine}
-    ${adminMode ? `<div class="item-ops" style="justify-content:center;margin-top:8px;">
-      <button class="mini-btn" onclick="editMember(${m.id})">编辑</button>
-      <button class="mini-btn del" onclick="delMember(${m.id})">删除</button>
-    </div>` : ''}
-  </div>`;
-}
-function renderCommittee(){
-  const tools = document.getElementById('committeeTools');
-  tools.innerHTML = adminMode
-    ? `<button class="btn" style="padding:9px 18px;font-size:13px;" onclick="addMember()">＋ 添加班委</button>`
-    : '';
-  document.getElementById('committeeGrid').innerHTML = committee.map(memberCard).join('');
-  document.getElementById('homeCommittee').innerHTML =
-    `<div class="committee-grid mini">${committee.slice(0,4).map(memberCard).join('')}</div>`;
-}
-window.addMember = function(){
-  const role = prompt('班委职务（如：学习委员 / 心理委员 / 考勤员…）：');
-  if(role === null) return;
-  const name = prompt('姓名：');
-  if(name === null) return;
-  const contact = prompt('联系方式（微信 / 电话）：');
-  committee.push({
-    id: Date.now(),
-    role: role.trim() || '待定职务',
-    name: name.trim() || '待填写',
-    contact: (contact||'').trim() || '待填写'
-  });
-  save('committee', committee);
-  renderCommittee();
-};
-window.editMember = function(id){
-  const idx = committee.findIndex(x => x.id === id);
-  if(idx < 0) return;
-  const m = committee[idx];
-  const role = prompt('职务：', m.role);
-  if(role === null) return;
-  const name = prompt('姓名：', m.name);
-  if(name === null) return;
-  const contact = prompt('联系方式（微信 / 电话）：', m.contact);
-  committee[idx] = { ...m,
-    role: role.trim() || m.role,
-    name: name.trim() || '待填写',
-    contact: (contact||'').trim() || '待填写' };
-  save('committee', committee);
-  renderCommittee();
-};
-window.delMember = function(id){
-  if(!confirm('删除这名班委？')) return;
-  committee = committee.filter(x => x.id !== id);
-  save('committee', committee);
-  renderCommittee();
-};
-
-/* ==================================================================
- * 通知
- * ================================================================== */
-function noticeItem(n){
-  const [y,m,d] = n.date.split('-');
-  const isLeague = n.type === 'league';
-  const tagCls = isLeague ? 'notice-tag tag-league' : 'notice-tag';
-  const tagLabel = isLeague ? '党团' : (n.tag || '通知');
-  const canDel = isLeague ? (adminMode || isLeague) : (adminMode || isCommittee);
-  const delAction = isLeague ? `delLeague(${n.id})` : `delNotice(${n.id})`;
-  return `<div class="notice-item">
-    <div class="notice-date"><div class="d">${d||'--'}</div><div class="m">${m||''}月</div></div>
-    <div class="notice-body">
-      <h4>${n.title}<span class="${tagCls}">${tagLabel}</span></h4>
-      <p>${n.content}</p>
-      <div class="meta" style="font-size:12px;color:#9aa4b5;margin-top:4px;">${n.date}</div>
-    </div>
-    ${canDel ? `<div class="item-ops">
-      <button class="mini-btn del" onclick="${delAction}">删除</button>
-    </div>` : ''}
-  </div>`;
-}
-function renderNotice(){
-  const merged = [
-    ...notices.map(n => ({ ...n, type: 'notice' })),
-    ...league.map(l => ({ ...l, type: 'league', tag: '党团' }))
-  ].sort((a,b) => b.date.localeCompare(a.date));
-  document.getElementById('noticeList').innerHTML = merged.length
-    ? merged.map(noticeItem).join('') : '<div class="empty">暂无通知</div>';
-  document.getElementById('homeNoticeList').innerHTML = merged.slice(0,4).map(noticeItem).join('');
-  renderNoticeAdmin();
-}
-window.delNotice = function(id){
-  if(!(adminMode || isCommittee)){ alert('无权限删除日常通知'); return; }
-  if(!confirm('确认删除这条通知？')) return;
-  notices = notices.filter(n => n.id !== id);
-  save('notice', notices);
-  renderNotice();
-};
-function renderNoticeAdmin(){
-  const box = document.getElementById('noticeAdmin');
-  if(!(adminMode || isCommittee)){
-    box.innerHTML = '<h4>日常通知的发布与删除需班委账号登录</h4>';
-    return;
-  }
-  box.innerHTML = `
-    <div class="form-row">
-      <input type="text" id="noticeTitle" placeholder="通知标题">
-      <textarea id="noticeContent" placeholder="通知内容"></textarea>
-      <button class="btn" id="noticeAdd" style="align-self:flex-start;">发布通知</button>
-    </div>`;
-  document.getElementById('noticeAdd').onclick = () => {
-    const title = document.getElementById('noticeTitle').value.trim();
-    const content = document.getElementById('noticeContent').value.trim();
-    if(!title || !content){ alert('请填写标题和内容'); return; }
-    notices.push({
-      id: Date.now(), title, content,
-      date: new Date().toISOString().slice(0,10), tag: '班委'
-    });
-    save('notice', notices);
-    renderNotice();
-  };
-}
-
-/* ==================================================================
- * 账号登录（学号）
- * ================================================================== */
-function refreshAdminViews(){
-  updateWelcome();
-  renderAdminPanel(); renderNotice(); renderCommittee(); renderLeague(); renderCarousel(); renderResultOps(); renderMemo();
-}
-function formatToday(d){
-  const week = ['星期日','星期一','星期二','星期三','星期四','星期五','星期六'][d.getDay()];
-  return `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日 ${week}`;
-}
-function updateWelcome(){
-  const bar = document.getElementById('welcomeBar');
-  const txt = document.getElementById('welcomeText');
-  const tag = document.getElementById('welcomeTag');
-  const date = document.getElementById('welcomeDate');
-  if(!currentUser){
-    txt.textContent = ''; tag.textContent = ''; date.textContent = '';
-    bar.classList.remove('show');
-    return;
-  }
-  let roleLabel = '同学';
-  let sub = '祝你今天顺利';
-  const m = committee.find(x => x.name && x.name !== '待填写' && x.name === currentUser.name);
-  if(currentUser.no === MONITOR_NO){
-    roleLabel = '班长';
-    sub = '欢迎回到班级管理平台';
-  }else if(m){
-    roleLabel = m.role;
-    sub = '今日班委工作请及时跟进';
-  }
-  txt.innerHTML = `你好，${escapeHtml(currentUser.name)}同学！<span class="welcome-sub">${sub}</span>`;
-  tag.textContent = roleLabel;
-  tag.className = 'welcome-tag' + (currentUser.no === MONITOR_NO ? ' tag-monitor' : '');
-  date.textContent = formatToday(new Date());
-  bar.classList.add('show');
+async function logout(){
+  await db.auth.signOut();
+  currentUser=null; myRole=''; isLeader=isParty=isCommittee=false;
+  refreshAdminViews();
+  openLogin(true);
 }
 function openLogin(force){
   document.getElementById('loginMask').classList.add('show');
   document.body.classList.add('locked');
-  document.getElementById('loginNo').value = '';
-  document.getElementById('loginErr').textContent = '';
-  const pin = document.getElementById('loginPin');
-  pin.value = ''; pin.style.display = 'none';
-  const cancel = document.getElementById('loginCancel');
-  const forced = force || !currentUser;
-  cancel.style.display = forced ? 'none' : '';
-  setTimeout(() => document.getElementById('loginNo').focus(), 120);
+  document.getElementById('loginNo').value='';
+  document.getElementById('loginPin').value='';
+  document.getElementById('loginErr').textContent='';
+  const cancel=document.getElementById('loginCancel');
+  cancel.style.display = force ? 'none' : '';
+  setTimeout(()=>document.getElementById('loginNo').focus(),120);
 }
 function closeLogin(){
-  if(!currentUser) return;   // 未登录不允许关闭
   document.getElementById('loginMask').classList.remove('show');
   document.body.classList.remove('locked');
 }
-function doLogin(){
-  const val = document.getElementById('loginNo').value.trim();
-  const pinInput = document.getElementById('loginPin');
-  const errBox = document.getElementById('loginErr');
-  if(!val){ errBox.textContent = '请输入学号'; return; }
-  const found = CLASS_ROSTER.find(r => r.no === val || r.name === val);
-  if(!found){ errBox.textContent = '未找到该学号或姓名，请核对后重试'; return; }
-  if(found.no === MONITOR_NO){
-    pinInput.style.display = '';
-    if(pinInput.value.trim() !== MONITOR_PIN){
-      errBox.textContent = '账号或密码不正确，请核对后重试'; return;
-    }
-  }
-  currentUser = found;
-  refreshRoles();
-  sessionStorage.setItem('ai3_user', JSON.stringify(found));
-  document.getElementById('loginMask').classList.remove('show');
-  document.body.classList.remove('locked');
-  refreshAdminViews();
-}
-function logout(){
-  currentUser = null;
-  refreshRoles();
-  sessionStorage.removeItem('ai3_user');
-  refreshAdminViews();
-  openLogin(true);
-}
-window.doLogout = logout;
+document.getElementById('adminSwitch').onclick = ()=>{ if(!currentUser){openLogin(true);return;} if(confirm('当前：'+myName+'，要退出登录吗？')) logout(); };
 document.getElementById('loginBtn').onclick = doLogin;
-document.getElementById('loginCancel').onclick = closeLogin;
-const loginNo = document.getElementById('loginNo');
-const loginPin = document.getElementById('loginPin');
-function syncPinField(){
-  const v = loginNo.value.trim();
-  const f = CLASS_ROSTER.find(r => r.no === v || r.name === v);
-  const isMonitor = !!(f && f.no === MONITOR_NO);
-  loginPin.style.display = isMonitor ? '' : 'none';
-  if(!isMonitor) loginPin.value = '';
-  else setTimeout(() => loginPin.focus(), 60);
+document.getElementById('loginCancel').onclick = ()=>closeLogin();
+['loginNo','loginPin'].forEach(id=>document.getElementById(id).addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();}));
+
+/* ================= 视图路由 ================= */
+function switchView(name){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  const el=document.getElementById('view-'+name); if(el)el.classList.add('active');
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('active',a.dataset.view===name));
+  window.scrollTo({top:0,behavior:'smooth'});
 }
-loginNo.addEventListener('input', syncPinField);
-loginNo.addEventListener('keydown', e => { if(e.key === 'Enter') doLogin(); });
-loginPin.addEventListener('keydown', e => { if(e.key === 'Enter') doLogin(); });
-document.getElementById('loginMask').addEventListener('click', e => { if(e.target.id === 'loginMask') closeLogin(); });
-document.getElementById('adminSwitch').onclick = () => {
-  if(!currentUser){ openLogin(true); return; }
-  if(confirm(`当前登录：${currentUser.name}（${currentUser.no}），要退出登录吗？`)) logout();
-};
-function renderAdminPanel(){
-  // 抽号控制台
-  const box = document.getElementById('lotteryAdmin');
-  if(!adminMode){
-    box.innerHTML = `
-      <div style="font-size:13px;color:var(--text-2);line-height:1.7;margin-bottom:10px;">
-        抽号与排除号由班长控制，请使用班长账号（26408030320 陈梓超）登录。
-      </div>
-      <button class="btn ghost" id="unlockBtn">${currentUser ? '切换账号' : '同学登录'}</button>`;
-    document.getElementById('unlockBtn').onclick = () => {
-      if(currentUser) logout();
-      else openLogin();
-    };
-  }else{
-    box.innerHTML = `
-      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-        <span style="font-size:13px;color:var(--accent);">已登录：${currentUser.name}（班长）</span>
-        <button class="mini-btn" onclick="addExclude()">添加排除号</button>
-        <button class="mini-btn del" onclick="doLogout()">退出登录</button>
-      </div>
-      <div id="excludeList" style="margin-top:10px;"></div>`;
-    renderExclude();
+window.addEventListener('hashchange',()=>switchView((location.hash||'#home').slice(1)));
+
+/* ================= 欢迎条 ================= */
+function updateWelcome(){
+  const bar=document.getElementById('welcomeBar'), txt=document.getElementById('welcomeText'), tag=document.getElementById('welcomeTag'), date=document.getElementById('welcomeDate');
+  if(!currentUser){ bar.classList.remove('show'); document.getElementById('adminSwitch').textContent='同学登录'; return; }
+  let roleLabel='同学', sub='祝你今天顺利';
+  if(isLeader){ roleLabel='班长'; sub='欢迎回到班级管理平台'; }
+  else if(isParty){ roleLabel='团干'; sub='党团事务请及时跟进'; }
+  else if(isCommittee){ roleLabel='班委'; sub='今日班委工作请及时跟进'; }
+  const cm = OFFICIAL_COMMITTEE.find(x=>x.name===currentUser.name);
+  if(cm && !isLeader) roleLabel=cm.role;
+  txt.innerHTML='你好，'+escapeHtml(currentUser.name)+'同学！<span class="welcome-sub">'+sub+'</span>';
+  tag.textContent=roleLabel;
+  tag.className='welcome-tag'+(isLeader?' tag-monitor':'');
+  date.textContent=fmtDate(new Date().toISOString());
+  bar.classList.add('show');
+  document.getElementById('adminSwitch').textContent=currentUser.name+(isLeader?' · 班长':'')+'｜退出';
+}
+
+/* ================= 相册 ================= */
+async function loadRoster(){ const { data } = await db.from('members').select('*').order('student_id'); roster=data||[]; }
+async function loadPhotos(){ const { data } = await db.from('photos').select('*').order('created_at',{ascending:false}); albumPhotos=data||[]; renderCarousel(); }
+function currentSlides(){ return albumPhotos.length ? albumPhotos.map(p=>({cls:'photo',src:p.url,caption:p.uploader_name||'',sub:fmtDate(p.created_at),id:p.id})) : defaultSlides; }
+function renderCarousel(){
+  const list=currentSlides(), track=document.getElementById('carouselTrack'), dots=document.getElementById('carDots');
+  document.getElementById('carousel').classList.toggle('admin', isCommittee);
+  document.getElementById('albumAdd').style.display = isCommittee ? '' : 'none';
+  const hint=document.getElementById('albumHint');
+  hint.textContent = isCommittee ? '班级相册 · 鼠标移到相册左上角可上传照片（'+(isLeader?'班长可删除':'班委可上传，删除需班长')+'）'
+    : (currentUser ? '班级相册 · 只读浏览' : '班级相册 · 点右上角「同学登录」进入平台');
+  track.innerHTML = list.map(s=>{
+    if(s.cls==='photo'){
+      return '<div class="slide photo" style="background-image:url(\''+s.src+'\')">'
+        +'<div class="caption">'+escapeHtml(s.caption)+'</div><div class="sub">'+escapeHtml(s.sub)+'</div>'
+        +(isLeader?('<button class="del-photo" onclick="delPhoto('+s.id+',this)">删除</button>'):'')+'</div>';
+    }
+    return '<div class="slide '+s.cls+'"><svg class="photo-icon" viewBox="0 0 64 64" fill="none"><rect x="6" y="12" width="52" height="40" rx="6" stroke="#fff" stroke-width="3"/><circle cx="22" cy="26" r="4" fill="#fff"/><path d="M10 46 L24 32 L34 42 L42 34 L54 46" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg><div class="caption">'+s.caption+'</div><div class="sub">'+s.sub+'</div></div>';
+  }).join('');
+  dots.innerHTML = list.map((_,i)=>'<span data-i="'+i+'"></span>').join('');
+  dots.querySelectorAll('span').forEach(d=>d.onclick=()=>goSlide(+d.dataset.i));
+  goSlide(Math.min(curSlide, list.length-1));
+}
+function goSlide(i){ const n=currentSlides().length; curSlide=((i%n)+n)%n; document.getElementById('carouselTrack').style.transform='translateX(-'+(curSlide*100)+'%)'; document.getElementById('carDots').querySelectorAll('span').forEach((d,idx)=>d.classList.toggle('on',idx===curSlide)); }
+document.getElementById('carPrev').onclick=()=>goSlide(curSlide-1);
+document.getElementById('carNext').onclick=()=>goSlide(curSlide+1);
+function restartTimer(){ if(carTimer)clearInterval(carTimer); carTimer=setInterval(()=>goSlide(curSlide+1),4000); }
+document.getElementById('carousel').addEventListener('mouseenter',()=>clearInterval(carTimer));
+document.getElementById('carousel').addEventListener('mouseleave',restartTimer);
+restartTimer();
+function albumTip(msg){ const t=document.getElementById('albumTip'); t.textContent=msg; t.style.display='block'; setTimeout(()=>t.style.display='none',2600); }
+document.getElementById('albumAdd').onclick=()=>{ if(!isCommittee){alert('上传照片需班委登录后操作');return;} document.getElementById('albumInput').click(); };
+document.getElementById('albumInput').onchange=async e=>{
+  const files=Array.from(e.target.files||[]); e.target.value='';
+  if(!files.length) return;
+  let ok=0,fail=0;
+  for(const f of files){
+    try{
+      const path=Date.now()+'_'+Math.random().toString(36).slice(2)+'_'+f.name;
+      const { error } = await db.storage.from('photos').upload(path,f);
+      if(error){fail++;continue;}
+      const { data:{ publicUrl } } = db.storage.from('photos').getPublicUrl(path);
+      const { error:e2 } = await db.from('photos').insert({ url:publicUrl, uploader_id:myId, uploader_name:myName, storage_path:path });
+      if(e2){fail++;continue;} ok++;
+    }catch(err){fail++;}
   }
-}
-window.exitAdmin = function(){ logout(); };
-let excluded = load('lottery_exclude', []);
-function renderExclude(){
-  const box = document.getElementById('excludeList');
-  box.innerHTML = excluded.length
-    ? `<div class="history-chips">${excluded.map(n => `<span class="chip">${n} <button class="mini-btn del" style="margin-left:4px;" onclick="removeExclude(${n})">×</button></span>`).join('')}</div>`
-    : '<div class="empty" style="padding:8px 0;">暂无排除号</div>';
-}
-window.addExclude = function(){
-  const v = parseInt(prompt('输入要排除的号码：'),10);
-  if(isNaN(v)) return;
-  if(!excluded.includes(v)){ excluded.push(v); save('lottery_exclude', excluded); renderExclude(); }
+  albumTip('已上传 '+ok+' 张'+(fail?('，'+fail+' 张失败'):''));
+  loadPhotos();
 };
-window.removeExclude = function(v){
-  excluded = excluded.filter(x => x !== v);
-  save('lottery_exclude', excluded); renderExclude();
+window.delPhoto=async function(id,btn){
+  if(!isLeader){alert('仅班长可删除照片');return;}
+  if(!confirm('删除这张照片？')) return;
+  const p=albumPhotos.find(x=>x.id===id);
+  await db.from('photos').delete().eq('id',id);
+  if(p&&p.storage_path){ try{ await db.storage.from('photos').remove([p.storage_path]); }catch(e){} }
+  loadPhotos();
 };
 
-/* ==================================================================
- * 抽号系统
- * ================================================================== */
-let rolling = false;
-let lastDrawn = null;
-const lotteryNum = document.getElementById('lotteryNum');
-function renderLotteryHistory(){
-  document.getElementById('lotteryHistory').innerHTML = lotteryHistory.length
-    ? lotteryHistory.map(n => `<span class="chip">${n}</span>`).join('')
-    : '<div class="empty">暂无抽号记录</div>';
+/* ================= 班委信息 ================= */
+function renderCommittee(){
+  const cards=OFFICIAL_COMMITTEE.map(m=>{
+    const initial=m.name?m.name.charAt(0):'班';
+    return '<div class="member"><div class="avatar">'+initial+'</div><div class="role">'+escapeHtml(m.role)+'</div><div class="name">'+escapeHtml(m.name)+'</div><div class="contact">'+escapeHtml(m.contact||'待填写')+'</div></div>';
+  }).join('');
+  document.getElementById('committeeGrid').innerHTML=cards;
+  document.getElementById('homeCommittee').innerHTML='<div class="committee-grid mini">'+OFFICIAL_COMMITTEE.slice(0,4).map(m=>{const initial=m.name.charAt(0);return '<div class="member"><div class="avatar">'+initial+'</div><div class="role">'+escapeHtml(m.role)+'</div><div class="name">'+escapeHtml(m.name)+'</div><div class="contact">'+escapeHtml(m.contact||'')+'</div></div>';}).join('')+'</div>';
+  document.getElementById('editCommitteeBtn').style.display=isLeader?'':'none';
 }
-function renderResultOps(){
-  const box = document.getElementById('resultOps');
-  if(lastDrawn == null || !adminMode){ box.innerHTML = ''; return; }
-  const inEx = excluded.includes(lastDrawn);
-  box.innerHTML = `<button class="btn ghost" id="excludeLastBtn" ${inEx?'disabled':''}>${inEx ? `号码 ${lastDrawn} 已在排除名单` : `将号码 ${lastDrawn} 录入排除号码`}</button>`;
-  if(!inEx){
-    document.getElementById('excludeLastBtn').onclick = excludeLastDrawn;
-  }
+async function loadCommitteeNote(){
+  const { data } = await db.from('committee_info').select('*').eq('id',1).single();
+  const box=document.getElementById('committeeNote');
+  const txt=data&&data.content?data.content:'';
+  if(txt){ box.textContent=txt; box.classList.remove('empty-note'); }
+  else { box.textContent='（暂无补充说明，班长可点击「编辑」填写联系方式、值班安排等）'; box.classList.add('empty-note'); }
 }
-window.excludeLastDrawn = function(){
-  if(lastDrawn == null) return;
-  if(excluded.includes(lastDrawn)){ alert('该号已在排除名单'); return; }
-  excluded.push(lastDrawn);
-  save('lottery_exclude', excluded);
-  renderExclude();
-  renderResultOps();
+document.getElementById('editCommitteeBtn').onclick=async ()=>{
+  if(!isLeader){alert('仅班长可编辑');return;}
+  const { data } = await db.from('committee_info').select('*').eq('id',1).single();
+  const v=prompt('编辑班委联系与说明（可留空）：', data&&data.content?data.content:'');
+  if(v===null)return;
+  await db.from('committee_info').update({ content:v, updated_at:new Date().toISOString() }).eq('id',1);
+  loadCommitteeNote();
 };
-function draw(){
+
+/* ================= 通知 ================= */
+async function loadNotices(){ const { data } = await db.from('notices').select('*').order('created_at',{ascending:false}); notices=data||[]; renderNotice(); }
+function noticeItem(n){
+  const isLeague=n.type==='party';
+  const canDel=isLeader;
+  return '<div class="notice-item">'
+    +'<div class="notice-date"><div class="d">'+new Date(n.created_at).getDate()+'</div><div class="m">'+(new Date(n.created_at).getMonth()+1)+'月</div></div>'
+    +'<div class="notice-body"><h4>'+escapeHtml(n.title)+'<span class="notice-tag'+(isLeague?' tag-league':'')+'">'+(isLeague?'党团':'通知')+'</span></h4>'
+    +'<p>'+escapeHtml(n.content||'')+'</p>'
+    +'<div style="font-size:12px;color:#9aa4b5;margin-top:4px;">'+escapeHtml(n.publisher_name||'')+' · '+fmtTime(n.created_at)+'</div></div>'
+    +(canDel?('<div class="item-ops"><button class="mini-btn del" onclick="delNotice('+n.id+')">删除</button></div>'):'')
+    +'</div>';
+}
+function renderNotice(){
+  const sorted=[...notices];
+  document.getElementById('noticeList').innerHTML = sorted.length ? sorted.map(noticeItem).join('') : '<div class="empty">暂无通知</div>';
+  document.getElementById('leagueList').innerHTML = sorted.filter(n=>n.type==='party').map(l=>'<div class="entry"><h5>'+escapeHtml(l.title)+'</h5><p>'+escapeHtml(l.content||'')+'</p><div class="meta">'+escapeHtml(l.publisher_name||'')+' · '+fmtTime(l.created_at)+(isLeader?(' <button class="mini-btn del" onclick="delNotice('+l.id+')">删除</button>'):'')+'</div></div>').join('') || '<div class="empty">暂无党团通知</div>';
+  renderNoticeAdmin(); renderLeagueAdmin();
+}
+window.delNotice=async function(id){ if(!isLeader){alert('仅班长可删除');return;} if(!confirm('删除这条通知？'))return; await db.from('notices').delete().eq('id',id); loadNotices(); };
+function formHtml(type){
+  return '<div style="display:flex;flex-direction:column;gap:10px;">'
+    +'<input type="text" id="nt_title_'+type+'" placeholder="通知标题" style="padding:10px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.06);color:var(--text);">'
+    +'<textarea id="nt_content_'+type+'" placeholder="通知内容" style="padding:10px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.06);color:var(--text);min-height:64px;resize:vertical;"></textarea>'
+    +'<button class="btn" style="align-self:flex-start;" onclick="submitNotice(\''+type+'\')">发布通知</button></div>';
+}
+function renderNoticeAdmin(){
+  const box=document.getElementById('noticeAdmin');
+  if(isCommittee) box.innerHTML=formHtml('daily');
+  else box.innerHTML='<h4 style="margin:0;">日常通知由班委发布，请使用班委账号登录</h4>';
+}
+function renderLeagueAdmin(){
+  const box=document.getElementById('leagueAdmin');
+  if(isParty) box.innerHTML=formHtml('party');
+  else box.innerHTML='<h4 style="margin:0;">党团通知由团支书 / 组织委员 / 班长发布</h4>';
+}
+window.submitNotice=async function(type){
+  const title=document.getElementById('nt_title_'+type).value.trim();
+  const content=document.getElementById('nt_content_'+type).value.trim();
+  if(!title){alert('请填写标题');return;}
+  if(type==='party' && !isParty){alert('无权限发布党团通知');return;}
+  if(type==='daily' && !isCommittee){alert('无权限发布日常通知');return;}
+  const { error } = await db.from('notices').insert({ type, title, content, publisher_id:myId, publisher_name:myName });
+  if(error){alert('发布失败：'+error.message);return;}
+  loadNotices();
+};
+
+/* ================= 抽号 ================= */
+async function loadDraws(){ const { data } = await db.from('draws').select('*').order('created_at',{ascending:false}).limit(500); draws=data||[]; fillDrawFilter(); renderDrawLog(); }
+function fillDrawFilter(){
+  const sel=document.getElementById('drawFilter'); const cur=sel.value;
+  const ids=[...new Set(draws.map(d=>d.student_id))];
+  sel.innerHTML='<option value="">全部人员</option>'+ids.map(id=>{const m=roster.find(x=>x.student_id===id);return '<option value="'+id+'">'+escapeHtml(m?m.name:id)+'</option>';}).join('');
+  sel.value=cur||'';
+}
+document.getElementById('drawFilter').onchange=renderDrawLog;
+function renderDrawLog(){
+  const f=document.getElementById('drawFilter').value;
+  const list=f?draws.filter(d=>d.student_id===f):draws;
+  const box=document.getElementById('drawLog');
+  if(!list.length){ box.innerHTML='<div class="empty">暂无抽号记录</div>'; return; }
+  box.innerHTML=list.map(d=>'<div class="draw-row"><div class="who">'+escapeHtml(d.student_name)+'<span class="id">'+escapeHtml(d.student_id)+'</span></div><div class="info">'+escapeHtml(d.note||'未注明')+' · '+escapeHtml(d.operator_name)+' 抽 · '+fmtTime(d.created_at)+'</div></div>').join('');
+}
+function renderLotteryAdmin(){
+  const box=document.getElementById('lotteryAdmin');
+  if(!isLeader){ box.style.display=''; box.innerHTML='<h4>抽号控制台</h4><div style="font-size:13px;color:var(--text-2);">抽号由班长（陈梓超）控制，普通同学可在下方查看抽取记录。'; if(!currentUser) box.innerHTML+=' 点右上角「同学登录」进入。'; box.innerHTML+='</div>'; }
+  else box.style.display='none';
+}
+let rolling=false;
+document.getElementById('lotteryStart').onclick=async function(){
+  if(!isLeader){ alert('抽号由班长控制，请使用班长账号登录'); if(!currentUser) openLogin(); return; }
   if(rolling) return;
-  if(!adminMode){
-    alert('抽号由班长控制，请班长账号（26408030320）登录后操作');
-    if(!currentUser) openLogin();
-    return;
+  const scope=document.getElementById('lotteryScope').value;
+  const count=parseInt(document.getElementById('lotteryCount').value,10)||1;
+  const exclude=document.getElementById('lotteryExclude').checked;
+  const note=document.getElementById('lotteryNote').value.trim()||'未注明';
+  let pool=roster.slice();
+  if(scope==='committee') pool=pool.filter(m=>m.role!=='student');
+  else if(scope==='student') pool=pool.filter(m=>m.role==='student');
+  if(exclude){
+    const day0=new Date(); day0.setHours(0,0,0,0);
+    const drawn=new Set(draws.filter(d=>new Date(d.created_at)>=day0).map(d=>d.student_id));
+    pool=pool.filter(m=>!drawn.has(m.student_id));
   }
-  const min = parseInt(document.getElementById('lotteryMin').value,10);
-  const max = parseInt(document.getElementById('lotteryMax').value,10);
-  const allowRepeat = document.getElementById('lotteryRepeat').checked;
-  if(isNaN(min)||isNaN(max)||min>=max){ alert('号码范围有误'); return; }
-  let pool = [];
-  for(let i=min;i<=max;i++){ if(!excluded.includes(i)) pool.push(i); }
-  if(!allowRepeat){ pool = pool.filter(n => !lotteryHistory.includes(n)); }
-  if(pool.length === 0){ alert('没有可抽取的号码了'); return; }
-
-  rolling = true;
-  const startBtn = document.getElementById('lotteryStart');
-  startBtn.disabled = true;
-  const timer = setInterval(() => {
-    lotteryNum.textContent = pool[Math.floor(Math.random()*pool.length)];
-  }, 60);
-  setTimeout(() => {
-    clearInterval(timer);
-    const result = pool[Math.floor(Math.random()*pool.length)];
-    lotteryNum.textContent = result;
-    lotteryHistory.push(result);
-    save('lottery', lotteryHistory);
-    lastDrawn = result;
-    renderLotteryHistory();
-    renderResultOps();
-    rolling = false;
-    startBtn.disabled = false;
-  }, 2500);
-}
-document.getElementById('lotteryStart').onclick = draw;
-document.getElementById('lotteryReset').onclick = () => {
-  if(!confirm('清空全部抽号记录？')) return;
-  lotteryHistory = [];
-  lastDrawn = null;
-  save('lottery', lotteryHistory);
-  lotteryNum.textContent = '--';
-  renderLotteryHistory();
-  renderResultOps();
+  if(!pool.length){ alert('没有可抽取的人了'); return; }
+  if(pool.length<count){ alert('可抽取人数不足，仅 '+pool.length+' 人'); return; }
+  rolling=true;
+  const startBtn=document.getElementById('lotteryStart'); startBtn.disabled=true;
+  const numEl=document.getElementById('lotteryNum'); numEl.classList.add('rolling');
+  const timer=setInterval(()=>{ numEl.textContent=pool[Math.floor(Math.random()*pool.length)].name; }, 80);
+  await new Promise(r=>setTimeout(r,2000));
+  clearInterval(timer);
+  const shuffled=[...pool].sort(()=>Math.random()-0.5);
+  const picked=shuffled.slice(0,count);
+  const roundId=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random());
+  const rows=picked.map((m,i)=>({ round_id:roundId, seq:i+1, student_id:m.student_id, student_name:m.name, scope, exclude_drawn:exclude, note, operator_id:myId, operator_name:myName }));
+  const { error } = await db.from('draws').insert(rows);
+  numEl.classList.remove('rolling');
+  if(error){ numEl.textContent='--'; alert('记录失败：'+error.message); rolling=false; startBtn.disabled=false; return; }
+  numEl.textContent=picked.map(m=>m.name).join('、');
+  rolling=false; startBtn.disabled=false;
+  loadDraws();
 };
 
-/* ==================================================================
- * 班级备忘录
- * ================================================================== */
-function renderMemo(){
-  const box = document.getElementById('memoList');
-  if(!memos.length){ box.innerHTML = '<div class="empty">还没有备忘，添加第一条吧。</div>'; return; }
-  box.innerHTML = memos.map(m => `
-    <div class="memo-item">
-      <div class="memo-body">${escapeHtml(m.content)}</div>
-      <div class="meta">${m.date} ${m.time||''}${m.by ? ' · ' + escapeHtml(m.by) : ''}</div>
-      ${currentUser ? `<div class="ops">
-        <button class="mini-btn" onclick="editMemo(${m.id})">编辑</button>
-        <button class="mini-btn del" onclick="delMemo(${m.id})">删除</button>
-      </div>` : `<div class="ops"><span style="font-size:12px;color:var(--text-2);">登录后可编辑</span></div>`}
-    </div>`).join('');
-}
-window.addMemo = function(){
-  if(!currentUser){ alert('请先登录后再记录备忘'); openLogin(); return; }
-  const input = document.getElementById('memoInput');
-  const content = input.value.trim();
-  if(!content){ alert('请输入备忘内容'); return; }
-  const now = new Date();
-  memos.unshift({
-    id: Date.now(), content,
-    date: now.toISOString().slice(0,10),
-    time: now.toTimeString().slice(0,5),
-    by: currentUser.name
-  });
-  save('memo', memos);
-  input.value = '';
-  renderMemo();
-};
-document.getElementById('memoAdd').onclick = addMemo;
-document.getElementById('memoInput').addEventListener('keydown', e => { if(e.key==='Enter') addMemo(); });
-window.editMemo = function(id){
-  if(!currentUser){ alert('请先登录'); openLogin(); return; }
-  const m = memos.find(x => x.id === id);
-  if(!m) return;
-  const v = prompt('编辑备忘：', m.content);
-  if(v === null) return;
-  if(v.trim()){ m.content = v.trim(); save('memo', memos); renderMemo(); }
-};
-window.delMemo = function(id){
-  if(!currentUser){ alert('请先登录'); openLogin(); return; }
-  if(!confirm('确认删除这条备忘？')) return;
-  memos = memos.filter(x => x.id !== id);
-  save('memo', memos);
-  renderMemo();
-};
-function escapeHtml(s){
-  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* ================= 刷新全部视图 ================= */
+function refreshAdminViews(){
+  updateWelcome(); renderCommittee(); renderCarousel(); renderLotteryAdmin();
+  loadPhotos(); loadNotices(); loadCommitteeNote(); loadDraws();
 }
 
-/* ==================================================================
- * 党团通知
- * ================================================================== */
-function renderLeague(){
-  const box = document.getElementById('leagueList');
-  const adminForm = document.getElementById('leagueAdmin');
-  if(adminForm) adminForm.style.display = (adminMode || isLeague) ? '' : 'none';
-  box.innerHTML = league.length
-    ? league.map(l => `
-      <div class="entry">
-        <h5>${escapeHtml(l.title)}</h5>
-        <p>${escapeHtml(l.content)}</p>
-        <div class="meta">${l.date}
-          ${(adminMode || isLeague) ? ` <button class="mini-btn del" style="margin-left:8px;" onclick="delLeague(${l.id})">删除</button>` : ''}
-        </div>
-      </div>`).join('')
-    : '<div class="empty">暂无党团通知</div>';
+/* ================= 初始化 ================= */
+async function init(){
+  const { data:{ session } } = await db.auth.getSession();
+  if(session){ await enterApp(session.user); }
+  else { openLogin(true); renderCommittee(); renderNotice(); renderCarousel(); renderLotteryAdmin(); renderDrawLog(); document.getElementById('noticeList').innerHTML='<div class="empty">登录后加载</div>'; document.getElementById('homeNoticeList').innerHTML='<div class="empty">登录后可查看</div>'; }
+  db.auth.onAuthStateChange((event)=>{ if(event==='SIGNED_OUT'){ currentUser=null; isLeader=isParty=isCommittee=false; updateWelcome(); renderCarousel(); renderNotice(); renderLotteryAdmin(); openLogin(true);} });
 }
-document.getElementById('leagueAdd').onclick = () => {
-  if(!(adminMode || isLeague)){ alert('无权限发布党团通知'); return; }
-  const title = document.getElementById('leagueTitle').value.trim();
-  const content = document.getElementById('leagueContent').value.trim();
-  if(!title || !content){ alert('请填写标题和内容'); return; }
-  league.unshift({ id: Date.now(), title, content, date: new Date().toISOString().slice(0,10) });
-  save('league', league);
-  document.getElementById('leagueTitle').value = '';
-  document.getElementById('leagueContent').value = '';
-  renderLeague();
-};
-window.delLeague = function(id){
-  if(!(adminMode || isLeague)){ alert('无权限删除党团通知'); return; }
-  if(!confirm('删除这条党团通知？')) return;
-  league = league.filter(l => l.id !== id);
-  save('league', league);
-  renderLeague();
-};
-
-/* ==================================================================
- * 初始化
- * ================================================================== */
-renderCarousel();
-renderCommittee();
-renderNotice();
-renderLotteryHistory();
-renderMemo();
-renderLeague();
-renderAdminPanel();
-renderResultOps();
-updateWelcome();
 switchView((location.hash||'#home').slice(1));
-if(!currentUser){ openLogin(true); }
+init();
 </script>
 </body>
 </html>
-<!-- （注：内容由AI生成） -->
+<!-- 内容由AI生成 -->
