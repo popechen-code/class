@@ -634,10 +634,9 @@ function refreshAdminViews(){
 async function init(){
   openLogin(true);
   renderCommittee(); renderCarousel(); renderLotteryAdmin(); renderDrawLog();
+  await loadNotices();
   switchView((location.hash||'#home').slice(1));
 }
-init();
-switchView((location.hash||'#home').slice(1));
 init();
 </script>
 </body>
