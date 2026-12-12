@@ -5,7 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>26级人工智能3班线上智慧平台</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Orbitron:wght@500;700;900&display=swap">
-<script src="https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script type="module">
+  import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+  window.createClient = createClient;
+  window.supabaseLoaded = true;
+</script>
 <style>
 :root{
   --primary:#4f7bff;--primary-dark:#2f5ce0;--accent:#22d8c6;--bg:#0a1120;
@@ -303,12 +307,20 @@ footer{text-align:center;color:var(--text-2);font-size:12px;padding:24px 0;}
   </div>
 </div>
 
-<script>
+<script type="module">
 /* ================= 配置：填 anon key ================= */
-const SUPABASE_URL = "https://gkmzxnpfvfkhumbgeexj.supabase.co";
+const SUPABASE_URL = "https://gkmzxnpfvfkhumbgeexj.supabase.co/rest/v1/";
 const SUPABASE_ANON_KEY = "sb_publishable_HeymgGzXhw0rAYxIFeZQ6w_7AX_5Q90";
-/* ==================================================== */
-const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+let db;
+async function initSupabase() {
+  const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2');
+  db = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  window.db = db;
+  window.supabaseReady = true;
+  document.dispatchEvent(new Event('supabaseReady'));
+}
+initSupabase();
 
 /* 班委展示名单（相对固定的职务信息） */
 const OFFICIAL_COMMITTEE = [
