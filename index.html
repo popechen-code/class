@@ -223,7 +223,7 @@ footer{text-align:center;color:var(--text-2);font-size:12px;padding:24px 0;}
     </div>
 
     <div class="quick-grid">
-      <a class="quick q1" href="#lottery"><h3>班级抽号系统</h3><p>班长控制 · 随机抽人 · 记录备查</p></a>
+      <a class="quick q1" href="#lottery"><h3>班级抽号系统</h3><p>班委抽号 · 随机抽人 · 记录备查</p></a>
       <a class="quick q2" href="#notice"><h3>班级通知</h3><p>日常通知 · 班委发布 · 全员可查</p></a>
       <a class="quick q3" href="#league"><h3>党团通知</h3><p>党团公告 · 活动传达 · 要求传达</p></a>
     </div>
@@ -261,11 +261,12 @@ footer{text-align:center;color:var(--text-2);font-size:12px;padding:24px 0;}
           </select>
         </label>
         <label>人数 <input type="number" id="lotteryCount" value="1" min="1" max="10"></label>
-        <label><input type="checkbox" id="lotteryExclude"> 排除今日已抽中</label>
+        <label><input type="checkbox" id="lotteryExclude"> 排除本轮已抽中</label>
       </div>
       <div class="lottery-controls">
-        <input type="text" id="lotteryNote" placeholder="备注（如：课堂提问）" style="width:220px;">
+        <input type="text" id="lotteryNote" placeholder="抽号原因（必填，如：课堂提问）" style="width:260px;">
         <button class="btn" id="lotteryStart">开始抽号</button>
+        <button class="btn ghost" id="lotteryReset" style="display:none;">重置本轮</button>
       </div>
       <div class="admin-panel" id="lotteryAdmin" style="display:none;"></div>
     </div>
@@ -584,7 +585,7 @@ window.submitNotice=async function(type){
 async function loadDraws(){ const { data } = await db.from('draws').select('*').order('created_at',{ascending:false}).limit(500); draws=data||[]; fillDrawFilter(); renderDrawLog(); }
 function fillDrawFilter(){
   const sel=document.getElementById('drawFilter'); const cur=sel.value;
-  const ids=[...new Set(draws.map(d=>d.student_id))];
+  const ids=[...new Set(draws.filter(d=>d.student_id!==ROUND_RESET_ID).map(d=>d.student_id))];
   sel.innerHTML='<option value="">全部人员</option>'+ids.map(id=>{const m=roster.find(x=>x.student_id===id);return '<option value="'+id+'">'+escapeHtml(m?m.name:id)+'</option>';}).join('');
   sel.value=cur||'';
 }
@@ -594,28 +595,42 @@ function renderDrawLog(){
   const list=f?draws.filter(d=>d.student_id===f):draws;
   const box=document.getElementById('drawLog');
   if(!list.length){ box.innerHTML='<div class="empty">暂无抽号记录</div>'; return; }
-  box.innerHTML=list.map(d=>'<div class="draw-row"><div class="who">'+escapeHtml(d.student_name)+'<span class="id">'+escapeHtml(d.student_id)+'</span></div><div class="info">'+escapeHtml(d.note||'未注明')+' · '+escapeHtml(d.operator_name)+' 抽 · '+fmtTime(d.created_at)+'</div></div>').join('');
+  box.innerHTML=list.map(d=>{
+    if(d.student_id===ROUND_RESET_ID){
+      return '<div class="draw-row" style="justify-content:center;"><div class="info" style="flex:none;text-align:center;color:var(--accent);">—— 班长重置本轮 · '+fmtTime(d.created_at)+' ——</div></div>';
+    }
+    return '<div class="draw-row"><div class="who">'+escapeHtml(d.student_name)+'<span class="id">'+escapeHtml(d.student_id)+'</span></div><div class="info">'+escapeHtml(d.note||'未注明')+' · '+escapeHtml(d.operator_name)+' 抽 · '+fmtTime(d.created_at)+'</div></div>';
+  }).join('');
 }
 function renderLotteryAdmin(){
   const box=document.getElementById('lotteryAdmin');
-  if(!isLeader){ box.style.display=''; box.innerHTML='<h4>抽号控制台</h4><div style="font-size:13px;color:var(--text-2);">抽号由班长（陈梓超）控制，普通同学可在下方查看抽取记录。'; if(!currentUser) box.innerHTML+=' 点右上角「同学登录」进入。'; box.innerHTML+='</div>'; }
+  const resetBtn=document.getElementById('lotteryReset');
+  if(resetBtn) resetBtn.style.display = isLeader ? '' : 'none';
+  if(!isCommittee){ box.style.display=''; box.innerHTML='<h4>抽号控制台</h4><div style="font-size:13px;color:var(--text-2);">抽号由本班班委操作，「重置本轮」仅班长可用；普通同学可在下方查看抽取记录。'; if(!currentUser) box.innerHTML+=' 点右上角「同学登录」进入。'; box.innerHTML+='</div>'; }
   else box.style.display='none';
 }
 let rolling=false;
+const ROUND_RESET_ID='__ROUND_RESET__';
+function currentRoundStart(){
+  const markers=draws.filter(d=>d.student_id===ROUND_RESET_ID);
+  return markers.length ? new Date(markers[0].created_at) : null;
+}
 document.getElementById('lotteryStart').onclick=async function(){
-  if(!isLeader){ alert('抽号由班长控制，请使用班长账号登录'); if(!currentUser) openLogin(); return; }
+  if(!isCommittee){ alert('抽号由本班班委操作，请使用班委账号登录'); if(!currentUser) openLogin(); return; }
   if(rolling) return;
   const scope=document.getElementById('lotteryScope').value;
   const count=parseInt(document.getElementById('lotteryCount').value,10)||1;
   const exclude=document.getElementById('lotteryExclude').checked;
-  const note=document.getElementById('lotteryNote').value.trim()||'未注明';
+  const note=document.getElementById('lotteryNote').value.trim();
+  if(!note){ alert('请先输入抽号原因'); document.getElementById('lotteryNote').focus(); return; }
   let pool=roster.slice();
   if(scope==='committee') pool=pool.filter(m=>m.role!=='student');
   else if(scope==='student') pool=pool.filter(m=>m.role==='student');
   if(exclude){
-    const day0=new Date(); day0.setHours(0,0,0,0);
-    const drawn=new Set(draws.filter(d=>new Date(d.created_at)>=day0).map(d=>d.student_id));
+    const rs=currentRoundStart();
+    const drawn=new Set(draws.filter(d=>d.student_id!==ROUND_RESET_ID && (!rs || new Date(d.created_at)>=rs)).map(d=>d.student_id));
     pool=pool.filter(m=>!drawn.has(m.student_id));
+    if(!pool.length){ alert('本轮同学已全部抽中，请班长点「重置本轮」后再抽'); return; }
   }
   if(!pool.length){ alert('没有可抽取的人了'); return; }
   if(pool.length<count){ alert('可抽取人数不足，仅 '+pool.length+' 人'); return; }
@@ -635,6 +650,16 @@ document.getElementById('lotteryStart').onclick=async function(){
   numEl.textContent=picked.map(m=>m.name).join('、');
   rolling=false; startBtn.disabled=false;
   loadDraws();
+};
+
+document.getElementById('lotteryReset').onclick=async function(){
+  if(!isLeader){ alert('仅班长可重置本轮'); return; }
+  if(!confirm('确定重置本轮？\n重置后，所有同学将重新进入可抽范围（历史记录仍保留）。')) return;
+  const { error } = await db.from('draws').insert([{ round_id:'round-reset', seq:0, student_id:ROUND_RESET_ID, student_name:'本轮重置', scope:'all', exclude_drawn:false, note:'班长重置本轮', operator_id:myId, operator_name:myName }]);
+  if(error){ alert('重置失败：'+error.message); return; }
+  await loadDraws();
+  document.getElementById('lotteryNum').textContent='--';
+  alert('本轮已重置，现在所有同学重新可抽。');
 };
 
 /* ================= 刷新全部视图 ================= */
