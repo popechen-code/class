@@ -643,7 +643,7 @@ document.getElementById('lotteryStart').onclick=async function(){
   const shuffled=[...pool].sort(()=>Math.random()-0.5);
   const picked=shuffled.slice(0,count);
   const roundId=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random());
-  const rows=picked.map((m,i)=>({ round_id:roundId, seq:i+1, student_id:m.student_id, student_name:m.name, scope, exclude_drawn:exclude, note, operator_id:myId, operator_name:myName }));
+  const rows=picked.map((m,i)=>({ round_id:roundId, seq:i+1, student_id:m.student_id, student_name:m.name, scope, exclude_drawr:exclude, note, operator_id:myId, operator_name:myName }));
   const { error } = await db.from('draws').insert(rows);
   numEl.classList.remove('rolling');
   if(error){ numEl.textContent='--'; alert('记录失败：'+error.message); rolling=false; startBtn.disabled=false; return; }
@@ -655,7 +655,7 @@ document.getElementById('lotteryStart').onclick=async function(){
 document.getElementById('lotteryReset').onclick=async function(){
   if(!isLeader){ alert('仅班长可重置本轮'); return; }
   if(!confirm('确定重置本轮？\n重置后，所有同学将重新进入可抽范围（历史记录仍保留）。')) return;
-  const { error } = await db.from('draws').insert([{ round_id:'round-reset', seq:0, student_id:ROUND_RESET_ID, student_name:'本轮重置', scope:'all', exclude_drawn:false, note:'班长重置本轮', operator_id:myId, operator_name:myName }]);
+  const { error } = await db.from('draws').insert([{ round_id:'round-reset', seq:0, student_id:ROUND_RESET_ID, student_name:'本轮重置', scope:'all', exclude_drawr:false, note:'班长重置本轮', operator_id:myId, operator_name:myName }]);
   if(error){ alert('重置失败：'+error.message); return; }
   await loadDraws();
   document.getElementById('lotteryNum').textContent='--';
