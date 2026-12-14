@@ -611,6 +611,7 @@ function renderLotteryAdmin(){
 }
 let rolling=false;
 const ROUND_RESET_ID='__ROUND_RESET__';
+function genUuid(){try{if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();}catch(e){}return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){var r=Math.random()*16|0,v=c==='x'?r:(r&0x3|0x8);return v.toString(16);});}
 function currentRoundStart(){
   const markers=draws.filter(d=>d.student_id===ROUND_RESET_ID);
   return markers.length ? new Date(markers[0].created_at) : null;
@@ -642,7 +643,7 @@ document.getElementById('lotteryStart').onclick=async function(){
   clearInterval(timer);
   const shuffled=[...pool].sort(()=>Math.random()-0.5);
   const picked=shuffled.slice(0,count);
-  const roundId=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random());
+  const roundId=genUuid();
   const rows=picked.map((m,i)=>({ round_id:roundId, seq:i+1, student_id:m.student_id, student_name:m.name, scope, exclude_drawr:exclude, note, operator_id:myId, operator_name:myName }));
   const { error } = await db.from('draws').insert(rows);
   numEl.classList.remove('rolling');
@@ -655,7 +656,7 @@ document.getElementById('lotteryStart').onclick=async function(){
 document.getElementById('lotteryReset').onclick=async function(){
   if(!isLeader){ alert('仅班长可重置本轮'); return; }
   if(!confirm('确定重置本轮？\n重置后，所有同学将重新进入可抽范围（历史记录仍保留）。')) return;
-  const { error } = await db.from('draws').insert([{ round_id:'round-reset', seq:0, student_id:ROUND_RESET_ID, student_name:'本轮重置', scope:'all', exclude_drawr:false, note:'班长重置本轮', operator_id:myId, operator_name:myName }]);
+  const { error } = await db.from('draws').insert([{ round_id:genUuid(), seq:0, student_id:ROUND_RESET_ID, student_name:'本轮重置', scope:'all', exclude_drawr:false, note:'班长重置本轮', operator_id:myId, operator_name:myName }]);
   if(error){ alert('重置失败：'+error.message); return; }
   await loadDraws();
   document.getElementById('lotteryNum').textContent='--';
