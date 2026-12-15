@@ -146,6 +146,24 @@ body.locked{overflow:hidden;}
 .lottery-controls select option{background:#0a1120;color:#eef3ff;}
 .lottery-controls input:disabled,.lottery-controls select:disabled{opacity:.55;cursor:not-allowed;}
 .auto-exempt{font-size:12px;color:var(--accent);border:1px solid rgba(34,216,198,.35);border-radius:20px;padding:5px 12px;background:rgba(34,216,198,.08);}
+.card-hint{margin-left:auto;font-size:12px;color:var(--text-2);font-weight:400;letter-spacing:0;}
+#exemptStudent{min-width:190px;}
+.round-drawn-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;text-align:left;}
+@media(max-width:700px){.round-drawn-list{grid-template-columns:1fr;}}
+.round-drawn-item{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.04);}
+.round-drawn-item.exempt{border-color:rgba(240,160,32,.42);background:rgba(240,160,32,.07);}
+.round-drawn-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.round-drawn-no{font-family:var(--tech);font-size:11px;color:var(--text-2);min-width:18px;}
+.round-drawn-name{font-size:15px;font-weight:700;}
+.round-badge{display:inline-block;font-size:11px;border-radius:6px;padding:1px 7px;border:1px solid;white-space:nowrap;}
+.round-badge.drawn{color:var(--primary);border-color:rgba(79,123,255,.45);background:rgba(79,123,255,.08);}
+.round-badge.exempt{color:var(--warn);border-color:rgba(240,160,32,.5);background:rgba(240,160,32,.12);}
+.round-drawn-id{font-family:var(--tech);font-size:11px;color:var(--text-2);margin-left:auto;}
+.round-drawn-reason{font-size:12px;color:var(--text-2);margin-top:6px;line-height:1.6;word-break:break-word;}
+.round-drawn-item.exempt .round-drawn-reason{color:#ffd18a;}
+.round-drawn-meta{font-size:11px;color:var(--text-2);margin-top:4px;}
+.tag-exempt{display:inline-block;margin:0 6px;padding:1px 7px;border:1px solid rgba(240,160,32,.5);border-radius:6px;font-size:11px;color:var(--warn);background:rgba(240,160,32,.12);font-weight:500;}
+.draw-row.exempt-row .info{color:#d9b778;}
 .required{color:var(--danger);font-weight:700;}
 .lottery-msg{min-height:22px;font-size:13px;line-height:1.6;color:var(--text-2);margin:0 auto 6px;max-width:760px;word-break:break-word;}
 .lottery-msg.error{color:var(--danger);}
@@ -301,6 +319,29 @@ footer{text-align:center;color:var(--text-2);font-size:12px;padding:24px 0;}
 
       <div class="lottery-msg" id="lotteryMsg" role="status" aria-live="polite"></div>
       <div class="admin-panel" id="lotteryAdmin" style="display:none;"></div>
+    </div>
+
+    <div class="card" id="exemptCard" style="display:none;">
+      <div class="card-title"><span class="bar"></span>添加本轮免抽
+        <span class="card-hint">仅班长可操作</span>
+      </div>
+      <div class="role-note" style="margin-bottom:10px;">免抽同学会计入本轮已抽名单，并从本轮后续抽号池中排除；重置本轮后失效。</div>
+      <div class="lottery-controls">
+        <label>选择同学
+          <select id="exemptStudent"><option value="">请选择同学</option></select>
+        </label>
+        <label for="exemptReason">免抽原因 <span class="required">*</span></label>
+        <input type="text" id="exemptReason" maxlength="100" placeholder="必填，例如：请假 / 身体不适" aria-required="true" autocomplete="off">
+        <button class="btn" id="exemptAdd">添加本轮免抽</button>
+      </div>
+      <div class="lottery-msg" id="exemptMsg" role="status" aria-live="polite"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="bar"></span>本轮已抽名单
+        <span class="card-hint" id="roundDrawnSummary"></span>
+      </div>
+      <div class="round-drawn-list" id="roundDrawnList"></div>
     </div>
 
     <div class="card">
@@ -463,6 +504,13 @@ function setLotteryMessage(message, type = '') {
   el.className = 'lottery-msg' + (type ? ' ' + type : '');
 }
 
+function setExemptMessage(message, type = '') {
+  const el = document.getElementById('exemptMsg');
+  if (!el) return;
+  el.textContent = message || '';
+  el.className = 'lottery-msg' + (type ? ' ' + type : '');
+}
+
 /* ================= 数据库连接 ================= */
 function ensureDb() {
   if (db) return Promise.resolve(db);
@@ -597,6 +645,11 @@ function logout() {
     showToast('抽号进行中，请稍候再退出登录', 'warning');
     return;
   }
+  const exemptReasonEl = document.getElementById('exemptReason');
+  const exemptStudentEl = document.getElementById('exemptStudent');
+  if (exemptReasonEl) exemptReasonEl.value = '';
+  if (exemptStudentEl) exemptStudentEl.value = '';
+  setExemptMessage('');
   currentUser = null;
   myId = '';
   myName = '';
@@ -756,6 +809,8 @@ function applyDraws(rows) {
   fillDrawFilter();
   renderDrawLog();
   renderLotteryRoundInfo();
+  renderExemptControls();
+  renderRoundDrawnList();
 }
 
 async function loadDraws(options = {}) {
@@ -788,6 +843,8 @@ function refreshAuthUI() {
   renderLotteryControls();
   renderLotteryRoundInfo();
   renderDrawLog();
+  renderExemptControls();
+  renderRoundDrawnList();
 }
 
 /* ================= 相册 ================= */
@@ -1140,6 +1197,17 @@ function isRoundMarker(d) {
   return !!d && d.student_id === ROUND_MARKER_ID;
 }
 
+// 免抽记录复用 draws 表：非轮次标记且 seq=0 的记录表示本轮免抽
+// （正常抽号记录从 seq=1 开始）。
+function isExemptRecord(d) {
+  return !!d
+    && !isRoundMarker(d)
+    && d.seq !== null
+    && d.seq !== undefined
+    && d.seq !== ''
+    && Number(d.seq) === 0;
+}
+
 function roundMarkerLabel(d) {
   return d && d.student_name === ROUND_START_LABEL
     ? '新一轮抽号开始'
@@ -1179,13 +1247,21 @@ function getEligibleMembers(scope) {
 
 function getRoundSummary() {
   const total = roster.length;
-  const ids = getRoundDrawnIds();
-  const drawnCount = roster.reduce((count, m) => count + (ids.has(m.student_id) ? 1 : 0), 0);
+  const rows = getCurrentRoundRows();
+  const exemptIds = new Set(rows.filter(isExemptRecord).map(d => d.student_id));
+  const actualIds = new Set(rows.filter(d => !isExemptRecord(d)).map(d => d.student_id));
+  const handledIds = new Set([...exemptIds, ...actualIds]);
+  const countInRoster = ids => roster.reduce((count, m) => count + (ids.has(m.student_id) ? 1 : 0), 0);
+  const exemptCount = countInRoster(exemptIds);
+  const handledCount = countInRoster(handledIds);
   return {
     started: !!getCurrentRoundMarker(),
     total,
-    drawnCount,
-    remaining: Math.max(0, total - drawnCount)
+    drawnCount: handledCount,
+    handledCount,
+    actualCount: Math.max(0, handledCount - exemptCount),
+    exemptCount,
+    remaining: Math.max(0, total - handledCount)
   };
 }
 
@@ -1205,12 +1281,14 @@ function renderLotteryRoundInfo() {
 
   if (!summary.started) {
     html = '<span class="round-pill">本轮尚未开始</span>'
-      + '首次抽号时会自动开始新一轮；本轮内每位同学只会被抽中一次。当前范围可抽 ' + eligible + ' 人。';
+      + '首次抽号或添加免抽时会自动开始新一轮；本轮内每位同学只会被抽中一次。当前范围可抽 ' + eligible + ' 人。';
   } else if (summary.remaining === 0) {
-    html = '<span class="round-pill done">本轮已抽完 ' + summary.drawnCount + ' / ' + summary.total + '</span>'
-      + '全班同学本轮均已被抽中，' + (isLeader ? '请点击「重置本轮抽号」开始下一轮。' : '请等待班长重置本轮抽号。');
+    html = '<span class="round-pill done">本轮已完成 ' + summary.drawnCount + ' / ' + summary.total
+      + '（抽中 ' + summary.actualCount + ' · 免抽 ' + summary.exemptCount + '）</span>'
+      + '全班同学本轮均已被抽中或免抽，' + (isLeader ? '请点击「重置本轮抽号」开始下一轮。' : '请等待班长重置本轮抽号。');
   } else {
-    html = '<span class="round-pill">本轮进度 ' + summary.drawnCount + ' / ' + summary.total + '</span>'
+    html = '<span class="round-pill">本轮进度 ' + summary.drawnCount + ' / ' + summary.total
+      + '（抽中 ' + summary.actualCount + ' · 免抽 ' + summary.exemptCount + '）</span>'
       + '剩余 ' + summary.remaining + ' 人；当前范围可抽 ' + eligible + ' 人。';
     if (eligible === 0) html += ' <span class="round-warn">当前范围已无可抽人员，请切换范围。</span>';
     html += ' 本轮已抽中者自动免抽。';
@@ -1227,13 +1305,13 @@ function renderLotteryAdmin() {
   let note = '';
 
   if (!currentUser) {
-    note = '请先登录。抽号仅限班长和班委使用，重置本轮抽号仅限班长操作。';
+    note = '请先登录。抽号仅限班长和班委使用，本轮免抽设置与重置本轮抽号仅限班长操作。';
   } else if (!isCommittee) {
-    note = '当前账号没有抽号权限。抽号仅限班长和班委使用，重置本轮抽号仅限班长操作。';
+    note = '当前账号没有抽号权限。抽号仅限班长和班委使用，本轮免抽设置与重置本轮抽号仅限班长操作。';
   } else {
     note = '当前操作人：' + escapeHtml(myName) + '（' + (isLeader ? '班长' : '班委') + '）。'
       + '每次抽号前必须填写抽号原因。'
-      + (isLeader ? '您可以重置本轮抽号。' : '重置本轮抽号仅班长可以操作。');
+      + (isLeader ? '您可以重置本轮抽号、添加本轮免抽。' : '本轮免抽设置与重置本轮抽号仅班长可以操作。');
   }
 
   box.innerHTML = '<h4>抽号控制台</h4><div class="role-note">' + note + '</div>';
@@ -1255,6 +1333,76 @@ function renderLotteryControls() {
   resetBtn.disabled = rolling || !isLeader;
   resetBtn.title = isLeader ? '重新开始一轮（仅班长可操作）' : '仅班长可重置本轮抽号';
   startBtn.textContent = rolling ? '处理中…' : '开始抽号';
+}
+
+function renderExemptControls() {
+  const card = document.getElementById('exemptCard');
+  const select = document.getElementById('exemptStudent');
+  const reasonEl = document.getElementById('exemptReason');
+  const addBtn = document.getElementById('exemptAdd');
+  if (!card || !select || !reasonEl || !addBtn) return;
+
+  const canSet = !!currentUser && isLeader;
+  card.style.display = canSet ? '' : 'none';
+  if (!canSet) return;
+
+  const current = select.value;
+  const candidates = getEligibleMembers('all');
+  if (!candidates.length) {
+    select.innerHTML = '<option value="">本轮可添加的同学为空</option>';
+    select.value = '';
+  } else {
+    select.innerHTML = '<option value="">请选择同学</option>' + candidates.map(m => {
+      return '<option value="' + escapeHtml(m.student_id) + '">'
+        + escapeHtml(m.name) + '（' + escapeHtml(m.student_id) + '）</option>';
+    }).join('');
+    select.value = candidates.some(m => String(m.student_id) === String(current)) ? current : '';
+  }
+
+  select.disabled = rolling || !candidates.length;
+  reasonEl.disabled = rolling || !candidates.length;
+  addBtn.disabled = rolling || !candidates.length;
+  addBtn.textContent = rolling ? '处理中…' : '添加本轮免抽';
+}
+
+function renderRoundDrawnList() {
+  const box = document.getElementById('roundDrawnList');
+  const summaryEl = document.getElementById('roundDrawnSummary');
+  if (!box) return;
+
+  const summary = getRoundSummary();
+  if (summaryEl) {
+    summaryEl.textContent = summary.started
+      ? '共 ' + summary.drawnCount + ' 人：抽中 ' + summary.actualCount + ' · 免抽 ' + summary.exemptCount
+      : '';
+  }
+
+  if (!summary.started) {
+    box.innerHTML = '<div class="empty">本轮尚未开始</div>';
+    return;
+  }
+
+  const rows = getCurrentRoundRows().slice().sort((a, b) => Number(a.id) - Number(b.id));
+  if (!rows.length) {
+    box.innerHTML = '<div class="empty">本轮暂无已抽或免抽记录</div>';
+    return;
+  }
+
+  box.innerHTML = rows.map((d, index) => {
+    const exempt = isExemptRecord(d);
+    return '<div class="round-drawn-item' + (exempt ? ' exempt' : '') + '">'
+      + '<div class="round-drawn-head">'
+      + '<span class="round-drawn-no">' + (index + 1) + '</span>'
+      + '<span class="round-drawn-name">' + escapeHtml(d.student_name) + '</span>'
+      + '<span class="round-badge ' + (exempt ? 'exempt' : 'drawn') + '">' + (exempt ? '免抽' : '抽中') + '</span>'
+      + '<span class="round-drawn-id">' + escapeHtml(d.student_id) + '</span>'
+      + '</div>'
+      + '<div class="round-drawn-reason">' + (exempt ? '免抽理由：' : '抽号原因：')
+      + escapeHtml(d.note || '未填写原因') + '</div>'
+      + '<div class="round-drawn-meta">' + escapeHtml(d.operator_name || '')
+      + (exempt ? ' 添加' : ' 抽号') + ' · ' + fmtTime(d.created_at) + '</div>'
+      + '</div>';
+  }).join('');
 }
 
 function fillDrawFilter() {
@@ -1292,6 +1440,14 @@ function renderDrawLog() {
         + (d.operator_name ? ' · ' + escapeHtml(d.operator_name) : '')
         + ' · ' + fmtTime(d.created_at) + ' ——</div></div>';
     }
+    if (isExemptRecord(d)) {
+      return '<div class="draw-row exempt-row">'
+        + '<div class="who">' + escapeHtml(d.student_name)
+        + '<span class="tag-exempt">免抽</span>'
+        + '<span class="id">' + escapeHtml(d.student_id) + '</span></div>'
+        + '<div class="info">免抽理由：' + escapeHtml(d.note || '未填写原因')
+        + ' · ' + escapeHtml(d.operator_name || '') + ' 添加 · ' + fmtTime(d.created_at) + '</div></div>';
+    }
     return '<div class="draw-row">'
       + '<div class="who">' + escapeHtml(d.student_name)
       + '<span class="id">' + escapeHtml(d.student_id) + '</span></div>'
@@ -1313,6 +1469,37 @@ function makeMarkerRow(studentName, note) {
     operator_name: myName,
     created_at: new Date().toISOString()
   };
+}
+
+function makeExemptionRow(member, reason) {
+  return {
+    round_id: genUuid(),
+    // seq=0 是免抽记录的标记（正常抽号从 seq=1 开始）。
+    seq: 0,
+    student_id: member.student_id,
+    student_name: member.name,
+    scope: 'all',
+    exclude_drawn: true,
+    note: reason,
+    operator_id: myId,
+    operator_name: myName,
+    created_at: new Date().toISOString()
+  };
+}
+
+async function ensureRoundStarted() {
+  if (getCurrentRoundMarker()) return;
+  setLotteryMessage('正在开启新一轮…', '');
+  const { error } = await db.from('draws').insert([
+    makeMarkerRow(ROUND_START_LABEL, '自动开始新一轮')
+  ]);
+  if (error) throw new Error('开启新一轮失败：' + dbErrorMessage(error));
+  if (!(await loadDraws({ silent: true }))) {
+    throw new Error('新一轮已开启，但读取本轮状态失败，请重试');
+  }
+  if (!getCurrentRoundMarker()) {
+    throw new Error('新一轮状态异常，请刷新页面后重试');
+  }
 }
 
 /* ================= 抽号：执行 ================= */
@@ -1353,6 +1540,7 @@ async function handleLotteryStart() {
 
   rolling = true;
   renderLotteryControls();
+  renderExemptControls();
   numEl.textContent = '--';
   numEl.classList.remove('rolling');
   setLotteryMessage('正在准备本轮抽号…', '');
@@ -1364,24 +1552,12 @@ async function handleLotteryStart() {
     }
 
     // 首次使用时自动开启新一轮，历史记录仍保留
-    if (!getCurrentRoundMarker()) {
-      setLotteryMessage('正在开启新一轮…', '');
-      const { error } = await db.from('draws').insert([
-        makeMarkerRow(ROUND_START_LABEL, '首次抽号，自动开始新一轮')
-      ]);
-      if (error) throw new Error('开启新一轮失败：' + dbErrorMessage(error));
-      if (!(await loadDraws({ silent: true }))) {
-        throw new Error('新一轮已开启，但读取本轮状态失败，请重试');
-      }
-      if (!getCurrentRoundMarker()) {
-        throw new Error('新一轮状态异常，请刷新页面后重试');
-      }
-    }
+    await ensureRoundStarted();
 
     let candidates = getEligibleMembers(scope);
     if (!candidates.length) {
       throw new Error(getRoundSummary().remaining === 0
-        ? '本轮全班同学已全部抽中，请班长重置本轮抽号后再抽'
+        ? '本轮全部同学已抽中或免抽，请班长重置本轮抽号后再抽'
         : '本轮该范围内已没有可抽的同学，请切换范围');
     }
     if (candidates.length < count) {
@@ -1405,7 +1581,7 @@ async function handleLotteryStart() {
     candidates = getEligibleMembers(scope);
     if (!candidates.length) {
       throw new Error(getRoundSummary().remaining === 0
-        ? '本轮全班同学已全部抽中，请班长重置本轮抽号后再抽'
+        ? '本轮全部同学已抽中或免抽，请班长重置本轮抽号后再抽'
         : '本轮该范围内已没有可抽的同学，请切换范围');
     }
     if (candidates.length < count) {
@@ -1454,6 +1630,78 @@ async function handleLotteryStart() {
     rolling = false;
     renderLotteryControls();
     renderLotteryRoundInfo();
+    renderExemptControls();
+    renderRoundDrawnList();
+  }
+}
+
+async function handleAddExemption() {
+  if (rolling) return;
+  if (!currentUser || !isLeader) {
+    setExemptMessage('添加本轮免抽仅班长可以操作。', 'error');
+    return;
+  }
+
+  const studentEl = document.getElementById('exemptStudent');
+  const reasonEl = document.getElementById('exemptReason');
+  const studentId = (studentEl.value || '').trim();
+  const reason = (reasonEl.value || '').trim();
+
+  if (!reason) {
+    setExemptMessage('添加免抽前必须先填写免抽原因。', 'error');
+    reasonEl.focus();
+    return;
+  }
+  if (!studentId) {
+    setExemptMessage('请选择要添加免抽的同学。', 'error');
+    studentEl.focus();
+    return;
+  }
+
+  const member = roster.find(m => String(m.student_id) === String(studentId));
+  if (!member) {
+    setExemptMessage('未找到该同学，请刷新页面后重试。', 'error');
+    return;
+  }
+
+  rolling = true;
+  renderLotteryControls();
+  renderExemptControls();
+  setExemptMessage('正在添加本轮免抽…', '');
+
+  try {
+    if (!(await loadDraws({ silent: true }))) {
+      throw new Error('读取抽号记录失败，请检查网络后重试');
+    }
+    await ensureRoundStarted();
+
+    if (getRoundDrawnIds().has(member.student_id)) {
+      throw new Error(member.name + ' 本轮已抽中或已设置免抽，不能重复添加');
+    }
+
+    const { error } = await db.from('draws').insert([
+      makeExemptionRow(member, reason)
+    ]);
+    if (error) throw new Error('免抽记录保存失败：' + dbErrorMessage(error));
+
+    reasonEl.value = '';
+    studentEl.value = '';
+    const reloaded = await loadDraws({ silent: true });
+    if (reloaded) {
+      setExemptMessage('已将 ' + member.name + ' 添加为本轮免抽，并计入本轮已抽名单。', 'success');
+    } else {
+      setExemptMessage('免抽已添加，但记录刷新失败，请刷新页面查看。', 'warning');
+    }
+    showToast('已添加本轮免抽：' + member.name, 'success');
+  } catch (e) {
+    console.error('添加本轮免抽失败:', e);
+    setExemptMessage(e && e.message ? e.message : '添加失败，请稍后重试', 'error');
+  } finally {
+    rolling = false;
+    renderLotteryControls();
+    renderLotteryRoundInfo();
+    renderExemptControls();
+    renderRoundDrawnList();
   }
 }
 
@@ -1463,13 +1711,14 @@ async function handleLotteryReset() {
     setLotteryMessage('重置本轮抽号仅班长可以操作。', 'error');
     return;
   }
-  if (!confirm('确定重置本轮抽号？\n\n重置后，全班同学都会重新进入可抽范围；历史抽号记录仍会保留。')) return;
+  if (!confirm('确定重置本轮抽号？\n\n重置后，全班同学都会重新进入可抽范围，本轮已设置的免抽名单也会同时失效；历史抽号记录仍会保留。')) return;
 
   const numEl = document.getElementById('lotteryNum');
   const reasonEl = document.getElementById('lotteryNote');
 
   rolling = true;
   renderLotteryControls();
+  renderExemptControls();
 
   try {
     const { error } = await db.from('draws').insert([
@@ -1482,6 +1731,7 @@ async function handleLotteryReset() {
 
     numEl.textContent = '--';
     reasonEl.value = '';
+    setExemptMessage('');
     setLotteryMessage('本轮已重置，所有同学重新进入可抽范围。', 'success');
     showToast('本轮抽号已重置', 'success');
   } catch (e) {
@@ -1491,6 +1741,8 @@ async function handleLotteryReset() {
     rolling = false;
     renderLotteryControls();
     renderLotteryRoundInfo();
+    renderExemptControls();
+    renderRoundDrawnList();
   }
 }
 
@@ -1563,6 +1815,10 @@ function bindEvents() {
 
   document.getElementById('lotteryStart').onclick = handleLotteryStart;
   document.getElementById('lotteryReset').onclick = handleLotteryReset;
+  document.getElementById('exemptAdd').onclick = handleAddExemption;
+  document.getElementById('exemptReason').addEventListener('keydown', e => {
+    if (e.key === 'Enter') handleAddExemption();
+  });
   document.getElementById('lotteryScope').addEventListener('change', renderLotteryRoundInfo);
   document.getElementById('drawFilter').onchange = renderDrawLog;
 }
