@@ -148,6 +148,16 @@ body.locked{overflow:hidden;}
 .auto-exempt{font-size:12px;color:var(--accent);border:1px solid rgba(34,216,198,.35);border-radius:20px;padding:5px 12px;background:rgba(34,216,198,.08);}
 .card-hint{margin-left:auto;font-size:12px;color:var(--text-2);font-weight:400;letter-spacing:0;}
 #exemptStudent{min-width:190px;}
+#undoPassword{min-width:220px;text-align:left;}
+.undo-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:820px;margin:0 auto 8px;}
+@media(max-width:700px){.undo-actions{grid-template-columns:1fr;}}
+.undo-block{padding:14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03);text-align:left;}
+.undo-block-title{font-size:14px;font-weight:600;margin-bottom:6px;}
+.undo-block-desc{font-size:12px;color:var(--text-2);line-height:1.6;margin-bottom:10px;word-break:break-word;}
+.undo-block label{display:block;font-size:12px;color:var(--text-2);margin-bottom:8px;}
+.undo-block select{width:100%;padding:8px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.06);color:var(--text);font-size:13px;margin-bottom:10px;}
+.undo-block select option{background:#0a1120;color:#eef3ff;}
+.undo-block .btn{width:100%;padding:9px 14px;font-size:14px;}
 .round-drawn-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;text-align:left;}
 @media(max-width:700px){.round-drawn-list{grid-template-columns:1fr;}}
 .round-drawn-item{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.04);}
@@ -163,7 +173,11 @@ body.locked{overflow:hidden;}
 .round-drawn-item.exempt .round-drawn-reason{color:#ffd18a;}
 .round-drawn-meta{font-size:11px;color:var(--text-2);margin-top:4px;}
 .tag-exempt{display:inline-block;margin:0 6px;padding:1px 7px;border:1px solid rgba(240,160,32,.5);border-radius:6px;font-size:11px;color:var(--warn);background:rgba(240,160,32,.12);font-weight:500;}
+.tag-canceled{display:inline-block;margin:0 6px;padding:1px 7px;border:1px solid rgba(255,107,98,.5);border-radius:6px;font-size:11px;color:var(--danger);background:rgba(255,107,98,.10);font-weight:500;}
 .draw-row.exempt-row .info{color:#d9b778;}
+.draw-row.canceled-row{opacity:.68;}
+.draw-row.undo-row{justify-content:center;}
+.draw-row.undo-row .info{flex:1;text-align:center;color:#ffb37a;min-width:0;}
 .required{color:var(--danger);font-weight:700;}
 .lottery-msg{min-height:22px;font-size:13px;line-height:1.6;color:var(--text-2);margin:0 auto 6px;max-width:760px;word-break:break-word;}
 .lottery-msg.error{color:var(--danger);}
@@ -337,6 +351,31 @@ footer{text-align:center;color:var(--text-2);font-size:12px;padding:24px 0;}
       <div class="lottery-msg" id="exemptMsg" role="status" aria-live="polite"></div>
     </div>
 
+    <div class="card" id="undoCard" style="display:none;">
+      <div class="card-title"><span class="bar"></span>撤销操作
+        <span class="card-hint">仅班长 · 需撤销密码</span>
+      </div>
+      <div class="role-note" style="margin-bottom:10px;">撤销只影响本轮对应记录；被撤销的抽取或免抽会重新进入本轮可抽范围，完整抽取记录仍会保留并标记“已撤销”。</div>
+      <div class="lottery-controls">
+        <label for="undoPassword">撤销密码 <span class="required">*</span></label>
+        <input type="password" id="undoPassword" maxlength="32" placeholder="请输入撤销密码" autocomplete="off" aria-required="true">
+      </div>
+      <div class="undo-actions">
+        <div class="undo-block">
+          <div class="undo-block-title">撤销本次抽取结果</div>
+          <div class="undo-block-desc" id="undoDrawInfo">本轮暂无可撤销的抽取结果。</div>
+          <button type="button" class="btn ghost" id="undoDrawBtn">撤销本次抽取结果</button>
+        </div>
+        <div class="undo-block">
+          <div class="undo-block-title">撤销免抽</div>
+          <label for="undoExemptTarget">选择要撤销的免抽记录</label>
+          <select id="undoExemptTarget"><option value="">本轮暂无免抽记录</option></select>
+          <button type="button" class="btn ghost" id="undoExemptBtn">撤销免抽</button>
+        </div>
+      </div>
+      <div class="lottery-msg" id="undoMsg" role="status" aria-live="polite"></div>
+    </div>
+
     <div class="card">
       <div class="card-title"><span class="bar"></span>本轮已抽名单
         <span class="card-hint" id="roundDrawnSummary"></span>
@@ -391,6 +430,9 @@ const SUPABASE_ANON_KEY = "sb_publishable_HeymgGzXhw0rAYxIFeZQ6w_7AX_5Q90";
 const ROUND_MARKER_ID = '__ROUND_RESET__';
 const ROUND_START_LABEL = '本轮开始';
 const ROUND_RESET_LABEL = '本轮重置';
+const UNDO_DRAW_MARKER_ID = '__UNDO_DRAW__';
+const UNDO_EXEMPT_MARKER_ID = '__UNDO_EXEMPT__';
+const UNDO_PASSWORD = '264080303';
 const PAGE_SIZE = 1000;
 const MAX_DRAW_ROWS = 20000;
 
@@ -506,6 +548,13 @@ function setLotteryMessage(message, type = '') {
 
 function setExemptMessage(message, type = '') {
   const el = document.getElementById('exemptMsg');
+  if (!el) return;
+  el.textContent = message || '';
+  el.className = 'lottery-msg' + (type ? ' ' + type : '');
+}
+
+function setUndoMessage(message, type = '') {
+  const el = document.getElementById('undoMsg');
   if (!el) return;
   el.textContent = message || '';
   el.className = 'lottery-msg' + (type ? ' ' + type : '');
@@ -650,6 +699,9 @@ function logout() {
   if (exemptReasonEl) exemptReasonEl.value = '';
   if (exemptStudentEl) exemptStudentEl.value = '';
   setExemptMessage('');
+  const undoPasswordEl = document.getElementById('undoPassword');
+  if (undoPasswordEl) undoPasswordEl.value = '';
+  setUndoMessage('');
   currentUser = null;
   myId = '';
   myName = '';
@@ -811,6 +863,7 @@ function applyDraws(rows) {
   renderLotteryRoundInfo();
   renderExemptControls();
   renderRoundDrawnList();
+  renderUndoControls();
 }
 
 async function loadDraws(options = {}) {
@@ -845,6 +898,7 @@ function refreshAuthUI() {
   renderDrawLog();
   renderExemptControls();
   renderRoundDrawnList();
+  renderUndoControls();
 }
 
 /* ================= 相册 ================= */
@@ -1197,15 +1251,48 @@ function isRoundMarker(d) {
   return !!d && d.student_id === ROUND_MARKER_ID;
 }
 
-// 免抽记录复用 draws 表：非轮次标记且 seq=0 的记录表示本轮免抽
+function isUndoDrawRecord(d) {
+  return !!d && d.student_id === UNDO_DRAW_MARKER_ID;
+}
+
+function isUndoExemptRecord(d) {
+  return !!d && d.student_id === UNDO_EXEMPT_MARKER_ID;
+}
+
+function isUndoRecord(d) {
+  return isUndoDrawRecord(d) || isUndoExemptRecord(d);
+}
+
+function isSystemRecord(d) {
+  return isRoundMarker(d) || isUndoRecord(d);
+}
+
+// 免抽记录复用 draws 表：非系统标记且 seq=0 的记录表示本轮免抽
 // （正常抽号记录从 seq=1 开始）。
 function isExemptRecord(d) {
   return !!d
-    && !isRoundMarker(d)
+    && !isSystemRecord(d)
     && d.seq !== null
     && d.seq !== undefined
     && d.seq !== ''
     && Number(d.seq) === 0;
+}
+
+function getUndoCancellations() {
+  const drawRoundIds = new Set();
+  const exemptRoundIds = new Set();
+  for (const d of draws) {
+    if (isUndoDrawRecord(d)) drawRoundIds.add(d.round_id);
+    else if (isUndoExemptRecord(d)) exemptRoundIds.add(d.round_id);
+  }
+  return { drawRoundIds, exemptRoundIds };
+}
+
+function isCanceledRow(d, cancellation) {
+  if (!d || isSystemRecord(d)) return false;
+  const info = cancellation || getUndoCancellations();
+  if (isExemptRecord(d)) return info.exemptRoundIds.has(d.round_id);
+  return info.drawRoundIds.has(d.round_id);
 }
 
 function roundMarkerLabel(d) {
@@ -1227,7 +1314,12 @@ function getCurrentRoundRows() {
   const marker = getCurrentRoundMarker();
   if (!marker) return [];
   const markerId = Number(marker.id);
-  return draws.filter(d => !isRoundMarker(d) && Number(d.id) > markerId);
+  const cancellation = getUndoCancellations();
+  return draws.filter(d => {
+    return !isSystemRecord(d)
+      && Number(d.id) > markerId
+      && !isCanceledRow(d, cancellation);
+  });
 }
 
 function getRoundDrawnIds() {
@@ -1263,6 +1355,30 @@ function getRoundSummary() {
     exemptCount,
     remaining: Math.max(0, total - handledCount)
   };
+}
+
+function getLatestDrawBatch() {
+  const rows = getCurrentRoundRows().filter(d => !isExemptRecord(d));
+  if (!rows.length) return null;
+  let latest = rows[0];
+  for (const d of rows) {
+    if (Number(d.id) > Number(latest.id)) latest = d;
+  }
+  const batchRows = rows
+    .filter(d => d.round_id === latest.round_id)
+    .sort((a, b) => Number(a.seq) - Number(b.seq) || Number(a.id) - Number(b.id));
+  return {
+    roundId: latest.round_id,
+    rows: batchRows,
+    createdAt: latest.created_at,
+    operatorName: latest.operator_name || ''
+  };
+}
+
+function getCurrentExemptions() {
+  return getCurrentRoundRows()
+    .filter(isExemptRecord)
+    .sort((a, b) => Number(a.id) - Number(b.id));
 }
 
 function renderLotteryRoundInfo() {
@@ -1305,13 +1421,13 @@ function renderLotteryAdmin() {
   let note = '';
 
   if (!currentUser) {
-    note = '请先登录。抽号仅限班长和班委使用，本轮免抽设置与重置本轮抽号仅限班长操作。';
+    note = '请先登录。抽号仅限班长和班委使用，本轮免抽设置、撤销操作与重置本轮抽号仅限班长操作。';
   } else if (!isCommittee) {
-    note = '当前账号没有抽号权限。抽号仅限班长和班委使用，本轮免抽设置与重置本轮抽号仅限班长操作。';
+    note = '当前账号没有抽号权限。抽号仅限班长和班委使用，本轮免抽设置、撤销操作与重置本轮抽号仅限班长操作。';
   } else {
     note = '当前操作人：' + escapeHtml(myName) + '（' + (isLeader ? '班长' : '班委') + '）。'
       + '每次抽号前必须填写抽号原因。'
-      + (isLeader ? '您可以重置本轮抽号、添加本轮免抽。' : '本轮免抽设置与重置本轮抽号仅班长可以操作。');
+      + (isLeader ? '您可以重置本轮抽号、添加本轮免抽和使用撤销操作。' : '本轮免抽设置、撤销操作与重置本轮抽号仅班长可以操作。');
   }
 
   box.innerHTML = '<h4>抽号控制台</h4><div class="role-note">' + note + '</div>';
@@ -1333,6 +1449,7 @@ function renderLotteryControls() {
   resetBtn.disabled = rolling || !isLeader;
   resetBtn.title = isLeader ? '重新开始一轮（仅班长可操作）' : '仅班长可重置本轮抽号';
   startBtn.textContent = rolling ? '处理中…' : '开始抽号';
+  renderUndoControls();
 }
 
 function renderExemptControls() {
@@ -1363,6 +1480,49 @@ function renderExemptControls() {
   reasonEl.disabled = rolling || !candidates.length;
   addBtn.disabled = rolling || !candidates.length;
   addBtn.textContent = rolling ? '处理中…' : '添加本轮免抽';
+}
+
+function renderUndoControls() {
+  const card = document.getElementById('undoCard');
+  const passwordEl = document.getElementById('undoPassword');
+  const drawInfo = document.getElementById('undoDrawInfo');
+  const drawBtn = document.getElementById('undoDrawBtn');
+  const targetEl = document.getElementById('undoExemptTarget');
+  const exemptBtn = document.getElementById('undoExemptBtn');
+  if (!card || !passwordEl || !drawInfo || !drawBtn || !targetEl || !exemptBtn) return;
+
+  const canUndo = !!currentUser && isLeader;
+  card.style.display = canUndo ? '' : 'none';
+  if (!canUndo) return;
+
+  const batch = getLatestDrawBatch();
+  if (batch) {
+    const names = batch.rows.map(d => d.student_name).join('、');
+    drawInfo.textContent = '最近一次抽取：' + names
+      + '（' + batch.operatorName + ' · ' + fmtTime(batch.createdAt) + '）';
+  } else {
+    drawInfo.textContent = '本轮暂无可撤销的抽取结果。';
+  }
+  drawBtn.disabled = rolling || !batch;
+
+  const exemptions = getCurrentExemptions();
+  const current = targetEl.value;
+  if (!exemptions.length) {
+    targetEl.innerHTML = '<option value="">本轮暂无免抽记录</option>';
+    targetEl.value = '';
+  } else {
+    targetEl.innerHTML = exemptions.map(d => {
+      return '<option value="' + escapeHtml(String(d.id)) + '">'
+        + escapeHtml(d.student_name) + '（' + escapeHtml(d.note || '未填写原因') + '）</option>';
+    }).join('');
+    targetEl.value = exemptions.some(d => String(d.id) === String(current)) ? current : '';
+  }
+  targetEl.disabled = rolling || !exemptions.length;
+  exemptBtn.disabled = rolling || !exemptions.length;
+
+  passwordEl.disabled = rolling;
+  drawBtn.textContent = rolling ? '处理中…' : '撤销本次抽取结果';
+  exemptBtn.textContent = rolling ? '处理中…' : '撤销免抽';
 }
 
 function renderRoundDrawnList() {
@@ -1409,7 +1569,7 @@ function fillDrawFilter() {
   const sel = document.getElementById('drawFilter');
   if (!sel) return;
   const current = sel.value;
-  const ids = [...new Set(draws.filter(d => !isRoundMarker(d)).map(d => d.student_id))];
+  const ids = [...new Set(draws.filter(d => !isSystemRecord(d)).map(d => d.student_id))];
 
   sel.innerHTML = '<option value="">全部人员</option>' + ids.map(id => {
     const m = roster.find(x => x.student_id === id);
@@ -1425,13 +1585,15 @@ function renderDrawLog() {
   const filterEl = document.getElementById('drawFilter');
   const filter = filterEl ? filterEl.value : '';
   const list = filter
-    ? draws.filter(d => !isRoundMarker(d) && d.student_id === filter)
+    ? draws.filter(d => !isSystemRecord(d) && d.student_id === filter)
     : draws;
 
   if (!list.length) {
     box.innerHTML = '<div class="empty">暂无抽号记录</div>';
     return;
   }
+
+  const cancellation = getUndoCancellations();
 
   box.innerHTML = list.map(d => {
     if (isRoundMarker(d)) {
@@ -1440,16 +1602,25 @@ function renderDrawLog() {
         + (d.operator_name ? ' · ' + escapeHtml(d.operator_name) : '')
         + ' · ' + fmtTime(d.created_at) + ' ——</div></div>';
     }
+    if (isUndoRecord(d)) {
+      return '<div class="draw-row undo-row"><div class="info">—— '
+        + escapeHtml(d.operator_name || '')
+        + ' ' + escapeHtml(d.note || (isUndoDrawRecord(d) ? '撤销本次抽取结果' : '撤销免抽'))
+        + ' · ' + fmtTime(d.created_at) + ' ——</div></div>';
+    }
+    const canceled = isCanceledRow(d, cancellation);
     if (isExemptRecord(d)) {
-      return '<div class="draw-row exempt-row">'
+      return '<div class="draw-row exempt-row' + (canceled ? ' canceled-row' : '') + '">'
         + '<div class="who">' + escapeHtml(d.student_name)
         + '<span class="tag-exempt">免抽</span>'
+        + (canceled ? '<span class="tag-canceled">已撤销</span>' : '')
         + '<span class="id">' + escapeHtml(d.student_id) + '</span></div>'
         + '<div class="info">免抽理由：' + escapeHtml(d.note || '未填写原因')
         + ' · ' + escapeHtml(d.operator_name || '') + ' 添加 · ' + fmtTime(d.created_at) + '</div></div>';
     }
-    return '<div class="draw-row">'
+    return '<div class="draw-row' + (canceled ? ' canceled-row' : '') + '">'
       + '<div class="who">' + escapeHtml(d.student_name)
+      + (canceled ? '<span class="tag-canceled">已撤销</span>' : '')
       + '<span class="id">' + escapeHtml(d.student_id) + '</span></div>'
       + '<div class="info">' + escapeHtml(d.note || '未填写原因')
       + ' · ' + escapeHtml(d.operator_name || '') + ' 抽 · ' + fmtTime(d.created_at) + '</div></div>';
@@ -1481,6 +1652,21 @@ function makeExemptionRow(member, reason) {
     scope: 'all',
     exclude_drawn: true,
     note: reason,
+    operator_id: myId,
+    operator_name: myName,
+    created_at: new Date().toISOString()
+  };
+}
+
+function makeUndoRow(studentId, studentName, targetRoundId, note) {
+  return {
+    round_id: targetRoundId,
+    seq: 0,
+    student_id: studentId,
+    student_name: studentName,
+    scope: 'all',
+    exclude_drawn: true,
+    note,
     operator_id: myId,
     operator_name: myName,
     created_at: new Date().toISOString()
@@ -1705,6 +1891,136 @@ async function handleAddExemption() {
   }
 }
 
+function validateUndoAccess() {
+  if (!currentUser || !isLeader) {
+    setUndoMessage('撤销操作仅班长可以操作。', 'error');
+    return false;
+  }
+  const passwordEl = document.getElementById('undoPassword');
+  if (!passwordEl) return false;
+  const password = (passwordEl.value || '').trim();
+  if (!password) {
+    setUndoMessage('请输入撤销密码。', 'error');
+    passwordEl.focus();
+    return false;
+  }
+  if (password !== UNDO_PASSWORD) {
+    setUndoMessage('撤销密码错误。', 'error');
+    passwordEl.value = '';
+    passwordEl.focus();
+    return false;
+  }
+  return true;
+}
+
+async function handleUndoLastDraw() {
+  if (rolling) return;
+  if (!validateUndoAccess()) return;
+
+  const passwordEl = document.getElementById('undoPassword');
+  rolling = true;
+  renderLotteryControls();
+  renderExemptControls();
+  renderUndoControls();
+  setUndoMessage('正在撤销本次抽取结果…', '');
+
+  try {
+    if (!(await loadDraws({ silent: true }))) {
+      throw new Error('读取抽号记录失败，请检查网络后重试');
+    }
+    const batch = getLatestDrawBatch();
+    if (!batch) throw new Error('本轮暂无可撤销的抽取结果');
+
+    const names = batch.rows.map(d => d.student_name).join('、');
+    const { error } = await db.from('draws').insert([
+      makeUndoRow(
+        UNDO_DRAW_MARKER_ID,
+        '撤销抽取结果',
+        batch.roundId,
+        '撤销本次抽取结果：' + names
+      )
+    ]);
+    if (error) throw new Error('撤销记录保存失败：' + dbErrorMessage(error));
+
+    if (passwordEl) passwordEl.value = '';
+    const reloaded = await loadDraws({ silent: true });
+    if (reloaded) {
+      setUndoMessage('已撤销本次抽取结果：' + names + '。该结果已从本轮名单中移除。', 'success');
+    } else {
+      setUndoMessage('撤销成功，但记录刷新失败，请刷新页面查看。', 'warning');
+    }
+    showToast('已撤销本次抽取结果：' + names, 'success');
+  } catch (e) {
+    console.error('撤销本次抽取结果失败:', e);
+    setUndoMessage(e && e.message ? e.message : '撤销失败，请稍后重试', 'error');
+  } finally {
+    rolling = false;
+    renderLotteryControls();
+    renderExemptControls();
+    renderLotteryRoundInfo();
+    renderRoundDrawnList();
+    renderUndoControls();
+  }
+}
+
+async function handleUndoExemption() {
+  if (rolling) return;
+  if (!validateUndoAccess()) return;
+
+  const targetEl = document.getElementById('undoExemptTarget');
+  const passwordEl = document.getElementById('undoPassword');
+  const targetId = targetEl ? targetEl.value : '';
+  if (!targetId) {
+    setUndoMessage('请选择要撤销的免抽记录。', 'error');
+    if (targetEl) targetEl.focus();
+    return;
+  }
+
+  rolling = true;
+  renderLotteryControls();
+  renderExemptControls();
+  renderUndoControls();
+  setUndoMessage('正在撤销免抽…', '');
+
+  try {
+    if (!(await loadDraws({ silent: true }))) {
+      throw new Error('读取抽号记录失败，请检查网络后重试');
+    }
+    const target = getCurrentExemptions().find(d => String(d.id) === String(targetId));
+    if (!target) throw new Error('该免抽记录不存在或已被撤销，请重新选择');
+
+    const targetInfo = target.student_name + '（' + (target.note || '未填写原因') + '）';
+    const { error } = await db.from('draws').insert([
+      makeUndoRow(
+        UNDO_EXEMPT_MARKER_ID,
+        '撤销免抽',
+        target.round_id,
+        '撤销免抽：' + targetInfo
+      )
+    ]);
+    if (error) throw new Error('撤销记录保存失败：' + dbErrorMessage(error));
+
+    if (passwordEl) passwordEl.value = '';
+    const reloaded = await loadDraws({ silent: true });
+    if (reloaded) {
+      setUndoMessage('已撤销免抽：' + target.student_name + '。该同学重新进入本轮可抽范围。', 'success');
+    } else {
+      setUndoMessage('撤销成功，但记录刷新失败，请刷新页面查看。', 'warning');
+    }
+    showToast('已撤销免抽：' + target.student_name, 'success');
+  } catch (e) {
+    console.error('撤销免抽失败:', e);
+    setUndoMessage(e && e.message ? e.message : '撤销失败，请稍后重试', 'error');
+  } finally {
+    rolling = false;
+    renderLotteryControls();
+    renderExemptControls();
+    renderLotteryRoundInfo();
+    renderRoundDrawnList();
+    renderUndoControls();
+  }
+}
+
 async function handleLotteryReset() {
   if (rolling) return;
   if (!isLeader) {
@@ -1732,6 +2048,9 @@ async function handleLotteryReset() {
     numEl.textContent = '--';
     reasonEl.value = '';
     setExemptMessage('');
+    const undoPasswordEl = document.getElementById('undoPassword');
+    if (undoPasswordEl) undoPasswordEl.value = '';
+    setUndoMessage('');
     setLotteryMessage('本轮已重置，所有同学重新进入可抽范围。', 'success');
     showToast('本轮抽号已重置', 'success');
   } catch (e) {
@@ -1816,6 +2135,8 @@ function bindEvents() {
   document.getElementById('lotteryStart').onclick = handleLotteryStart;
   document.getElementById('lotteryReset').onclick = handleLotteryReset;
   document.getElementById('exemptAdd').onclick = handleAddExemption;
+  document.getElementById('undoDrawBtn').onclick = handleUndoLastDraw;
+  document.getElementById('undoExemptBtn').onclick = handleUndoExemption;
   document.getElementById('exemptReason').addEventListener('keydown', e => {
     if (e.key === 'Enter') handleAddExemption();
   });
