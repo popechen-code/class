@@ -515,6 +515,70 @@ body.feature-open,body.update-open{overflow:hidden;}
   .feature-form-actions .btn{flex:1;}
   .update-list li{padding:11px 12px;}
 }
+
+/* ================= 期末周考试倒计时 ================= */
+.exam-countdown-dock{position:absolute;left:clamp(14px,2.4vw,40px);top:50%;transform:translateY(-50%);z-index:6;width:clamp(212px,19vw,248px);}
+.exam-countdown-card{position:relative;display:block;width:100%;padding:13px 14px 12px;overflow:hidden;border:1px solid rgba(255,255,255,.55);border-radius:18px;background:linear-gradient(135deg,var(--accent) 0%,var(--primary) 100%);color:var(--on-primary);text-align:left;box-shadow:0 18px 40px rgba(0,0,0,.36),0 0 0 3px rgba(var(--accent-rgb),.25),0 0 26px rgba(var(--accent-rgb),.35);perspective:700px;animation:examCountdownPulse 3.2s ease-in-out infinite;transition:transform .2s ease;}
+.exam-countdown-card:hover{transform:translateY(-2px) scale(1.015);}
+.exam-countdown-card:disabled{cursor:default;animation:none;opacity:1;}
+.exam-countdown-card::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:repeating-linear-gradient(120deg,transparent 0 18px,rgba(255,255,255,.12) 18px 19px);}
+.exam-countdown-card::after{content:"📚";position:absolute;right:-8px;bottom:-18px;font-size:78px;line-height:1;opacity:.13;transform:rotate(-12deg);pointer-events:none;}
+.exam-countdown-flipper{position:relative;z-index:1;display:block;transform-style:preserve-3d;transition:transform .22s ease,opacity .22s ease;transform-origin:center;}
+.exam-countdown-card.is-flipping .exam-countdown-flipper{transform:rotateY(88deg);opacity:.15;}
+.exam-countdown-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;font-weight:800;letter-spacing:.6px;line-height:1.5;}
+.exam-countdown-count{flex:none;font-family:var(--tech);font-weight:700;opacity:.72;}
+.exam-countdown-name{display:block;margin-top:6px;min-height:43px;font-size:15px;font-weight:800;line-height:1.45;word-break:break-word;color:var(--on-primary);}
+.exam-countdown-main{display:flex;align-items:baseline;gap:5px;margin-top:1px;}
+.exam-countdown-days{font-family:var(--tech);font-size:clamp(42px,4vw,56px);font-weight:900;line-height:1;letter-spacing:.5px;text-shadow:0 2px 0 rgba(255,255,255,.16);}
+.exam-countdown-unit{font-size:14px;font-weight:800;line-height:1.2;}
+.exam-countdown-meta{display:block;margin-top:4px;min-height:17px;font-size:11px;line-height:1.5;opacity:.88;word-break:break-word;}
+.exam-countdown-hint{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding-top:7px;border-top:1px dashed rgba(0,0,0,.18);font-size:11px;font-weight:700;line-height:1.4;opacity:.82;}
+.exam-countdown-card.is-empty{background:linear-gradient(135deg,rgba(var(--accent-rgb),.28),rgba(var(--primary-rgb),.22));color:var(--text);border-color:var(--glass-border);box-shadow:0 14px 32px rgba(0,0,0,.28);}
+.exam-countdown-card.is-empty .exam-countdown-name{min-height:0;color:var(--text);}
+.exam-countdown-card.is-empty .exam-countdown-meta{opacity:.8;}
+.exam-countdown-card.is-empty::after{opacity:.08;}
+@keyframes examCountdownPulse{0%,100%{box-shadow:0 18px 40px rgba(0,0,0,.36),0 0 0 3px rgba(var(--accent-rgb),.25),0 0 26px rgba(var(--accent-rgb),.35);}50%{box-shadow:0 18px 44px rgba(0,0,0,.4),0 0 0 5px rgba(var(--accent-rgb),.35),0 0 42px rgba(var(--accent-rgb),.55);}}
+
+body.exam-expanded-open{overflow:hidden;}
+.exam-expanded-overlay{position:fixed;inset:0;z-index:480;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(3,7,15,.62);backdrop-filter:blur(14px) saturate(125%);-webkit-backdrop-filter:blur(14px) saturate(125%);}
+.exam-expanded-panel{width:min(1080px,100%);max-height:calc(100vh - 32px);display:flex;flex-direction:column;align-items:center;}
+.exam-expanded-head{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;padding:0 4px 16px;}
+.exam-expanded-head h2{font-family:var(--tech);font-size:clamp(22px,3vw,30px);font-weight:900;letter-spacing:1.5px;line-height:1.35;color:#fff;text-align:left;text-shadow:0 3px 20px rgba(0,0,0,.4);}
+.exam-expanded-head p{margin-top:4px;font-size:12px;line-height:1.5;color:rgba(255,255,255,.78);text-align:left;}
+.exam-collapse-btn{flex:none;padding:9px 16px;border:1px solid rgba(255,255,255,.4);border-radius:999px;background:rgba(255,255,255,.13);color:#fff;font-size:13px;font-weight:600;letter-spacing:.5px;backdrop-filter:blur(8px);transition:.2s;}
+.exam-collapse-btn:hover{background:rgba(255,255,255,.24);transform:translateY(-1px);}
+.exam-expanded-stage{width:100%;overflow-y:auto;display:flex;flex-wrap:wrap;align-items:stretch;align-content:center;justify-content:center;gap:16px;padding:8px 6px 18px;}
+.exam-expanded-card{--gx:0px;--gy:0px;--gr:0deg;--gi:0;position:relative;flex:0 0 248px;width:248px;min-height:254px;padding:16px 16px 14px;overflow:hidden;border:1px solid rgba(255,255,255,.5);border-radius:20px;background:linear-gradient(140deg,var(--accent) 0%,var(--primary) 100%);color:var(--on-primary);box-shadow:0 20px 50px rgba(0,0,0,.36),0 0 0 3px rgba(var(--accent-rgb),.18);animation:examCardConverge .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--gi) * 55ms);}
+.exam-expanded-card::after{content:"📚";position:absolute;right:-8px;bottom:-20px;font-size:86px;line-height:1;opacity:.12;transform:rotate(-12deg);pointer-events:none;}
+.exam-expanded-top{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;font-weight:800;letter-spacing:.5px;line-height:1.5;}
+.exam-expanded-index{font-family:var(--tech);opacity:.7;}
+.exam-expanded-name{position:relative;z-index:1;margin-top:9px;min-height:44px;font-size:16px;font-weight:800;line-height:1.45;word-break:break-word;}
+.exam-expanded-main{position:relative;z-index:1;display:flex;align-items:baseline;gap:6px;margin-top:2px;}
+.exam-expanded-days{font-family:var(--tech);font-size:58px;font-weight:900;line-height:1;text-shadow:0 2px 0 rgba(255,255,255,.16);}
+.exam-expanded-card .unit{font-size:15px;font-weight:800;}
+.exam-expanded-status{position:relative;z-index:1;margin-top:3px;font-size:12px;font-weight:700;line-height:1.5;opacity:.9;}
+.exam-expanded-meta{position:relative;z-index:1;display:flex;flex-direction:column;gap:3px;margin-top:10px;padding-top:9px;border-top:1px dashed rgba(0,0,0,.18);font-size:12px;line-height:1.65;opacity:.9;word-break:break-word;}
+@keyframes examCardConverge{0%{opacity:0;transform:translate(var(--gx),var(--gy)) scale(.22) rotate(var(--gr));filter:blur(2px);}65%{opacity:1;}100%{opacity:1;transform:translate(0,0) scale(1) rotate(0deg);filter:blur(0);}}
+
+@media(max-width:1100px){
+  .exam-countdown-dock{position:relative;left:auto;top:auto;transform:none;width:min(100%,420px);margin:16px auto 0;}
+}
+@media(max-width:560px){
+  .exam-countdown-dock{margin-top:14px;}
+  .exam-countdown-card{padding:12px 13px 11px;}
+  .exam-countdown-name{min-height:0;}
+  .exam-expanded-overlay{align-items:flex-start;padding:14px;}
+  .exam-expanded-head{align-items:flex-start;padding-bottom:12px;}
+  .exam-expanded-head h2{font-size:21px;}
+  .exam-expanded-stage{gap:12px;padding-bottom:12px;}
+  .exam-expanded-card{flex:1 1 100%;width:100%;min-height:0;}
+  .exam-expanded-days{font-size:52px;}
+}
+@media(prefers-reduced-motion:reduce){
+  .exam-countdown-card{animation:none;}
+  .exam-countdown-flipper{transition:none;}
+  .exam-expanded-card{animation:none;}
+}
 </style>
 </head>
 <body class="intro-active">
@@ -568,6 +632,17 @@ body.feature-open,body.update-open{overflow:hidden;}
     </div>
   </div>
   <button class="admin-switch" id="adminSwitch">同学登录</button>
+  <div class="exam-countdown-dock" id="examCountdownDock" hidden>
+    <button type="button" class="exam-countdown-card" id="examCountdownCard" aria-label="点击展开全部考试倒计时" aria-expanded="false">
+      <span class="exam-countdown-flipper" id="examCountdownFlipper">
+        <span class="exam-countdown-top"><span class="exam-countdown-label">📚 期末倒计时</span><span class="exam-countdown-count" id="examCountdownCount"></span></span>
+        <span class="exam-countdown-name" id="examCountdownName"></span>
+        <span class="exam-countdown-main"><span class="exam-countdown-days" id="examCountdownDays">--</span><span class="exam-countdown-unit" id="examCountdownUnit">天</span></span>
+        <span class="exam-countdown-meta" id="examCountdownMeta"></span>
+        <span class="exam-countdown-hint" id="examCountdownHint">点击展开全部考试 <span aria-hidden="true">›</span></span>
+      </span>
+    </button>
+  </div>
 </header>
 
 <div class="welcome" id="welcomeBar">
@@ -979,14 +1054,27 @@ body.feature-open,body.update-open{overflow:hidden;}
   </div>
 </div>
 
+<div class="exam-expanded-overlay" id="examCountdownOverlay" hidden>
+  <div class="exam-expanded-panel" role="dialog" aria-modal="true" aria-labelledby="examExpandedTitle">
+    <div class="exam-expanded-head">
+      <div>
+        <h2 id="examExpandedTitle">期末考试倒计时</h2>
+        <p id="examExpandedSub"></p>
+      </div>
+      <button type="button" class="exam-collapse-btn" id="examCollapseBtn">取消展开</button>
+    </div>
+    <div class="exam-expanded-stage" id="examExpandedStage"></div>
+  </div>
+</div>
+
 <div class="update-mask" id="updateMask" hidden>
   <div class="update-card" role="dialog" aria-modal="true" aria-labelledby="updateTitle">
     <div class="update-top">
       <span class="update-pill">📢 平台更新</span>
-      <span class="update-version">2027.01.01</span>
+      <span class="update-version">2027.01.02</span>
     </div>
-    <h2 id="updateTitle">班级智慧平台今日更新汇总</h2>
-    <div class="update-time">更新时间：2027年1月1日</div>
+    <h2 id="updateTitle">班级智慧平台更新汇总</h2>
+    <div class="update-time">更新时间：2027年1月2日</div>
     <ul class="update-list">
       <li><span class="update-num">1</span><div><strong>主题系统焕新</strong><p>14 款主题、节日与考试祝福，网站名区域、按钮和主题元素全面升级，元旦祝福自动带上年份。</p></div></li>
       <li><span class="update-num">2</span><div><strong>开场视频新增「跳过」按钮</strong><p>不想等片头？现在可以一键跳过，直接进入平台。</p></div></li>
@@ -995,9 +1083,10 @@ body.feature-open,body.update-open{overflow:hidden;}
       <li><span class="update-num">5</span><div><strong>首页新增「本周课表」</strong><p>由班长或学习委员按日期录入，首页只展示本周课程；没有课时会提示「本周无课程安排」。</p></div></li>
       <li><span class="update-num">6</span><div><strong>班级相册升级</strong><p>相册时间显示年份，首页不再显示上传人；点击照片进入完整相册，可查看全部图片并下载，所有同学都能下载。</p></div></li>
       <li><span class="update-num">7</span><div><strong>登录更省心</strong><p>登录时可勾选「在本设备记住登录」，下次打开平台在同一设备上自动登录。</p></div></li>
+      <li><span class="update-num">8</span><div><strong>期末周考试倒计时</strong><p>启用「期末周」主题后，首页网站名旁会显示考试倒计时；多场考试自动翻阅，点击可展开全部考试卡片，背景自动模糊，并可点击「取消展开」收起。</p></div></li>
     </ul>
     <div class="update-note">更多小细节还在继续打磨。使用中遇到问题，也欢迎通过班委信箱告诉我们。</div>
-    <div class="update-sign">班长陈梓超<span>时间：2027年1月1日</span></div>
+    <div class="update-sign">班长陈梓超<span>时间：2027年1月2日</span></div>
     <button type="button" class="btn update-close-btn" id="updateCloseBtn">收到啦，去看看</button>
   </div>
 </div>
@@ -1050,8 +1139,9 @@ const SYSTEM_NOTICE_PREFIX = '__CLASS_';
 const MAILBOX_TITLE_PREFIX = '__CLASS_MAILBOX_V1__:';
 const EXAM_SETTING_TITLE = '__CLASS_EXAM_CALENDAR_V1__';
 const SCHEDULE_SETTING_TITLE = '__CLASS_CLASS_SCHEDULE_V1__';
-const UPDATE_NOTICE_KEY = 'class_platform_update_20270101_all';
+const UPDATE_NOTICE_KEY = 'class_platform_update_20270102_countdown';
 const LOGIN_REMEMBER_KEY = 'class_platform_remember_login_v1';
+const EXAM_COUNTDOWN_INTERVAL = 5000;
 const SCHEDULE_PERIODS = [
   { key:'1-2', label:'第1-2节' }, { key:'3-4', label:'第3-4节' }, { key:'5-6', label:'第5-6节' },
   { key:'7-8', label:'第7-8节' }, { key:'9-10', label:'第9-10节' }, { key:'night', label:'晚间' }
@@ -1309,6 +1399,13 @@ let scheduleSyncing = false;
 let scheduleSaving = false;
 let scheduleRevision = 0;
 let updatePopupShownFor = null;
+let currentView = 'home';
+let examCountdownUpcoming = [];
+let examCountdownIndex = 0;
+let examCountdownSignature = '';
+let examCountdownExpanded = false;
+let examCountdownTimer = null;
+let examCountdownFlipSeq = 0;
 
 /* ================= 通用工具 ================= */
 function escapeHtml(value) {
@@ -1556,6 +1653,7 @@ function applyTheme(key) {
   }
 
   themeAppliedKey = resolved;
+  renderExamCountdown();
 }
 
 function initThemeCache() {
@@ -2384,6 +2482,7 @@ async function loadExamCalendar(options = {}) {
     examEntries = parseExamEntries(row);
     examLoaded = true;
     renderExamCalendar();
+    renderExamCountdown();
     return true;
   } catch (e) {
     console.warn('读取考试日历失败:', e);
@@ -2578,6 +2677,7 @@ async function saveExamDraft() {
     examLoaded = true;
     closeExamModal(true);
     renderExamCalendar();
+    renderExamCountdown();
     showToast('考试日历已保存', 'success');
   } catch (e) {
     console.error('保存考试日历失败:', e);
@@ -2585,6 +2685,236 @@ async function saveExamDraft() {
   } finally {
     examSaving = false;
     if (saveBtn) saveBtn.disabled = false;
+  }
+}
+
+/* ================= 期末周考试倒计时 ================= */
+function getUpcomingExamEntries() {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  return examEntries
+    .filter(entry => {
+      const date = parseExamDateValue(entry.date);
+      return date && date.getTime() >= today.getTime();
+    })
+    .sort((a, b) => {
+      const dateOrder = String(a.date || '').localeCompare(String(b.date || ''));
+      if (dateOrder) return dateOrder;
+      return String(a.time || '').localeCompare(String(b.time || ''));
+    });
+}
+
+function examCountdownSignatureFor(entries) {
+  return entries.map(entry => [entry.id, entry.date, entry.name, entry.time, entry.location, entry.note].join('|')).join('~');
+}
+
+function examCountdownDaysLeft(dateStr) {
+  const date = parseExamDateValue(dateStr);
+  if (!date) return 0;
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  return Math.max(0, Math.round((date.getTime() - today.getTime()) / 86400000));
+}
+
+function examCountdownStatus(days) {
+  if (days === 0) return '今天开考';
+  if (days === 1) return '明天开考';
+  return '还有 ' + days + ' 天';
+}
+
+function updateExamCountdownCard(index) {
+  const card = document.getElementById('examCountdownCard');
+  const countEl = document.getElementById('examCountdownCount');
+  const nameEl = document.getElementById('examCountdownName');
+  const daysEl = document.getElementById('examCountdownDays');
+  const unitEl = document.getElementById('examCountdownUnit');
+  const metaEl = document.getElementById('examCountdownMeta');
+  const hintEl = document.getElementById('examCountdownHint');
+  if (!card) return;
+
+  if (!examCountdownUpcoming.length) {
+    card.disabled = true;
+    card.classList.add('is-empty');
+    card.setAttribute('aria-expanded', 'false');
+    card.setAttribute('aria-label', '暂无近期考试安排');
+    if (countEl) countEl.textContent = '';
+    if (nameEl) nameEl.textContent = '暂无近期考试';
+    if (daysEl) daysEl.textContent = '—';
+    if (unitEl) unitEl.textContent = '';
+    if (metaEl) metaEl.textContent = '等待班长或学习委员录入考试安排';
+    if (hintEl) hintEl.textContent = '考试日历暂未录入';
+    return;
+  }
+
+  const entry = examCountdownUpcoming[index] || examCountdownUpcoming[0];
+  const days = examCountdownDaysLeft(entry.date);
+  const status = examCountdownStatus(days);
+  card.disabled = false;
+  card.classList.remove('is-empty');
+  card.setAttribute('aria-expanded', examCountdownExpanded ? 'true' : 'false');
+  if (countEl) countEl.textContent = (index + 1) + ' / ' + examCountdownUpcoming.length;
+  if (nameEl) nameEl.textContent = entry.name;
+  if (daysEl) daysEl.textContent = String(days);
+  if (unitEl) unitEl.textContent = '天';
+  const metaParts = [];
+  if (days <= 1) metaParts.push(status);
+  metaParts.push(formatScheduleDate(entry.date));
+  if (entry.time) metaParts.push(entry.time);
+  if (entry.location) metaParts.push(entry.location);
+  if (metaEl) metaEl.textContent = metaParts.filter(Boolean).join(' · ');
+  if (hintEl) hintEl.innerHTML = '点击展开全部考试 <span aria-hidden="true">›</span>';
+  card.setAttribute('aria-label', '考试倒计时：' + entry.name + '，' + status + '，点击展开全部考试');
+}
+
+function stopExamCountdownTimer() {
+  if (examCountdownTimer) {
+    clearInterval(examCountdownTimer);
+    examCountdownTimer = null;
+  }
+  examCountdownFlipSeq += 1;
+  const card = document.getElementById('examCountdownCard');
+  if (card) card.classList.remove('is-flipping');
+}
+
+function startExamCountdownTimer() {
+  stopExamCountdownTimer();
+  if (examCountdownExpanded) return;
+  if (!examCountdownUpcoming.length) return;
+  if (themeAppliedKey !== 'finals' || currentView !== 'home') return;
+  examCountdownTimer = setInterval(tickExamCountdown, EXAM_COUNTDOWN_INTERVAL);
+}
+
+function flipExamCountdownTo(index) {
+  const card = document.getElementById('examCountdownCard');
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!card || reduceMotion) {
+    examCountdownIndex = index;
+    updateExamCountdownCard(index);
+    return;
+  }
+  const seq = ++examCountdownFlipSeq;
+  card.classList.add('is-flipping');
+  setTimeout(() => {
+    if (seq !== examCountdownFlipSeq || examCountdownExpanded) return;
+    examCountdownIndex = index;
+    updateExamCountdownCard(index);
+    setTimeout(() => {
+      if (seq === examCountdownFlipSeq) card.classList.remove('is-flipping');
+    }, 20);
+  }, 220);
+}
+
+function tickExamCountdown() {
+  if (examCountdownExpanded) return;
+  const dock = document.getElementById('examCountdownDock');
+  if (!dock || dock.hidden) return;
+  const upcoming = getUpcomingExamEntries();
+  const signature = examCountdownSignatureFor(upcoming);
+  if (signature !== examCountdownSignature) {
+    renderExamCountdown();
+    return;
+  }
+  examCountdownUpcoming = upcoming;
+  if (!upcoming.length) {
+    updateExamCountdownCard(0);
+    stopExamCountdownTimer();
+    return;
+  }
+  if (upcoming.length > 1) {
+    const nextIndex = (examCountdownIndex + 1) % upcoming.length;
+    flipExamCountdownTo(nextIndex);
+  } else {
+    examCountdownIndex = 0;
+    updateExamCountdownCard(0);
+  }
+}
+
+function renderExamCountdown() {
+  const dock = document.getElementById('examCountdownDock');
+  if (!dock) return;
+  const shouldShow = themeAppliedKey === 'finals' && currentView === 'home';
+  if (!shouldShow) {
+    if (examCountdownExpanded) closeExamCountdownExpanded(true);
+    dock.hidden = true;
+    stopExamCountdownTimer();
+    return;
+  }
+
+  const upcoming = getUpcomingExamEntries();
+  const signature = examCountdownSignatureFor(upcoming);
+  if (signature !== examCountdownSignature) {
+    examCountdownSignature = signature;
+    examCountdownUpcoming = upcoming;
+    examCountdownIndex = 0;
+    if (examCountdownExpanded) renderExpandedExamCards();
+  } else {
+    examCountdownUpcoming = upcoming;
+    if (examCountdownIndex >= upcoming.length) examCountdownIndex = 0;
+  }
+
+  dock.hidden = false;
+  updateExamCountdownCard(examCountdownIndex);
+  if (!upcoming.length && examCountdownExpanded) closeExamCountdownExpanded(true);
+  if (examCountdownExpanded) renderExpandedExamCards();
+  if (upcoming.length) startExamCountdownTimer();
+  else stopExamCountdownTimer();
+}
+
+function renderExpandedExamCards() {
+  const stage = document.getElementById('examExpandedStage');
+  const sub = document.getElementById('examExpandedSub');
+  if (!stage) return;
+  const entries = examCountdownUpcoming;
+  if (sub) sub.textContent = entries.length ? '共 ' + entries.length + ' 场考试 · 点击「取消展开」返回首页' : '';
+  stage.innerHTML = entries.map((entry, index) => {
+    const days = examCountdownDaysLeft(entry.date);
+    const status = examCountdownStatus(days);
+    const side = index % 2 === 0 ? -1 : 1;
+    const gx = side * (240 + (index % 4) * 70);
+    const gy = ((index % 3) - 1) * 140 + (index % 2 ? 40 : -30);
+    const gr = side * (7 + (index % 4) * 3);
+    const meta = ['<span>📅 ' + escapeHtml(formatScheduleDate(entry.date)) + '</span>'];
+    if (entry.time) meta.push('<span>🕘 ' + escapeHtml(entry.time) + '</span>');
+    if (entry.location) meta.push('<span>📍 ' + escapeHtml(entry.location) + '</span>');
+    if (entry.note) meta.push('<span>📝 ' + escapeHtml(entry.note) + '</span>');
+    return '<article class="exam-expanded-card" style="--gx:' + gx + 'px;--gy:' + gy + 'px;--gr:' + gr + 'deg;--gi:' + index + ';">'
+      + '<div class="exam-expanded-top"><span>📚 期末倒计时</span><span class="exam-expanded-index">' + (index + 1) + ' / ' + entries.length + '</span></div>'
+      + '<div class="exam-expanded-name">' + escapeHtml(entry.name) + '</div>'
+      + '<div class="exam-expanded-main"><span class="exam-expanded-days">' + days + '</span><span class="unit">天</span></div>'
+      + '<div class="exam-expanded-status">' + escapeHtml(status) + '</div>'
+      + '<div class="exam-expanded-meta">' + meta.join('') + '</div>'
+      + '</article>';
+  }).join('');
+}
+
+function openExamCountdownExpanded() {
+  if (themeAppliedKey !== 'finals' || currentView !== 'home') return;
+  if (!examCountdownUpcoming.length || examCountdownExpanded) return;
+  const overlay = document.getElementById('examCountdownOverlay');
+  if (!overlay) return;
+  stopExamCountdownTimer();
+  examCountdownExpanded = true;
+  renderExpandedExamCards();
+  overlay.hidden = false;
+  document.body.classList.add('exam-expanded-open');
+  const card = document.getElementById('examCountdownCard');
+  if (card) card.setAttribute('aria-expanded', 'true');
+  const collapseBtn = document.getElementById('examCollapseBtn');
+  if (collapseBtn) setTimeout(() => collapseBtn.focus(), 60);
+}
+
+function closeExamCountdownExpanded(silent) {
+  if (!examCountdownExpanded) return;
+  examCountdownExpanded = false;
+  const overlay = document.getElementById('examCountdownOverlay');
+  if (overlay) overlay.hidden = true;
+  document.body.classList.remove('exam-expanded-open');
+  const card = document.getElementById('examCountdownCard');
+  if (card) card.setAttribute('aria-expanded', 'false');
+  if (!silent) {
+    const dock = document.getElementById('examCountdownDock');
+    if (card && dock && !dock.hidden) card.focus();
+    startExamCountdownTimer();
   }
 }
 
@@ -3324,11 +3654,13 @@ function switchView(name) {
     }
   }
   if (!document.getElementById('view-' + name)) name = 'home';
+  currentView = name;
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   const el = document.getElementById('view-' + name);
   if (el) el.classList.add('active');
   document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('active', a.dataset.view === name));
   window.scrollTo({ top: 0, behavior: 'smooth' });
+  renderExamCountdown();
 }
 
 /* ================= 数据加载 ================= */
@@ -4761,10 +5093,23 @@ function bindEvents() {
     });
   }
 
+  const countdownCard = document.getElementById('examCountdownCard');
+  if (countdownCard) countdownCard.addEventListener('click', openExamCountdownExpanded);
+  const collapseBtn = document.getElementById('examCollapseBtn');
+  if (collapseBtn) collapseBtn.addEventListener('click', () => closeExamCountdownExpanded());
+  const countdownOverlay = document.getElementById('examCountdownOverlay');
+  if (countdownOverlay) {
+    countdownOverlay.addEventListener('click', e => {
+      if (e.target === countdownOverlay) closeExamCountdownExpanded();
+    });
+  }
+
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
     const update = document.getElementById('updateMask');
     if (update && !update.hidden) { closeUpdatePopup(); return; }
+    const countdown = document.getElementById('examCountdownOverlay');
+    if (countdown && !countdown.hidden) { closeExamCountdownExpanded(); return; }
     const mail = document.getElementById('mailModal');
     if (mail && !mail.hidden) { closeMailModal(); return; }
     const exam = document.getElementById('examModal');
