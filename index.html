@@ -302,7 +302,7 @@ body.intro-active{overflow:hidden;}
 .notice-form input::placeholder,.notice-form textarea::placeholder{color:#7c8aa5;}
 .notice-form textarea{min-height:64px;resize:vertical;}
 .notice-form .btn{align-self:flex-start;}
-.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);z-index:300;max-width:min(90vw,520px);padding:11px 18px;border-radius:12px;background:rgba(var(--bg-rgb),.96);border:1px solid var(--glass-border);color:var(--text);font-size:13px;line-height:1.5;box-shadow:0 14px 40px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:.25s;word-break:break-word;}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);z-index:600;max-width:min(90vw,520px);padding:11px 18px;border-radius:12px;background:rgba(var(--bg-rgb),.96);border:1px solid var(--glass-border);color:var(--text);font-size:13px;line-height:1.5;box-shadow:0 14px 40px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:.25s;word-break:break-word;}
 .toast.show{opacity:1;transform:translate(-50%,0);}
 .toast.success{border-color:rgba(var(--accent-rgb),.55);}
 .toast.error{border-color:rgba(255,107,98,.65);}
@@ -378,6 +378,130 @@ footer{position:relative;z-index:2;text-align:center;color:var(--text-2);font-si
   .theme-decor span{animation:none;}
   .theme-option,.btn,.quick,.theme-swatch-icon{transition:none;}
 }
+
+/* ================= 开场跳过 ================= */
+.intro-skip{position:absolute;right:24px;bottom:26px;z-index:9;display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border:1px solid rgba(255,255,255,.32);border-radius:999px;background:rgba(4,10,22,.52);color:#fff;font-size:13px;letter-spacing:1px;backdrop-filter:blur(12px);transition:.2s;}
+.intro-skip:hover{background:rgba(var(--primary-rgb),.55);border-color:rgba(255,255,255,.55);transform:translateY(-1px);}
+.intro-skip-arrow{font-size:18px;line-height:1;margin-top:-2px;}
+@media(max-width:640px){.intro-skip{right:14px;bottom:20px;padding:8px 14px;font-size:12px;}}
+
+/* ================= 通用弹窗与表单 ================= */
+body.feature-open,body.update-open{overflow:hidden;}
+.feature-mask{position:fixed;inset:0;z-index:360;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(2,6,14,.78);backdrop-filter:blur(10px);}
+.feature-modal{position:relative;width:100%;max-width:640px;max-height:calc(100vh - 40px);overflow-y:auto;border:1px solid var(--glass-border);border-radius:22px;padding:24px;background-color:var(--bg);background-image:radial-gradient(620px 230px at 6% -8%,rgba(var(--primary-rgb),.26),transparent 62%),radial-gradient(480px 220px at 100% 110%,rgba(var(--accent-rgb),.15),transparent 64%),linear-gradient(160deg,rgba(var(--bg-rgb),.98),rgba(var(--bg-rgb),.96));box-shadow:0 28px 80px rgba(0,0,0,.62),inset 0 1px 0 var(--glass-highlight);}
+.feature-modal.wide{max-width:820px;}
+.feature-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:14px;}
+.feature-modal-head h2{font-family:var(--tech);font-size:20px;line-height:1.4;letter-spacing:1px;color:var(--text);}
+.feature-modal-sub{margin-top:4px;font-size:12px;line-height:1.65;color:var(--text-2);}
+.feature-close{flex:none;width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:50%;background:rgba(255,255,255,.06);color:var(--text-2);font-size:20px;line-height:1;transition:.2s;}
+.feature-close:hover{color:var(--text);background:rgba(var(--primary-rgb),.18);border-color:var(--primary);}
+.feature-form{display:flex;flex-direction:column;gap:12px;}
+.feature-form label{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;letter-spacing:.4px;color:var(--text-2);}
+.feature-form input,.feature-form textarea,.feature-form select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.06);color:var(--text);font:inherit;font-size:14px;line-height:1.5;}
+.feature-form select option{background:var(--bg);color:var(--text);}
+.feature-form input:focus,.feature-form textarea:focus,.feature-form select:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(var(--primary-rgb),.14);}
+.feature-form input::placeholder,.feature-form textarea::placeholder{color:#7c8aa5;}
+.feature-form textarea{min-height:92px;resize:vertical;}
+.feature-form .required-star{color:var(--danger);}
+.feature-hint{font-size:12px;line-height:1.6;color:var(--text-2);}
+.feature-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+.feature-form-grid.three{grid-template-columns:repeat(3,minmax(0,1fr));}
+.feature-form-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:18px;}
+.feature-empty{padding:24px 10px;text-align:center;font-size:13px;line-height:1.8;color:var(--text-2);}
+
+/* ================= 班委信箱 ================= */
+.mailbox-intro{font-size:13px;line-height:1.75;color:var(--text-2);}
+.mailbox-rules{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+.mail-rule{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.045);font-size:11px;line-height:1.6;color:var(--text-2);}
+.mailbox-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:16px;}
+.mailbox-toolbar .role-note{flex:1 1 280px;}
+.mail-card{border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;background:rgba(255,255,255,.04);transition:border-color .2s ease,transform .2s ease;}
+.mail-card:last-child{margin-bottom:0;}
+.mail-card:hover{border-color:rgba(var(--primary-rgb),.35);}
+.mail-card.is-appeal{border-color:rgba(var(--accent-rgb),.45);background:linear-gradient(135deg,rgba(var(--accent-rgb),.08),rgba(255,255,255,.03));}
+.mail-card-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;font-size:12px;color:var(--text-2);}
+.mail-direction{font-weight:600;color:var(--primary);}
+.mail-pill{display:inline-flex;align-items:center;padding:2px 8px;border:1px solid rgba(var(--primary-rgb),.35);border-radius:20px;background:rgba(var(--primary-rgb),.12);color:var(--primary);font-size:11px;line-height:1.6;}
+.mail-pill-appeal{color:var(--accent);border-color:rgba(var(--accent-rgb),.45);background:rgba(var(--accent-rgb),.13);}
+.mail-pill-muted{color:var(--text-2);border-color:var(--line);background:rgba(255,255,255,.05);}
+.mail-card h4{font-size:16px;line-height:1.5;margin:2px 0 8px;color:var(--text);word-break:break-word;}
+.mail-card p{font-size:13px;line-height:1.75;color:var(--text-2);white-space:pre-wrap;word-break:break-word;}
+.mail-meta{margin-top:9px;font-size:11px;line-height:1.6;color:var(--text-2);}
+.mail-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);}
+.mail-appeal-box{margin-top:12px;padding:12px 14px;border:1px solid rgba(var(--accent-rgb),.35);border-radius:12px;background:rgba(var(--accent-rgb),.08);}
+.mail-appeal-title{font-size:12px;font-weight:700;letter-spacing:.5px;color:var(--accent);margin-bottom:5px;}
+.mail-appeal-box p{color:var(--text);}
+.mail-appeal-box small{display:block;margin-top:7px;font-size:11px;line-height:1.6;color:var(--text-2);}
+.mail-original-summary{padding:12px 14px;border:1px dashed var(--line);border-radius:12px;background:rgba(255,255,255,.04);margin-bottom:12px;}
+.mail-original-summary strong{display:block;font-size:14px;line-height:1.5;color:var(--text);margin-bottom:4px;}
+.mail-original-summary span{display:block;font-size:12px;line-height:1.65;color:var(--text-2);white-space:pre-wrap;}
+
+/* ================= 首页考试日历与班级课表 ================= */
+.home-tools-grid{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:24px;margin-bottom:24px;}
+.home-tools-grid .card{margin-bottom:0;min-width:0;}
+.home-tools-grid .card-title .mini-btn{margin-left:auto;}
+.exam-list{display:flex;flex-direction:column;gap:10px;max-height:420px;overflow-y:auto;padding-right:3px;}
+.exam-item{display:flex;gap:12px;padding:12px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.04);}
+.exam-item.today{border-color:rgba(var(--accent-rgb),.5);background:rgba(var(--accent-rgb),.08);}
+.exam-item.past{opacity:.58;}
+.exam-date{flex:none;width:68px;padding:7px 4px;text-align:center;border:1px solid rgba(var(--primary-rgb),.28);border-radius:12px;background:rgba(var(--primary-rgb),.12);color:var(--primary);}
+.exam-md{display:block;font-family:var(--tech);font-size:13px;font-weight:700;line-height:1.3;white-space:nowrap;}
+.exam-week{display:block;font-size:11px;margin-top:2px;}
+.exam-info{min-width:0;flex:1;}
+.exam-name{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14px;font-weight:700;line-height:1.5;margin-bottom:4px;color:var(--text);word-break:break-word;}
+.exam-badge{display:inline-flex;align-items:center;padding:1px 7px;border-radius:20px;font-size:10px;font-weight:500;background:rgba(var(--primary-rgb),.15);color:var(--primary);}
+.exam-item.today .exam-badge{background:rgba(var(--accent-rgb),.18);color:var(--accent);}
+.exam-item.past .exam-badge{background:rgba(255,255,255,.08);color:var(--text-2);}
+.exam-detail{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;line-height:1.65;color:var(--text-2);}
+.schedule-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03);}
+.schedule-table{width:100%;min-width:0;table-layout:fixed;border-collapse:separate;border-spacing:0;font-size:12px;}
+.schedule-table th,.schedule-table td{padding:8px 7px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);vertical-align:top;}
+.schedule-table thead th{position:sticky;top:0;z-index:1;background:rgba(var(--bg-rgb),.96);color:var(--text);font-weight:600;text-align:center;}
+.schedule-table thead th:first-child{width:68px;}
+.schedule-table tbody th{width:68px;background:rgba(255,255,255,.03);color:var(--text-2);font-weight:500;text-align:center;white-space:nowrap;}
+.schedule-table tr:last-child th,.schedule-table tr:last-child td{border-bottom:none;}
+.schedule-table th:last-child,.schedule-table td:last-child{border-right:none;}
+.schedule-cell-course{display:block;font-weight:700;line-height:1.5;color:var(--text);word-break:break-word;}
+.schedule-cell-meta{display:block;margin-top:3px;font-size:11px;line-height:1.5;color:var(--text-2);word-break:break-word;}
+.schedule-cell + .schedule-cell{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);}
+.schedule-empty-cell{display:block;text-align:center;color:var(--text-2);opacity:.35;}
+.academic-draft-list{display:flex;flex-direction:column;gap:8px;margin-top:12px;}
+.academic-draft-item{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.04);}
+.academic-draft-main{min-width:0;font-size:12px;line-height:1.65;color:var(--text-2);word-break:break-word;}
+.academic-draft-main strong{display:block;margin-bottom:2px;font-size:13px;color:var(--text);}
+.academic-draft-ops{display:flex;gap:6px;flex:none;}
+.academic-divider{margin:16px 0 10px;padding-top:14px;border-top:1px dashed var(--line);font-size:13px;font-weight:600;color:var(--text-2);}
+.academic-form-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;}
+
+/* ================= 更新公告弹窗 ================= */
+.update-mask{position:fixed;inset:0;z-index:520;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(2,6,14,.80);backdrop-filter:blur(12px);}
+.update-card{position:relative;width:100%;max-width:660px;max-height:calc(100vh - 40px);overflow-y:auto;padding:26px;border:1px solid var(--glass-border);border-radius:24px;background-color:var(--bg);background-image:radial-gradient(560px 260px at 10% -10%,rgba(var(--primary-rgb),.36),transparent 60%),radial-gradient(480px 260px at 100% 120%,rgba(var(--accent-rgb),.23),transparent 62%),linear-gradient(155deg,rgba(var(--bg-rgb),.98),rgba(var(--bg-rgb),.95));box-shadow:0 30px 90px rgba(0,0,0,.65),inset 0 1px 0 var(--glass-highlight);}
+.update-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;}
+.update-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border:1px solid rgba(var(--accent-rgb),.4);border-radius:999px;background:rgba(var(--accent-rgb),.12);color:var(--accent);font-size:11px;font-weight:700;letter-spacing:2px;}
+.update-version{font-family:var(--tech);font-size:11px;color:var(--text-2);letter-spacing:2px;}
+.update-card h2{font-family:var(--tech);font-size:clamp(23px,4vw,32px);font-weight:900;letter-spacing:2px;line-height:1.3;color:var(--text);}
+.update-time{margin-top:6px;font-size:12px;letter-spacing:.5px;color:var(--text-2);}
+.update-list{list-style:none;margin:20px 0 0;display:flex;flex-direction:column;gap:10px;}
+.update-list li{display:flex;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.04);}
+.update-num{flex:none;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:var(--on-primary);font-family:var(--tech);font-size:12px;font-weight:700;}
+.update-list strong{display:block;font-size:14px;line-height:1.5;color:var(--text);}
+.update-list p{margin-top:3px;font-size:12px;line-height:1.65;color:var(--text-2);}
+.update-note{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-size:12px;line-height:1.7;color:var(--text-2);}
+.update-sign{display:flex;flex-direction:column;align-items:flex-end;gap:2px;margin-top:10px;font-size:13px;font-weight:600;line-height:1.7;color:var(--text);}
+.update-sign span{font-size:12px;font-weight:400;color:var(--text-2);}
+.update-card .update-close-btn{width:100%;margin-top:18px;}
+
+@media(max-width:920px){
+  .home-tools-grid{grid-template-columns:1fr;}
+}
+@media(max-width:640px){
+  .feature-mask,.update-mask{align-items:flex-start;padding:12px;}
+  .feature-modal,.update-card{padding:18px;border-radius:18px;max-height:calc(100vh - 24px);}
+  .feature-form-grid,.feature-form-grid.three{grid-template-columns:1fr;}
+  .feature-form-actions .btn{flex:1;}
+  .update-list li{padding:11px 12px;}
+  .schedule-table{min-width:540px;}
+}
 </style>
 </head>
 <body class="intro-active">
@@ -399,6 +523,7 @@ footer{position:relative;z-index:2;text-align:center;color:var(--text-2);font-si
     <span>26级人工智能3班 · 班级智慧平台</span>
   </div>
   <button type="button" class="intro-sound" id="introSoundBtn" hidden aria-label="关闭视频声音">关闭声音</button>
+  <button type="button" class="intro-skip" id="introSkipBtn" aria-label="跳过开场视频">跳过<span class="intro-skip-arrow" aria-hidden="true">›</span></button>
   <button type="button" class="intro-play" id="introPlayBtn" hidden aria-label="播放开场视频">
     <span class="intro-play-icon">▶</span>
     <span>播放开场视频</span>
@@ -447,6 +572,7 @@ footer{position:relative;z-index:2;text-align:center;color:var(--text-2);font-si
     <a href="#notice" data-view="notice"><span class="nav-ico" aria-hidden="true">📣</span>最新通知</a>
     <a href="#lottery" data-view="lottery"><span class="nav-ico" aria-hidden="true">🎲</span>抽号系统</a>
     <a href="#league" data-view="league"><span class="nav-ico" aria-hidden="true">🚩</span>党团通知</a>
+    <a href="#mailbox" data-view="mailbox"><span class="nav-ico" aria-hidden="true">✉️</span>班委信箱</a>
     <a href="#theme" data-view="theme" id="navTheme" hidden><span class="nav-ico" aria-hidden="true">🎨</span>主题管理</a>
   </div>
 </nav>
@@ -485,6 +611,21 @@ footer{position:relative;z-index:2;text-align:center;color:var(--text-2);font-si
       <div class="card">
         <div class="card-title"><span class="bar"></span>班委一览</div>
         <div id="homeCommittee"></div>
+      </div>
+    </div>
+
+    <div class="home-tools-grid">
+      <div class="card">
+        <div class="card-title"><span class="bar"></span>考试日历
+          <button type="button" class="mini-btn" id="examManageBtn" style="display:none;">管理</button>
+        </div>
+        <div id="examCalendar"></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="bar"></span>班级课表
+          <button type="button" class="mini-btn" id="scheduleManageBtn" style="display:none;">管理</button>
+        </div>
+        <div id="classSchedule"></div>
       </div>
     </div>
 
@@ -610,6 +751,39 @@ footer{position:relative;z-index:2;text-align:center;color:var(--text-2);font-si
     </div>
   </section>
 
+  <section class="view" id="view-mailbox">
+    <div class="card">
+      <div class="card-title"><span class="bar"></span>班委信箱
+        <span class="card-hint">心事有回音 · 件件有着落</span>
+      </div>
+      <div class="mailbox-intro">想给班委提建议、说说心里话，或者反映班级里的小问题？写一封信吧。所有同学都可以写信，班委也可以给其他班委写信；信件只会出现在收件班委自己的信箱里。</div>
+      <div class="mailbox-rules">
+        <span class="mail-rule">✍️ 全员可写信</span>
+        <span class="mail-rule">🔒 仅收件班委可见</span>
+        <span class="mail-rule">↩️ 可撤回 / 重新编辑</span>
+        <span class="mail-rule">🚨 可向班长申诉</span>
+      </div>
+      <div class="mailbox-toolbar">
+        <div class="role-note" id="mailboxRoleNote">登录后即可使用班委信箱。</div>
+        <button type="button" class="btn" id="mailOpenCompose">写一封信</button>
+      </div>
+    </div>
+
+    <div class="card" id="mailboxInboxCard" style="display:none;">
+      <div class="card-title"><span class="bar"></span>我收到的信
+        <span class="card-hint" id="mailboxInboxHint">只有你本人可以看到</span>
+      </div>
+      <div id="mailboxInboxList"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="bar"></span>我寄出的信
+        <span class="card-hint" id="mailboxSentHint"></span>
+      </div>
+      <div id="mailboxSentList"></div>
+    </div>
+  </section>
+
   <section class="view" id="view-theme">
     <div class="card">
       <div class="card-title"><span class="bar"></span>班级主题换装
@@ -652,6 +826,154 @@ footer{position:relative;z-index:2;text-align:center;color:var(--text-2);font-si
       <button class="btn" id="loginBtn">登录进入</button>
       <button class="btn ghost" id="loginCancel">取消</button>
     </div>
+  </div>
+</div>
+
+<div class="feature-mask" id="mailModal" hidden>
+  <div class="feature-modal" role="dialog" aria-modal="true" aria-labelledby="mailModalTitle">
+    <div class="feature-modal-head">
+      <div>
+        <h2 id="mailModalTitle">写一封信</h2>
+        <div class="feature-modal-sub" id="mailModalSub">选择一位班委作为收信人，只有这位班委可以看到你的信。</div>
+      </div>
+      <button type="button" class="feature-close" id="mailModalClose" aria-label="关闭信箱窗口">×</button>
+    </div>
+    <form class="feature-form" id="mailForm" novalidate>
+      <div id="mailComposeFields">
+        <label for="mailRecipient"><span>收件班委 <span class="required-star">*</span></span>
+          <select id="mailRecipient"></select>
+        </label>
+        <div class="feature-hint" id="mailRecipientHint">信件只会投递给所选班委。</div>
+        <label for="mailSubject"><span>信件主题 <span class="required-star">*</span></span>
+          <input type="text" id="mailSubject" maxlength="80" placeholder="用一句话概括这封信" autocomplete="off">
+        </label>
+        <label for="mailContent"><span>信件内容 <span class="required-star">*</span></span>
+          <textarea id="mailContent" maxlength="2000" placeholder="把想说的话写在这里…"></textarea>
+        </label>
+      </div>
+      <div id="mailAppealFields" hidden>
+        <div class="mail-original-summary" id="mailOriginalSummary"></div>
+        <label for="mailAppealReason"><span>申诉理由 <span class="required-star">*</span></span>
+          <textarea id="mailAppealReason" maxlength="1000" placeholder="请说明需要班长介入的原因，班长会同时看到原信和申诉理由。"></textarea>
+        </label>
+      </div>
+      <div class="feature-form-actions">
+        <button type="button" class="btn ghost" id="mailCancel">取消</button>
+        <button type="submit" class="btn" id="mailSubmit">寄出信件</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="feature-mask" id="examModal" hidden>
+  <div class="feature-modal wide" role="dialog" aria-modal="true" aria-labelledby="examModalTitle">
+    <div class="feature-modal-head">
+      <div>
+        <h2 id="examModalTitle">管理考试日历</h2>
+        <div class="feature-modal-sub">考试安排由班长或学习委员录入，保存后会显示在首页。</div>
+      </div>
+      <button type="button" class="feature-close" id="examModalClose" aria-label="关闭考试日历窗口">×</button>
+    </div>
+    <form class="feature-form" id="examForm" novalidate>
+      <input type="hidden" id="examEditId">
+      <div class="feature-form-grid">
+        <label for="examDate"><span>考试日期 <span class="required-star">*</span></span>
+          <input type="date" id="examDate">
+        </label>
+        <label for="examName"><span>考试科目 <span class="required-star">*</span></span>
+          <input type="text" id="examName" maxlength="60" placeholder="例如：高等数学" autocomplete="off">
+        </label>
+      </div>
+      <div class="feature-form-grid three">
+        <label for="examTime"><span>考试时间</span>
+          <input type="text" id="examTime" maxlength="40" placeholder="例如：09:00-11:00" autocomplete="off">
+        </label>
+        <label for="examLocation"><span>考试地点</span>
+          <input type="text" id="examLocation" maxlength="60" placeholder="例如：教学楼 A101" autocomplete="off">
+        </label>
+        <label for="examNote"><span>备注</span>
+          <input type="text" id="examNote" maxlength="80" placeholder="例如：开卷 / 带计算器" autocomplete="off">
+        </label>
+      </div>
+      <div class="feature-form-actions">
+        <button type="submit" class="btn ghost" id="examAddBtn">添加考试</button>
+      </div>
+    </form>
+    <div class="academic-divider">已录入的考试</div>
+    <div class="academic-draft-list" id="examDraftList"></div>
+    <div class="academic-form-actions">
+      <button type="button" class="btn ghost" id="examCancelBtn">取消</button>
+      <button type="button" class="btn" id="examSaveBtn">保存日历</button>
+    </div>
+  </div>
+</div>
+
+<div class="feature-mask" id="scheduleModal" hidden>
+  <div class="feature-modal wide" role="dialog" aria-modal="true" aria-labelledby="scheduleModalTitle">
+    <div class="feature-modal-head">
+      <div>
+        <h2 id="scheduleModalTitle">管理班级课表</h2>
+        <div class="feature-modal-sub">课表由班长或学习委员录入，保存后会显示在首页。</div>
+      </div>
+      <button type="button" class="feature-close" id="scheduleModalClose" aria-label="关闭班级课表窗口">×</button>
+    </div>
+    <form class="feature-form" id="scheduleForm" novalidate>
+      <input type="hidden" id="scheduleEditId">
+      <div class="feature-form-grid">
+        <label for="scheduleDay"><span>星期 <span class="required-star">*</span></span>
+          <select id="scheduleDay">
+            <option value="1">周一</option><option value="2">周二</option><option value="3">周三</option>
+            <option value="4">周四</option><option value="5">周五</option><option value="6">周六</option><option value="7">周日</option>
+          </select>
+        </label>
+        <label for="schedulePeriod"><span>节次 <span class="required-star">*</span></span>
+          <select id="schedulePeriod">
+            <option value="1-2">第1-2节</option><option value="3-4">第3-4节</option><option value="5-6">第5-6节</option>
+            <option value="7-8">第7-8节</option><option value="9-10">第9-10节</option><option value="night">晚间</option>
+          </select>
+        </label>
+      </div>
+      <label for="scheduleCourse"><span>课程名称 <span class="required-star">*</span></span>
+        <input type="text" id="scheduleCourse" maxlength="60" placeholder="例如：线性代数" autocomplete="off">
+      </label>
+      <div class="feature-form-grid">
+        <label for="scheduleRoom"><span>上课地点</span>
+          <input type="text" id="scheduleRoom" maxlength="60" placeholder="例如：教学楼 B203" autocomplete="off">
+        </label>
+        <label for="scheduleTeacher"><span>任课教师</span>
+          <input type="text" id="scheduleTeacher" maxlength="40" placeholder="例如：张老师" autocomplete="off">
+        </label>
+      </div>
+      <div class="feature-form-actions">
+        <button type="submit" class="btn ghost" id="scheduleAddBtn">添加课程</button>
+      </div>
+    </form>
+    <div class="academic-divider">已录入的课程</div>
+    <div class="academic-draft-list" id="scheduleDraftList"></div>
+    <div class="academic-form-actions">
+      <button type="button" class="btn ghost" id="scheduleCancelBtn">取消</button>
+      <button type="button" class="btn" id="scheduleSaveBtn">保存课表</button>
+    </div>
+  </div>
+</div>
+
+<div class="update-mask" id="updateMask" hidden>
+  <div class="update-card" role="dialog" aria-modal="true" aria-labelledby="updateTitle">
+    <div class="update-top">
+      <span class="update-pill">📢 平台更新</span>
+      <span class="update-version">2027.01.01</span>
+    </div>
+    <h2 id="updateTitle">班级智慧平台更新啦</h2>
+    <div class="update-time">更新时间：2027年1月1日</div>
+    <ul class="update-list">
+      <li><span class="update-num">1</span><div><strong>开场视频新增「跳过」按钮</strong><p>不想等片头？现在可以一键跳过，直接进入平台。</p></div></li>
+      <li><span class="update-num">2</span><div><strong>全新上线「班委信箱」</strong><p>写给指定班委，只有对应班委可见；支持撤回、重新编辑，也可以向班长提交申诉。</p></div></li>
+      <li><span class="update-num">3</span><div><strong>首页新增「考试日历」</strong><p>由班长或学习委员维护，考试日期、时间、地点和备注一目了然。</p></div></li>
+      <li><span class="update-num">4</span><div><strong>首页新增「班级课表」</strong><p>由班长或学习委员录入，每周课程安排随时查看。</p></div></li>
+    </ul>
+    <div class="update-note">更多小细节还在继续打磨。使用中遇到问题，也欢迎通过班委信箱告诉我们。</div>
+    <div class="update-sign">班长陈梓超<span>时间：2027年1月1日</span></div>
+    <button type="button" class="btn update-close-btn" id="updateCloseBtn">收到啦，去看看</button>
   </div>
 </div>
 
@@ -699,6 +1021,19 @@ const defaultSlides = [
 const THEME_SETTING_TITLE = '__CLASS_PLATFORM_THEME_V1__';
 const THEME_CACHE_KEY = 'class_platform_theme_v1';
 const THEME_POLL_MS = 20000;
+const SYSTEM_NOTICE_PREFIX = '__CLASS_';
+const MAILBOX_TITLE_PREFIX = '__CLASS_MAILBOX_V1__:';
+const EXAM_SETTING_TITLE = '__CLASS_EXAM_CALENDAR_V1__';
+const SCHEDULE_SETTING_TITLE = '__CLASS_CLASS_SCHEDULE_V1__';
+const UPDATE_NOTICE_KEY = 'class_platform_update_20270101';
+const SCHEDULE_DAYS = [
+  { key:'1', label:'周一' }, { key:'2', label:'周二' }, { key:'3', label:'周三' },
+  { key:'4', label:'周四' }, { key:'5', label:'周五' }, { key:'6', label:'周六' }, { key:'7', label:'周日' }
+];
+const SCHEDULE_PERIODS = [
+  { key:'1-2', label:'第1-2节' }, { key:'3-4', label:'第3-4节' }, { key:'5-6', label:'第5-6节' },
+  { key:'7-8', label:'第7-8节' }, { key:'9-10', label:'第9-10节' }, { key:'night', label:'晚间' }
+];
 const THEME_DECOR_POSITIONS = [
   { x:'4%',  y:'22%', size:'52px', mobile:'30px', delay:'0s' },
   { x:'88%', y:'44%', size:'58px', mobile:'34px', delay:'-3s' },
@@ -932,6 +1267,26 @@ let themeSaving = false;
 let themeSyncing = false;
 let themeRevision = 0;
 let themePollTimer = null;
+let mailboxLetters = [];
+let mailboxLoaded = false;
+let mailboxSyncing = false;
+let mailboxSaving = false;
+let mailboxRevision = 0;
+let mailModalMode = 'new';
+let mailEditingLetterId = null;
+let examEntries = [];
+let examDraft = [];
+let examLoaded = false;
+let examSyncing = false;
+let examSaving = false;
+let examRevision = 0;
+let scheduleEntries = [];
+let scheduleDraft = [];
+let scheduleLoaded = false;
+let scheduleSyncing = false;
+let scheduleSaving = false;
+let scheduleRevision = 0;
+let updatePopupShown = false;
 
 /* ================= 通用工具 ================= */
 function escapeHtml(value) {
@@ -1037,6 +1392,14 @@ function themeGroupFor(key) {
 
 function isThemeSettingNotice(n) {
   return !!n && n.title === THEME_SETTING_TITLE;
+}
+
+function isReservedNoticeTitle(title) {
+  return String(title || '').startsWith(SYSTEM_NOTICE_PREFIX);
+}
+
+function isSystemNotice(n) {
+  return !!n && isReservedNoticeTitle(n.title);
 }
 
 function parseThemeSetting(row) {
@@ -1206,8 +1569,11 @@ async function loadThemeSetting(options = {}) {
 }
 
 function refreshThemeFromServer() {
-  if (!db || themeSyncing || themeSaving) return;
-  loadThemeSetting({ silent: true });
+  if (!db) return;
+  if (!themeSyncing && !themeSaving) loadThemeSetting({ silent: true });
+  refreshMailboxFromServer();
+  if (!examSyncing && !examSaving) loadExamCalendar({ silent: true });
+  if (!scheduleSyncing && !scheduleSaving) loadClassSchedule({ silent: true });
 }
 
 function startThemePolling() {
@@ -1360,6 +1726,1131 @@ function refreshThemeAccessUI() {
   if (!isLeader && view && view.classList.contains('active')) switchView('home');
 }
 
+/* ================= 班委 / 学委权限辅助 ================= */
+function officialRoleFor(name, role) {
+  const found = OFFICIAL_COMMITTEE.find(item => item.name === name);
+  if (found) return found.role;
+  if (role === 'leader') return '班长';
+  if (role === 'party') return '团干部';
+  if (role === 'committee') return '班委';
+  return '同学';
+}
+
+function getCommitteeRoster() {
+  return roster
+    .filter(member => ['leader', 'party', 'committee'].includes(member.role))
+    .map(member => ({
+      student_id: member.student_id,
+      name: member.name,
+      role: member.role,
+      roleLabel: officialRoleFor(member.name, member.role)
+    }))
+    .sort((a, b) => {
+      const ai = OFFICIAL_COMMITTEE.findIndex(item => item.name === a.name);
+      const bi = OFFICIAL_COMMITTEE.findIndex(item => item.name === b.name);
+      return (ai < 0 ? 999 : ai) - (bi < 0 ? 999 : bi);
+    });
+}
+
+function getLeaderMember() {
+  return roster.find(member => member.role === 'leader') || null;
+}
+
+function isStudyCommitteeMember() {
+  return OFFICIAL_COMMITTEE.some(item => item.role === '学习委员' && item.name === myName);
+}
+
+function canManageAcademics() {
+  return !!currentUser && (isLeader || isStudyCommitteeMember());
+}
+
+function makeLocalId(prefix) {
+  return prefix + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+}
+
+/* ================= 班委信箱 ================= */
+function mailboxTitleFor(recipientId) {
+  return MAILBOX_TITLE_PREFIX + String(recipientId || '');
+}
+
+function parseMailboxRecord(row) {
+  let data;
+  try {
+    data = JSON.parse(String((row && row.content) || ''));
+  } catch (e) {
+    return null;
+  }
+  if (!data || data.version !== 1 || typeof data.recipientId !== 'string' || !data.recipientId) return null;
+  const subject = String(data.subject || '').trim();
+  const body = String(data.body || '').trim();
+  if (!subject || !body) return null;
+  let appeal = null;
+  if (data.appeal && String(data.appeal.reason || '').trim()) {
+    appeal = {
+      reason: String(data.appeal.reason).trim(),
+      createdAt: String(data.appeal.createdAt || '')
+    };
+  }
+  return {
+    id: row.id,
+    senderId: row.publisher_id || '',
+    senderName: row.publisher_name || '未署名同学',
+    recipientId: data.recipientId,
+    recipientName: String(data.recipientName || '班委'),
+    subject,
+    body,
+    status: data.status === 'withdrawn' ? 'withdrawn' : 'active',
+    createdAt: row.created_at || '',
+    updatedAt: data.updatedAt || row.created_at || '',
+    editedAt: data.editedAt || '',
+    appeal
+  };
+}
+
+function serializeMailboxLetter(letter) {
+  const data = {
+    version: 1,
+    recipientId: letter.recipientId,
+    recipientName: letter.recipientName,
+    subject: letter.subject,
+    body: letter.body,
+    status: letter.status,
+    updatedAt: letter.updatedAt,
+    appeal: letter.appeal || null
+  };
+  if (letter.editedAt) data.editedAt = letter.editedAt;
+  return JSON.stringify(data);
+}
+
+async function loadMailbox(options = {}) {
+  if (!db || !currentUser || mailboxSyncing || mailboxSaving) return false;
+  const viewerId = myId;
+  const revision = mailboxRevision;
+  mailboxSyncing = true;
+  try {
+    const sentQuery = db
+      .from('notices')
+      .select('*')
+      .like('title', MAILBOX_TITLE_PREFIX + '%')
+      .eq('publisher_id', viewerId)
+      .order('id', { ascending: false });
+    let inboxQuery = null;
+    if (isCommittee) {
+      if (isLeader) {
+        inboxQuery = db
+          .from('notices')
+          .select('*')
+          .like('title', MAILBOX_TITLE_PREFIX + '%')
+          .order('id', { ascending: false });
+      } else {
+        inboxQuery = db
+          .from('notices')
+          .select('*')
+          .eq('title', mailboxTitleFor(viewerId))
+          .order('id', { ascending: false });
+      }
+    }
+    const results = await Promise.all(inboxQuery ? [sentQuery, inboxQuery] : [sentQuery]);
+    if (revision !== mailboxRevision || mailboxSaving || !currentUser || myId !== viewerId) return false;
+
+    const merged = new Map();
+    results.forEach(result => {
+      if (result.error) throw result.error;
+      (result.data || []).forEach(row => {
+        const letter = parseMailboxRecord(row);
+        if (letter) merged.set(String(letter.id), letter);
+      });
+    });
+    mailboxLetters = [...merged.values()].sort((a, b) => Number(b.id) - Number(a.id));
+    mailboxLoaded = true;
+    renderMailbox();
+    return true;
+  } catch (e) {
+    console.warn('读取班委信箱失败:', e);
+    mailboxLoaded = true;
+    renderMailbox();
+    if (!options.silent) showToast('读取班委信箱失败：' + dbErrorMessage(e), 'error');
+    return false;
+  } finally {
+    mailboxSyncing = false;
+  }
+}
+
+function refreshMailboxFromServer() {
+  if (!db || !currentUser || mailboxSyncing || mailboxSaving) return;
+  loadMailbox({ silent: true });
+}
+
+function getInboxLetters() {
+  if (!isCommittee) return [];
+  return mailboxLetters
+    .filter(letter => letter.status === 'active' && (letter.recipientId === myId || (isLeader && letter.appeal)))
+    .sort((a, b) => new Date(b.updatedAt || b.createdAt).getTime() - new Date(a.updatedAt || a.createdAt).getTime());
+}
+
+function getSentLetters() {
+  return mailboxLetters
+    .filter(letter => letter.senderId === myId)
+    .sort((a, b) => Number(b.id) - Number(a.id));
+}
+
+function mailboxLetterHtml(letter, box) {
+  const inbox = box === 'inbox';
+  const active = letter.status === 'active';
+  const monitorAppeal = inbox && isLeader && letter.appeal;
+  const classes = 'mail-card' + (monitorAppeal ? ' is-appeal' : '');
+  let head = '<div class="mail-card-head">';
+  if (inbox) {
+    head += '<span class="mail-direction">来自 ' + escapeHtml(letter.senderName) + '</span>'
+      + '<span class="mail-pill mail-pill-muted">寄给 ' + escapeHtml(letter.recipientName) + '</span>';
+    if (monitorAppeal) head += '<span class="mail-pill mail-pill-appeal">班长申诉</span>';
+  } else {
+    head += '<span class="mail-direction">寄给 ' + escapeHtml(letter.recipientName) + '</span>';
+    if (!active) head += '<span class="mail-pill mail-pill-muted">已撤回</span>';
+    if (letter.appeal) head += '<span class="mail-pill mail-pill-appeal">已申诉至班长</span>';
+  }
+  head += '<span style="margin-left:auto;">' + escapeHtml(fmtTime(letter.updatedAt || letter.createdAt)) + '</span></div>';
+
+  let meta = inbox
+    ? '收件班委：' + escapeHtml(letter.recipientName) + ' · 寄信人：' + escapeHtml(letter.senderName)
+    : '寄信人：' + escapeHtml(letter.senderName);
+  if (letter.editedAt) meta += ' · 重新编辑于 ' + escapeHtml(fmtTime(letter.editedAt));
+  if (!active && letter.updatedAt) meta += ' · 撤回于 ' + escapeHtml(fmtTime(letter.updatedAt));
+
+  let html = '<div class="' + classes + '">' + head
+    + '<h4>' + escapeHtml(letter.subject) + '</h4>'
+    + '<p>' + escapeHtml(letter.body) + '</p>'
+    + '<div class="mail-meta">' + meta + '</div>';
+
+  if (monitorAppeal) {
+    html += '<div class="mail-appeal-box"><div class="mail-appeal-title">🚨 班长申诉理由</div>'
+      + '<p>' + escapeHtml(letter.appeal.reason) + '</p>'
+      + '<small>原信收件人：' + escapeHtml(letter.recipientName)
+      + ' · 原信主题：' + escapeHtml(letter.subject)
+      + (letter.appeal.createdAt ? ' · 申诉时间：' + escapeHtml(fmtTime(letter.appeal.createdAt)) : '')
+      + '</small></div>';
+  }
+  if (!inbox && letter.appeal) {
+    html += '<div class="mail-meta">申诉理由：' + escapeHtml(letter.appeal.reason) + '</div>';
+  }
+  if (!inbox && active) {
+    const leader = getLeaderMember();
+    const canAppeal = !!(leader && !isLeader && letter.recipientId !== leader.student_id && !letter.appeal);
+    html += '<div class="mail-actions">'
+      + '<button type="button" class="mini-btn" data-mail-edit="' + escapeHtml(String(letter.id)) + '">重新编辑</button>'
+      + (canAppeal ? '<button type="button" class="mini-btn" data-mail-appeal="' + escapeHtml(String(letter.id)) + '">班长申诉</button>' : '')
+      + '<button type="button" class="mini-btn del" data-mail-withdraw="' + escapeHtml(String(letter.id)) + '">撤回</button>'
+      + '</div>';
+  }
+  html += '</div>';
+  return html;
+}
+
+function renderMailbox() {
+  const inboxCard = document.getElementById('mailboxInboxCard');
+  const inboxList = document.getElementById('mailboxInboxList');
+  const sentList = document.getElementById('mailboxSentList');
+  const roleNote = document.getElementById('mailboxRoleNote');
+  const inboxHint = document.getElementById('mailboxInboxHint');
+  const sentHint = document.getElementById('mailboxSentHint');
+  const composeBtn = document.getElementById('mailOpenCompose');
+  if (!inboxCard || !inboxList || !sentList) return;
+
+  if (!currentUser) {
+    inboxCard.style.display = 'none';
+    if (roleNote) roleNote.textContent = '请先登录后使用班委信箱。';
+    if (sentHint) sentHint.textContent = '';
+    if (composeBtn) composeBtn.disabled = true;
+    sentList.innerHTML = '<div class="feature-empty">登录后可以查看自己寄出的信。</div>';
+    inboxList.innerHTML = '';
+    return;
+  }
+
+  if (composeBtn) composeBtn.disabled = false;
+  if (roleNote) {
+    roleNote.textContent = isCommittee
+      ? (isLeader ? '你是班长，可以给其他班委写信，也能收到寄给你的信，以及同学提交的班长申诉。' : '你可以给其他班委写信，也可以查看寄给你本人的信；收件内容只有你本人可以看到。')
+      : '你可以选择任意一位班委写信，信件内容只有收件班委可以看到。';
+  }
+  inboxCard.style.display = isCommittee ? '' : 'none';
+  const loading = '<div class="feature-empty">正在读取信箱…</div>';
+
+  if (isCommittee) {
+    if (inboxHint) inboxHint.textContent = isLeader ? '仅你本人可见 · 含班长申诉' : '只有你本人可以看到';
+    const inbox = getInboxLetters();
+    inboxList.innerHTML = !mailboxLoaded ? loading
+      : (inbox.length ? inbox.map(letter => mailboxLetterHtml(letter, 'inbox')).join('') : '<div class="feature-empty">还没有收到信件。</div>');
+  }
+
+  const sent = getSentLetters();
+  if (sentHint) sentHint.textContent = mailboxLoaded ? '共 ' + sent.length + ' 封' : '';
+  sentList.innerHTML = !mailboxLoaded ? loading
+    : (sent.length ? sent.map(letter => mailboxLetterHtml(letter, 'sent')).join('') : '<div class="feature-empty">你还没有寄出信件，点击「写一封信」开始吧。</div>');
+}
+
+function fillMailRecipientOptions(selectedId) {
+  const select = document.getElementById('mailRecipient');
+  if (!select) return;
+  const members = getCommitteeRoster().filter(member => !(isCommittee && member.student_id === myId));
+  select.innerHTML = '<option value="">请选择一位班委</option>'
+    + members.map(member => '<option value="' + escapeHtml(member.student_id) + '">'
+      + escapeHtml(member.roleLabel + ' · ' + member.name) + '</option>').join('');
+  if (selectedId) select.value = selectedId;
+}
+
+function openMailComposer(mode, letterId) {
+  if (!currentUser) {
+    showToast('请先登录后使用班委信箱', 'warning');
+    return;
+  }
+  if (mailboxSaving) return;
+  mode = mode === 'edit' || mode === 'appeal' ? mode : 'new';
+  let letter = null;
+  let leader = null;
+  if (mode !== 'new') {
+    letter = mailboxLetters.find(item => String(item.id) === String(letterId));
+    if (!letter || letter.senderId !== myId) {
+      showToast('找不到这封信，请刷新后重试', 'error');
+      return;
+    }
+    if (letter.status !== 'active') {
+      showToast('已撤回的信件不能再编辑或申诉', 'warning');
+      return;
+    }
+  }
+  if (mode === 'appeal') {
+    leader = getLeaderMember();
+    if (isLeader) {
+      showToast('班长无需向自己提交申诉', 'warning');
+      return;
+    }
+    if (!leader || letter.recipientId === leader.student_id) {
+      showToast('写给班长的信不需要再提交班长申诉', 'warning');
+      return;
+    }
+    if (letter.appeal) {
+      showToast('这封信已经提交过班长申诉了', 'info');
+      return;
+    }
+  }
+
+  mailModalMode = mode;
+  mailEditingLetterId = letter ? letter.id : null;
+  const composeFields = document.getElementById('mailComposeFields');
+  const appealFields = document.getElementById('mailAppealFields');
+  const recipient = document.getElementById('mailRecipient');
+  const subject = document.getElementById('mailSubject');
+  const content = document.getElementById('mailContent');
+  const reason = document.getElementById('mailAppealReason');
+  const summary = document.getElementById('mailOriginalSummary');
+  const title = document.getElementById('mailModalTitle');
+  const sub = document.getElementById('mailModalSub');
+  const hint = document.getElementById('mailRecipientHint');
+  const submit = document.getElementById('mailSubmit');
+  if (!composeFields || !appealFields || !recipient || !subject || !content || !reason || !summary || !title || !sub || !submit) return;
+
+  composeFields.hidden = mode === 'appeal';
+  appealFields.hidden = mode !== 'appeal';
+  if (mode === 'appeal') {
+    title.textContent = '班长申诉';
+    sub.textContent = '写下申诉理由，班长会同时收到原信和申诉理由。';
+    summary.innerHTML = '<strong>' + escapeHtml(letter.subject) + '</strong>'
+      + '<span>原信收件班委：' + escapeHtml(letter.recipientName) + '</span>'
+      + '<span>原信内容：' + escapeHtml(letter.body) + '</span>';
+    reason.value = '';
+    submit.textContent = '提交申诉';
+  } else if (mode === 'edit') {
+    title.textContent = '重新编辑信件';
+    sub.textContent = '修改后会更新收件班委看到的内容，收件班委保持不变。';
+    fillMailRecipientOptions(letter.recipientId);
+    recipient.value = letter.recipientId;
+    recipient.disabled = true;
+    subject.value = letter.subject;
+    content.value = letter.body;
+    if (hint) hint.textContent = '重新编辑时，收件班委保持不变。';
+    submit.textContent = '保存修改';
+  } else {
+    title.textContent = '写一封信';
+    sub.textContent = '选择一位班委作为收信人，只有这位班委可以看到你的信。';
+    fillMailRecipientOptions('');
+    recipient.disabled = false;
+    subject.value = '';
+    content.value = '';
+    if (hint) hint.textContent = '信件只会投递给所选班委。';
+    submit.textContent = '寄出信件';
+    if (recipient.options.length <= 1) {
+      showToast('班委名单尚未加载完成，请稍后再试', 'warning');
+      return;
+    }
+  }
+  submit.disabled = false;
+  const modal = document.getElementById('mailModal');
+  if (!modal) return;
+  modal.hidden = false;
+  document.body.classList.add('feature-open');
+  setTimeout(() => {
+    if (mode === 'appeal') reason.focus();
+    else if (mode === 'edit') subject.focus();
+    else recipient.focus();
+  }, 80);
+}
+
+function closeMailModal() {
+  if (mailboxSaving) return;
+  const modal = document.getElementById('mailModal');
+  if (modal) modal.hidden = true;
+  document.body.classList.remove('feature-open');
+  const submit = document.getElementById('mailSubmit');
+  if (submit) submit.disabled = false;
+  mailModalMode = 'new';
+  mailEditingLetterId = null;
+}
+
+async function submitMailForm(event) {
+  if (event) event.preventDefault();
+  if (!currentUser) {
+    showToast('请先登录后使用班委信箱', 'warning');
+    return;
+  }
+  if (mailboxSaving) return;
+  const mode = mailModalMode;
+  const submitBtn = document.getElementById('mailSubmit');
+  let letter = null;
+  let recipientId = '';
+  let recipientName = '';
+  let subject = '';
+  let body = '';
+  let appealReason = '';
+
+  if (mode !== 'new') {
+    letter = mailboxLetters.find(item => String(item.id) === String(mailEditingLetterId));
+    if (!letter || letter.senderId !== myId) {
+      showToast('找不到这封信，请刷新后重试', 'error');
+      return;
+    }
+    if (letter.status !== 'active') {
+      showToast('已撤回的信件不能再编辑或申诉', 'warning');
+      return;
+    }
+  }
+
+  if (mode === 'appeal') {
+    const reasonEl = document.getElementById('mailAppealReason');
+    appealReason = reasonEl ? reasonEl.value.trim() : '';
+    if (!appealReason) {
+      showToast('请填写申诉理由', 'error');
+      if (reasonEl) reasonEl.focus();
+      return;
+    }
+    const leader = getLeaderMember();
+    if (isLeader || !leader || letter.recipientId === leader.student_id || letter.appeal) {
+      showToast('这封信当前无法提交班长申诉', 'warning');
+      return;
+    }
+  } else {
+    const subjectEl = document.getElementById('mailSubject');
+    const contentEl = document.getElementById('mailContent');
+    subject = subjectEl ? subjectEl.value.trim() : '';
+    body = contentEl ? contentEl.value.trim() : '';
+    if (!subject) {
+      showToast('请填写信件主题', 'error');
+      if (subjectEl) subjectEl.focus();
+      return;
+    }
+    if (!body) {
+      showToast('请填写信件内容', 'error');
+      if (contentEl) contentEl.focus();
+      return;
+    }
+    if (mode === 'edit') {
+      recipientId = letter.recipientId;
+      recipientName = letter.recipientName;
+    } else {
+      const recipientEl = document.getElementById('mailRecipient');
+      recipientId = recipientEl ? recipientEl.value : '';
+      const recipient = getCommitteeRoster().find(member => member.student_id === recipientId);
+      if (!recipient) {
+        showToast('请选择一位收件班委', 'error');
+        if (recipientEl) recipientEl.focus();
+        return;
+      }
+      if (isCommittee && recipientId === myId) {
+        showToast('不能给自己写信哦', 'warning');
+        return;
+      }
+      recipientName = recipient.name;
+    }
+  }
+
+  let succeeded = false;
+  let successMessage = '';
+  mailboxSaving = true;
+  mailboxRevision += 1;
+  if (submitBtn) submitBtn.disabled = true;
+  try {
+    await ensureDb();
+    if (mode === 'appeal') {
+      const now = new Date().toISOString();
+      const updated = Object.assign({}, letter, {
+        appeal: { reason: appealReason, createdAt: now },
+        updatedAt: now
+      });
+      const { data, error } = await db
+        .from('notices')
+        .update({ content: serializeMailboxLetter(updated) })
+        .eq('id', letter.id)
+        .eq('publisher_id', myId)
+        .select('id');
+      if (error) throw error;
+      if (!data || !data.length) throw new Error('没有找到可以申诉的信件');
+      successMessage = '申诉已提交，班长会收到原信和申诉理由';
+    } else if (mode === 'edit') {
+      const now = new Date().toISOString();
+      const updated = Object.assign({}, letter, {
+        subject,
+        body,
+        updatedAt: now,
+        editedAt: now
+      });
+      const { data, error } = await db
+        .from('notices')
+        .update({ content: serializeMailboxLetter(updated) })
+        .eq('id', letter.id)
+        .eq('publisher_id', myId)
+        .select('id');
+      if (error) throw error;
+      if (!data || !data.length) throw new Error('没有找到可以修改的信件');
+      successMessage = '信件已重新编辑';
+    } else {
+      const now = new Date().toISOString();
+      const created = {
+        recipientId,
+        recipientName,
+        subject,
+        body,
+        status: 'active',
+        updatedAt: now,
+        editedAt: '',
+        appeal: null
+      };
+      const { error } = await db.from('notices').insert({
+        type: 'daily',
+        title: mailboxTitleFor(recipientId),
+        content: serializeMailboxLetter(created),
+        publisher_id: myId,
+        publisher_name: myName
+      });
+      if (error) throw error;
+      successMessage = '信件已寄出，只有收件班委可以看到';
+    }
+    succeeded = true;
+  } catch (e) {
+    console.error('保存班委信箱失败:', e);
+    showToast('操作失败：' + dbErrorMessage(e), 'error');
+  } finally {
+    mailboxSaving = false;
+    if (submitBtn) submitBtn.disabled = false;
+  }
+  if (succeeded) {
+    closeMailModal();
+    showToast(successMessage, 'success');
+    await loadMailbox({ silent: true });
+  }
+}
+
+async function withdrawMailLetter(letterId) {
+  if (!currentUser || mailboxSaving) return;
+  const letter = mailboxLetters.find(item => String(item.id) === String(letterId));
+  if (!letter || letter.senderId !== myId) {
+    showToast('只能撤回自己寄出的信', 'error');
+    return;
+  }
+  if (letter.status !== 'active') {
+    showToast('这封信已经撤回了', 'info');
+    return;
+  }
+  if (!confirm('确定撤回「' + letter.subject + '」吗？\n\n撤回后，收件班委将看不到这封信。')) return;
+
+  let succeeded = false;
+  mailboxSaving = true;
+  mailboxRevision += 1;
+  try {
+    await ensureDb();
+    const now = new Date().toISOString();
+    const updated = Object.assign({}, letter, { status: 'withdrawn', updatedAt: now });
+    const { data, error } = await db
+      .from('notices')
+      .update({ content: serializeMailboxLetter(updated) })
+      .eq('id', letter.id)
+      .eq('publisher_id', myId)
+      .select('id');
+    if (error) throw error;
+    if (!data || !data.length) throw new Error('没有找到可以撤回的信件');
+    succeeded = true;
+  } catch (e) {
+    console.error('撤回信件失败:', e);
+    showToast('撤回失败：' + dbErrorMessage(e), 'error');
+  } finally {
+    mailboxSaving = false;
+  }
+  if (succeeded) {
+    showToast('信件已撤回', 'success');
+    await loadMailbox({ silent: true });
+  }
+}
+
+/* ================= 考试日历 ================= */
+function parseExamDateValue(dateStr) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr || ''));
+  if (!match) return null;
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const date = new Date(year, month - 1, day);
+  if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) return null;
+  date.setHours(0, 0, 0, 0);
+  return date;
+}
+
+function normalizeExamEntry(entry) {
+  if (!entry) return null;
+  const date = String(entry.date || '').slice(0, 10);
+  const name = String(entry.name || '').trim();
+  if (!parseExamDateValue(date) || !name) return null;
+  return {
+    id: String(entry.id || makeLocalId('exam')),
+    date,
+    name,
+    time: String(entry.time || '').trim(),
+    location: String(entry.location || '').trim(),
+    note: String(entry.note || '').trim()
+  };
+}
+
+function parseExamEntries(row) {
+  if (!row) return [];
+  try {
+    const data = JSON.parse(String(row.content || ''));
+    if (!data || data.version !== 1 || !Array.isArray(data.entries)) return [];
+    return data.entries.map(normalizeExamEntry).filter(Boolean);
+  } catch (e) {
+    return [];
+  }
+}
+
+async function loadExamCalendar(options = {}) {
+  if (!db || examSyncing || examSaving) return false;
+  const revision = examRevision;
+  examSyncing = true;
+  try {
+    const { data, error } = await db
+      .from('notices')
+      .select('id,content')
+      .eq('type', 'daily')
+      .eq('title', EXAM_SETTING_TITLE)
+      .order('id', { ascending: false })
+      .limit(1);
+    if (error) throw error;
+    if (revision !== examRevision || examSaving) return false;
+    const row = Array.isArray(data) ? data[0] : data;
+    examEntries = parseExamEntries(row);
+    examLoaded = true;
+    renderExamCalendar();
+    return true;
+  } catch (e) {
+    console.warn('读取考试日历失败:', e);
+    examLoaded = true;
+    renderExamCalendar();
+    if (!options.silent) showToast('读取考试日历失败：' + dbErrorMessage(e), 'error');
+    return false;
+  } finally {
+    examSyncing = false;
+  }
+}
+
+function renderExamCalendar() {
+  const box = document.getElementById('examCalendar');
+  const manageBtn = document.getElementById('examManageBtn');
+  const canManage = canManageAcademics();
+  if (manageBtn) manageBtn.style.display = canManage ? '' : 'none';
+  if (!box) return;
+  if (!examLoaded) {
+    box.innerHTML = '<div class="feature-empty">正在读取考试日历…</div>';
+    return;
+  }
+  if (!examEntries.length) {
+    box.innerHTML = '<div class="feature-empty">'
+      + (canManage ? '还没有考试安排，点击右上角「管理」添加第一场考试。' : '暂时还没有考试安排。')
+      + '</div>';
+    return;
+  }
+
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const weekdayNames = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+  const entries = [...examEntries].sort((a, b) => a.date.localeCompare(b.date));
+  box.innerHTML = '<div class="exam-list">' + entries.map(entry => {
+    const date = parseExamDateValue(entry.date);
+    if (!date) return '';
+    const diff = Math.round((date.getTime() - today.getTime()) / 86400000);
+    let className = 'exam-item';
+    let status = '还有 ' + diff + ' 天';
+    if (diff === 0) { className += ' today'; status = '今天'; }
+    else if (diff === 1) { className += ' today'; status = '明天'; }
+    else if (diff < 0) { className += ' past'; status = '已结束'; }
+    const details = [];
+    if (entry.time) details.push('<span>🕘 ' + escapeHtml(entry.time) + '</span>');
+    if (entry.location) details.push('<span>📍 ' + escapeHtml(entry.location) + '</span>');
+    if (entry.note) details.push('<span>📝 ' + escapeHtml(entry.note) + '</span>');
+    return '<div class="' + className + '">'
+      + '<div class="exam-date"><span class="exam-md">' + (date.getMonth() + 1) + '月' + date.getDate() + '日</span>'
+      + '<span class="exam-week">' + weekdayNames[date.getDay()] + '</span></div>'
+      + '<div class="exam-info"><div class="exam-name">' + escapeHtml(entry.name)
+      + '<span class="exam-badge">' + escapeHtml(status) + '</span></div>'
+      + (details.length ? '<div class="exam-detail">' + details.join('') + '</div>' : '')
+      + '</div></div>';
+  }).join('') + '</div>';
+}
+
+function renderExamDraft() {
+  const box = document.getElementById('examDraftList');
+  if (!box) return;
+  if (!examDraft.length) {
+    box.innerHTML = '<div class="feature-empty">还没有添加考试。填写上方表单后点击「添加考试」。</div>';
+    return;
+  }
+  const entries = [...examDraft].sort((a, b) => a.date.localeCompare(b.date));
+  box.innerHTML = entries.map(entry => {
+    const detail = [entry.date, entry.time, entry.location, entry.note].filter(Boolean).map(escapeHtml).join(' · ');
+    return '<div class="academic-draft-item"><div class="academic-draft-main"><strong>' + escapeHtml(entry.name) + '</strong>'
+      + detail + '</div><div class="academic-draft-ops">'
+      + '<button type="button" class="mini-btn" data-exam-edit="' + escapeHtml(entry.id) + '">编辑</button>'
+      + '<button type="button" class="mini-btn del" data-exam-del="' + escapeHtml(entry.id) + '">删除</button>'
+      + '</div></div>';
+  }).join('');
+}
+
+function resetExamForm() {
+  const ids = ['examEditId', 'examDate', 'examName', 'examTime', 'examLocation', 'examNote'];
+  ids.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  const btn = document.getElementById('examAddBtn');
+  if (btn) btn.textContent = '添加考试';
+}
+
+function openExamModal() {
+  if (!canManageAcademics()) {
+    showToast('仅班长或学习委员可以管理考试日历', 'error');
+    return;
+  }
+  if (examSaving) return;
+  examDraft = examEntries.map(entry => Object.assign({}, entry));
+  resetExamForm();
+  renderExamDraft();
+  const modal = document.getElementById('examModal');
+  if (!modal) return;
+  modal.hidden = false;
+  document.body.classList.add('feature-open');
+  const dateEl = document.getElementById('examDate');
+  if (dateEl) setTimeout(() => dateEl.focus(), 80);
+}
+
+function closeExamModal(force) {
+  if (examSaving && force !== true) return;
+  const modal = document.getElementById('examModal');
+  if (modal) modal.hidden = true;
+  document.body.classList.remove('feature-open');
+  const saveBtn = document.getElementById('examSaveBtn');
+  if (saveBtn) saveBtn.disabled = false;
+  examDraft = [];
+  resetExamForm();
+}
+
+function editExamEntry(id) {
+  const entry = examDraft.find(item => String(item.id) === String(id));
+  if (!entry) return;
+  const fields = {
+    examEditId: entry.id,
+    examDate: entry.date,
+    examName: entry.name,
+    examTime: entry.time,
+    examLocation: entry.location,
+    examNote: entry.note
+  };
+  Object.keys(fields).forEach(key => {
+    const el = document.getElementById(key);
+    if (el) el.value = fields[key];
+  });
+  const btn = document.getElementById('examAddBtn');
+  if (btn) btn.textContent = '保存修改';
+  const nameEl = document.getElementById('examName');
+  if (nameEl) nameEl.focus();
+}
+
+function submitExamForm(event) {
+  if (event) event.preventDefault();
+  if (!canManageAcademics()) {
+    showToast('仅班长或学习委员可以管理考试日历', 'error');
+    return;
+  }
+  const date = (document.getElementById('examDate').value || '').trim();
+  const name = (document.getElementById('examName').value || '').trim();
+  if (!parseExamDateValue(date)) {
+    showToast('请选择有效的考试日期', 'error');
+    document.getElementById('examDate').focus();
+    return;
+  }
+  if (!name) {
+    showToast('请填写考试科目', 'error');
+    document.getElementById('examName').focus();
+    return;
+  }
+  const values = {
+    date,
+    name,
+    time: (document.getElementById('examTime').value || '').trim(),
+    location: (document.getElementById('examLocation').value || '').trim(),
+    note: (document.getElementById('examNote').value || '').trim()
+  };
+  const editId = document.getElementById('examEditId').value;
+  if (editId) {
+    const entry = examDraft.find(item => String(item.id) === String(editId));
+    if (entry) Object.assign(entry, values);
+  } else {
+    examDraft.push(Object.assign({ id: makeLocalId('exam') }, values));
+  }
+  resetExamForm();
+  renderExamDraft();
+}
+
+async function saveExamDraft() {
+  if (!canManageAcademics()) {
+    showToast('仅班长或学习委员可以管理考试日历', 'error');
+    return;
+  }
+  if (examSaving) return;
+  const saveBtn = document.getElementById('examSaveBtn');
+  examSaving = true;
+  examRevision += 1;
+  if (saveBtn) saveBtn.disabled = true;
+  try {
+    await ensureDb();
+    const snapshot = examDraft.map(entry => Object.assign({}, entry));
+    const { error } = await db.from('notices').insert({
+      type: 'daily',
+      title: EXAM_SETTING_TITLE,
+      content: JSON.stringify({ version: 1, entries: snapshot }),
+      publisher_id: myId,
+      publisher_name: myName
+    });
+    if (error) throw error;
+    examEntries = snapshot;
+    examLoaded = true;
+    closeExamModal(true);
+    renderExamCalendar();
+    showToast('考试日历已保存', 'success');
+  } catch (e) {
+    console.error('保存考试日历失败:', e);
+    showToast('保存考试日历失败：' + dbErrorMessage(e), 'error');
+  } finally {
+    examSaving = false;
+    if (saveBtn) saveBtn.disabled = false;
+  }
+}
+
+/* ================= 班级课表 ================= */
+function scheduleDayLabel(key) {
+  const found = SCHEDULE_DAYS.find(day => day.key === String(key));
+  return found ? found.label : String(key);
+}
+
+function schedulePeriodLabel(key) {
+  const found = SCHEDULE_PERIODS.find(period => period.key === String(key));
+  return found ? found.label : String(key);
+}
+
+function normalizeScheduleEntry(entry) {
+  if (!entry) return null;
+  const day = String(entry.day || '');
+  const period = String(entry.period || '');
+  const course = String(entry.course || '').trim();
+  if (!SCHEDULE_DAYS.some(item => item.key === day)) return null;
+  if (!SCHEDULE_PERIODS.some(item => item.key === period)) return null;
+  if (!course) return null;
+  return {
+    id: String(entry.id || makeLocalId('course')),
+    day,
+    period,
+    course,
+    room: String(entry.room || '').trim(),
+    teacher: String(entry.teacher || '').trim()
+  };
+}
+
+function parseScheduleEntries(row) {
+  if (!row) return [];
+  try {
+    const data = JSON.parse(String(row.content || ''));
+    if (!data || data.version !== 1 || !Array.isArray(data.entries)) return [];
+    return data.entries.map(normalizeScheduleEntry).filter(Boolean);
+  } catch (e) {
+    return [];
+  }
+}
+
+async function loadClassSchedule(options = {}) {
+  if (!db || scheduleSyncing || scheduleSaving) return false;
+  const revision = scheduleRevision;
+  scheduleSyncing = true;
+  try {
+    const { data, error } = await db
+      .from('notices')
+      .select('id,content')
+      .eq('type', 'daily')
+      .eq('title', SCHEDULE_SETTING_TITLE)
+      .order('id', { ascending: false })
+      .limit(1);
+    if (error) throw error;
+    if (revision !== scheduleRevision || scheduleSaving) return false;
+    const row = Array.isArray(data) ? data[0] : data;
+    scheduleEntries = parseScheduleEntries(row);
+    scheduleLoaded = true;
+    renderClassSchedule();
+    return true;
+  } catch (e) {
+    console.warn('读取班级课表失败:', e);
+    scheduleLoaded = true;
+    renderClassSchedule();
+    if (!options.silent) showToast('读取班级课表失败：' + dbErrorMessage(e), 'error');
+    return false;
+  } finally {
+    scheduleSyncing = false;
+  }
+}
+
+function renderClassSchedule() {
+  const box = document.getElementById('classSchedule');
+  const manageBtn = document.getElementById('scheduleManageBtn');
+  const canManage = canManageAcademics();
+  if (manageBtn) manageBtn.style.display = canManage ? '' : 'none';
+  if (!box) return;
+  if (!scheduleLoaded) {
+    box.innerHTML = '<div class="feature-empty">正在读取班级课表…</div>';
+    return;
+  }
+  if (!scheduleEntries.length) {
+    box.innerHTML = '<div class="feature-empty">'
+      + (canManage ? '还没有录入课表，点击右上角「管理」添加第一门课程。' : '暂时还没有录入课表。')
+      + '</div>';
+    return;
+  }
+
+  const activeDays = SCHEDULE_DAYS.filter(day => Number(day.key) <= 5 || scheduleEntries.some(entry => entry.day === day.key));
+  let html = '<div class="schedule-scroll"><table class="schedule-table" aria-label="班级课表"><thead><tr><th>节次</th>'
+    + activeDays.map(day => '<th>' + escapeHtml(day.label) + '</th>').join('') + '</tr></thead><tbody>';
+  SCHEDULE_PERIODS.forEach(period => {
+    html += '<tr><th>' + escapeHtml(period.label) + '</th>' + activeDays.map(day => {
+      const entries = scheduleEntries.filter(entry => entry.day === day.key && entry.period === period.key);
+      if (!entries.length) return '<td><span class="schedule-empty-cell">·</span></td>';
+      return '<td>' + entries.map(entry => {
+        const meta = [entry.room, entry.teacher].filter(Boolean).join(' · ');
+        return '<div class="schedule-cell"><span class="schedule-cell-course">' + escapeHtml(entry.course) + '</span>'
+          + (meta ? '<span class="schedule-cell-meta">' + escapeHtml(meta) + '</span>' : '') + '</div>';
+      }).join('') + '</td>';
+    }).join('') + '</tr>';
+  });
+  html += '</tbody></table></div>';
+  box.innerHTML = html;
+}
+
+function sortScheduleEntries(entries) {
+  return [...entries].sort((a, b) => {
+    const dayDiff = Number(a.day) - Number(b.day);
+    if (dayDiff) return dayDiff;
+    return SCHEDULE_PERIODS.findIndex(p => p.key === a.period) - SCHEDULE_PERIODS.findIndex(p => p.key === b.period);
+  });
+}
+
+function renderScheduleDraft() {
+  const box = document.getElementById('scheduleDraftList');
+  if (!box) return;
+  if (!scheduleDraft.length) {
+    box.innerHTML = '<div class="feature-empty">还没有添加课程。填写上方表单后点击「添加课程」。</div>';
+    return;
+  }
+  box.innerHTML = sortScheduleEntries(scheduleDraft).map(entry => {
+    const detail = [scheduleDayLabel(entry.day), schedulePeriodLabel(entry.period), entry.room, entry.teacher].filter(Boolean).map(escapeHtml).join(' · ');
+    return '<div class="academic-draft-item"><div class="academic-draft-main"><strong>' + escapeHtml(entry.course) + '</strong>'
+      + detail + '</div><div class="academic-draft-ops">'
+      + '<button type="button" class="mini-btn" data-schedule-edit="' + escapeHtml(entry.id) + '">编辑</button>'
+      + '<button type="button" class="mini-btn del" data-schedule-del="' + escapeHtml(entry.id) + '">删除</button>'
+      + '</div></div>';
+  }).join('');
+}
+
+function resetScheduleForm() {
+  const editId = document.getElementById('scheduleEditId');
+  if (editId) editId.value = '';
+  const day = document.getElementById('scheduleDay');
+  if (day) day.value = '1';
+  const period = document.getElementById('schedulePeriod');
+  if (period) period.value = '1-2';
+  ['scheduleCourse', 'scheduleRoom', 'scheduleTeacher'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  const btn = document.getElementById('scheduleAddBtn');
+  if (btn) btn.textContent = '添加课程';
+}
+
+function openScheduleModal() {
+  if (!canManageAcademics()) {
+    showToast('仅班长或学习委员可以管理班级课表', 'error');
+    return;
+  }
+  if (scheduleSaving) return;
+  scheduleDraft = scheduleEntries.map(entry => Object.assign({}, entry));
+  resetScheduleForm();
+  renderScheduleDraft();
+  const modal = document.getElementById('scheduleModal');
+  if (!modal) return;
+  modal.hidden = false;
+  document.body.classList.add('feature-open');
+  const courseEl = document.getElementById('scheduleCourse');
+  if (courseEl) setTimeout(() => courseEl.focus(), 80);
+}
+
+function closeScheduleModal(force) {
+  if (scheduleSaving && force !== true) return;
+  const modal = document.getElementById('scheduleModal');
+  if (modal) modal.hidden = true;
+  document.body.classList.remove('feature-open');
+  const saveBtn = document.getElementById('scheduleSaveBtn');
+  if (saveBtn) saveBtn.disabled = false;
+  scheduleDraft = [];
+  resetScheduleForm();
+}
+
+function editScheduleEntry(id) {
+  const entry = scheduleDraft.find(item => String(item.id) === String(id));
+  if (!entry) return;
+  const values = {
+    scheduleEditId: entry.id,
+    scheduleDay: entry.day,
+    schedulePeriod: entry.period,
+    scheduleCourse: entry.course,
+    scheduleRoom: entry.room,
+    scheduleTeacher: entry.teacher
+  };
+  Object.keys(values).forEach(key => {
+    const el = document.getElementById(key);
+    if (el) el.value = values[key];
+  });
+  const btn = document.getElementById('scheduleAddBtn');
+  if (btn) btn.textContent = '保存修改';
+  const courseEl = document.getElementById('scheduleCourse');
+  if (courseEl) courseEl.focus();
+}
+
+function submitScheduleForm(event) {
+  if (event) event.preventDefault();
+  if (!canManageAcademics()) {
+    showToast('仅班长或学习委员可以管理班级课表', 'error');
+    return;
+  }
+  const day = document.getElementById('scheduleDay').value;
+  const period = document.getElementById('schedulePeriod').value;
+  const course = (document.getElementById('scheduleCourse').value || '').trim();
+  if (!SCHEDULE_DAYS.some(item => item.key === day) || !SCHEDULE_PERIODS.some(item => item.key === period)) {
+    showToast('请选择星期和节次', 'error');
+    return;
+  }
+  if (!course) {
+    showToast('请填写课程名称', 'error');
+    document.getElementById('scheduleCourse').focus();
+    return;
+  }
+  const values = {
+    day,
+    period,
+    course,
+    room: (document.getElementById('scheduleRoom').value || '').trim(),
+    teacher: (document.getElementById('scheduleTeacher').value || '').trim()
+  };
+  const editId = document.getElementById('scheduleEditId').value;
+  if (editId) {
+    const entry = scheduleDraft.find(item => String(item.id) === String(editId));
+    if (entry) Object.assign(entry, values);
+  } else {
+    scheduleDraft.push(Object.assign({ id: makeLocalId('course') }, values));
+  }
+  resetScheduleForm();
+  renderScheduleDraft();
+}
+
+async function saveScheduleDraft() {
+  if (!canManageAcademics()) {
+    showToast('仅班长或学习委员可以管理班级课表', 'error');
+    return;
+  }
+  if (scheduleSaving) return;
+  const saveBtn = document.getElementById('scheduleSaveBtn');
+  scheduleSaving = true;
+  scheduleRevision += 1;
+  if (saveBtn) saveBtn.disabled = true;
+  try {
+    await ensureDb();
+    const snapshot = scheduleDraft.map(entry => Object.assign({}, entry));
+    const { error } = await db.from('notices').insert({
+      type: 'daily',
+      title: SCHEDULE_SETTING_TITLE,
+      content: JSON.stringify({ version: 1, entries: snapshot }),
+      publisher_id: myId,
+      publisher_name: myName
+    });
+    if (error) throw error;
+    scheduleEntries = snapshot;
+    scheduleLoaded = true;
+    closeScheduleModal(true);
+    renderClassSchedule();
+    showToast('班级课表已保存', 'success');
+  } catch (e) {
+    console.error('保存班级课表失败:', e);
+    showToast('保存班级课表失败：' + dbErrorMessage(e), 'error');
+  } finally {
+    scheduleSaving = false;
+    if (saveBtn) saveBtn.disabled = false;
+  }
+}
+
+/* ================= 更新公告 ================= */
+function hasSeenUpdateNotice() {
+  try {
+    return localStorage.getItem(UPDATE_NOTICE_KEY) === '1';
+  } catch (e) {
+    return false;
+  }
+}
+
+function maybeShowUpdatePopup() {
+  if (updatePopupShown || hasSeenUpdateNotice()) return;
+  updatePopupShown = true;
+  const mask = document.getElementById('updateMask');
+  if (!mask) return;
+  mask.hidden = false;
+  document.body.classList.add('update-open');
+}
+
+function closeUpdatePopup() {
+  const mask = document.getElementById('updateMask');
+  if (!mask || mask.hidden) return;
+  mask.hidden = true;
+  document.body.classList.remove('update-open');
+  try { localStorage.setItem(UPDATE_NOTICE_KEY, '1'); } catch (e) {}
+}
+
 /* ================= 数据库连接 ================= */
 function ensureDb() {
   if (db) return Promise.resolve(db);
@@ -1494,6 +2985,10 @@ function logout() {
     showToast('抽号进行中，请稍候再退出登录', 'warning');
     return;
   }
+  if (mailboxSaving || examSaving || scheduleSaving) {
+    showToast('正在保存内容，请稍候再退出登录', 'warning');
+    return;
+  }
   const exemptReasonEl = document.getElementById('exemptReason');
   const exemptStudentEl = document.getElementById('exemptStudent');
   if (exemptReasonEl) exemptReasonEl.value = '';
@@ -1507,6 +3002,18 @@ function logout() {
   myName = '';
   myRole = '';
   applyRole('');
+  ['mailModal', 'examModal', 'scheduleModal'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.hidden = true;
+  });
+  document.body.classList.remove('feature-open');
+  mailboxLetters = [];
+  mailboxLoaded = false;
+  mailboxRevision += 1;
+  mailModalMode = 'new';
+  mailEditingLetterId = null;
+  examDraft = [];
+  scheduleDraft = [];
   themePreviewKey = null;
   if (themeAppliedKey !== savedThemeKey) applyTheme(savedThemeKey);
   refreshAuthUI();
@@ -1599,6 +3106,7 @@ function finishIntro() {
     screen.classList.add('is-leaving');
     setTimeout(() => { screen.hidden = true; }, 650);
   }
+  setTimeout(maybeShowUpdatePopup, 500);
 }
 
 function startIntroVideo() {
@@ -1617,6 +3125,7 @@ function bindIntroEvents() {
   const playBtn = document.getElementById('introPlayBtn');
   const soundBtn = document.getElementById('introSoundBtn');
   const continueBtn = document.getElementById('introContinueBtn');
+  const skipBtn = document.getElementById('introSkipBtn');
 
   video.addEventListener('play', () => {
     const errorBox = document.getElementById('introError');
@@ -1649,6 +3158,7 @@ function bindIntroEvents() {
     });
   }
   if (continueBtn) continueBtn.addEventListener('click', finishIntro);
+  if (skipBtn) skipBtn.addEventListener('click', finishIntro);
 }
 
 function updateWelcome() {
@@ -1748,7 +3258,7 @@ async function loadNotices() {
       .select('*')
       .order('created_at', { ascending: false });
     if (error) throw error;
-    notices = (data || []).filter(n => !isThemeSettingNotice(n));
+    notices = (data || []).filter(n => !isSystemNotice(n));
     renderNotice();
     return true;
   } catch (e) {
@@ -1829,7 +3339,10 @@ async function loadDraws(options = {}) {
 
 async function reloadAllData() {
   await loadRoster();
-  await Promise.allSettled([loadPhotos(), loadNotices(), loadCommitteeNote(), loadDraws(), loadThemeSetting({ silent: true })]);
+  await Promise.allSettled([
+    loadPhotos(), loadNotices(), loadCommitteeNote(), loadDraws(), loadThemeSetting({ silent: true }),
+    loadMailbox({ silent: true }), loadExamCalendar({ silent: true }), loadClassSchedule({ silent: true })
+  ]);
 }
 
 /* ================= 欢迎条 / 统一刷新 ================= */
@@ -1847,6 +3360,9 @@ function refreshAuthUI() {
   renderUndoControls();
   refreshThemeAccessUI();
   renderThemeAdmin();
+  renderMailbox();
+  renderExamCalendar();
+  renderClassSchedule();
 }
 
 /* ================= 相册 ================= */
@@ -2149,8 +3665,8 @@ async function submitNotice(type, button) {
     titleEl.focus();
     return;
   }
-  if (title === THEME_SETTING_TITLE) {
-    showToast('该标题为平台保留名称，请更换通知标题', 'error');
+  if (isReservedNoticeTitle(title)) {
+    showToast('标题不能以平台保留前缀开头，请更换通知标题', 'error');
     titleEl.focus();
     return;
   }
@@ -3040,6 +4556,27 @@ function bindEvents() {
     });
   });
 
+  const updateCloseBtn = document.getElementById('updateCloseBtn');
+  if (updateCloseBtn) updateCloseBtn.onclick = closeUpdatePopup;
+  const updateMask = document.getElementById('updateMask');
+  if (updateMask) {
+    updateMask.addEventListener('click', e => {
+      if (e.target === updateMask) closeUpdatePopup();
+    });
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    const update = document.getElementById('updateMask');
+    if (update && !update.hidden) { closeUpdatePopup(); return; }
+    const mail = document.getElementById('mailModal');
+    if (mail && !mail.hidden) { closeMailModal(); return; }
+    const exam = document.getElementById('examModal');
+    if (exam && !exam.hidden) { closeExamModal(); return; }
+    const schedule = document.getElementById('scheduleModal');
+    if (schedule && !schedule.hidden) closeScheduleModal();
+  });
+
   window.addEventListener('hashchange', () => switchView((location.hash || '#home').slice(1)));
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState !== 'hidden') refreshThemeFromServer();
@@ -3102,6 +4639,111 @@ function bindEvents() {
         return;
       }
       if (e.target.closest('[data-theme-discard]')) discardThemePreview();
+    });
+  }
+
+  const mailboxView = document.getElementById('view-mailbox');
+  if (mailboxView) {
+    mailboxView.addEventListener('click', e => {
+      if (e.target.closest('#mailOpenCompose')) {
+        openMailComposer('new');
+        return;
+      }
+      const editBtn = e.target.closest('[data-mail-edit]');
+      if (editBtn) {
+        openMailComposer('edit', editBtn.dataset.mailEdit);
+        return;
+      }
+      const appealBtn = e.target.closest('[data-mail-appeal]');
+      if (appealBtn) {
+        openMailComposer('appeal', appealBtn.dataset.mailAppeal);
+        return;
+      }
+      const withdrawBtn = e.target.closest('[data-mail-withdraw]');
+      if (withdrawBtn) withdrawMailLetter(withdrawBtn.dataset.mailWithdraw);
+    });
+  }
+
+  const mailModal = document.getElementById('mailModal');
+  if (mailModal) {
+    const closeBtn = document.getElementById('mailModalClose');
+    if (closeBtn) closeBtn.onclick = closeMailModal;
+    const cancelBtn = document.getElementById('mailCancel');
+    if (cancelBtn) cancelBtn.onclick = closeMailModal;
+    const form = document.getElementById('mailForm');
+    if (form) form.addEventListener('submit', submitMailForm);
+    mailModal.addEventListener('click', e => {
+      if (e.target === mailModal) closeMailModal();
+    });
+  }
+
+  const examManageBtn = document.getElementById('examManageBtn');
+  if (examManageBtn) examManageBtn.onclick = openExamModal;
+  const examModal = document.getElementById('examModal');
+  if (examModal) {
+    const closeBtn = document.getElementById('examModalClose');
+    if (closeBtn) closeBtn.onclick = closeExamModal;
+    const cancelBtn = document.getElementById('examCancelBtn');
+    if (cancelBtn) cancelBtn.onclick = closeExamModal;
+    const form = document.getElementById('examForm');
+    if (form) form.addEventListener('submit', submitExamForm);
+    const saveBtn = document.getElementById('examSaveBtn');
+    if (saveBtn) saveBtn.onclick = saveExamDraft;
+    const list = document.getElementById('examDraftList');
+    if (list) {
+      list.addEventListener('click', e => {
+        const editBtn = e.target.closest('[data-exam-edit]');
+        if (editBtn) {
+          editExamEntry(editBtn.dataset.examEdit);
+          return;
+        }
+        const delBtn = e.target.closest('[data-exam-del]');
+        if (delBtn) {
+          const id = delBtn.dataset.examDel;
+          examDraft = examDraft.filter(entry => String(entry.id) !== String(id));
+          const editId = document.getElementById('examEditId');
+          if (editId && String(editId.value) === String(id)) resetExamForm();
+          renderExamDraft();
+        }
+      });
+    }
+    examModal.addEventListener('click', e => {
+      if (e.target === examModal) closeExamModal();
+    });
+  }
+
+  const scheduleManageBtn = document.getElementById('scheduleManageBtn');
+  if (scheduleManageBtn) scheduleManageBtn.onclick = openScheduleModal;
+  const scheduleModal = document.getElementById('scheduleModal');
+  if (scheduleModal) {
+    const closeBtn = document.getElementById('scheduleModalClose');
+    if (closeBtn) closeBtn.onclick = closeScheduleModal;
+    const cancelBtn = document.getElementById('scheduleCancelBtn');
+    if (cancelBtn) cancelBtn.onclick = closeScheduleModal;
+    const form = document.getElementById('scheduleForm');
+    if (form) form.addEventListener('submit', submitScheduleForm);
+    const saveBtn = document.getElementById('scheduleSaveBtn');
+    if (saveBtn) saveBtn.onclick = saveScheduleDraft;
+    const list = document.getElementById('scheduleDraftList');
+    if (list) {
+      list.addEventListener('click', e => {
+        const editBtn = e.target.closest('[data-schedule-edit]');
+        if (editBtn) {
+          editScheduleEntry(editBtn.dataset.scheduleEdit);
+          return;
+        }
+        const delBtn = e.target.closest('[data-schedule-del]');
+        if (delBtn) {
+          const id = delBtn.dataset.scheduleDel;
+          scheduleDraft = scheduleDraft.filter(entry => String(entry.id) !== String(id));
+          const editId = document.getElementById('scheduleEditId');
+          if (editId && String(editId.value) === String(id)) resetScheduleForm();
+          renderScheduleDraft();
+        }
+      });
+    }
+    scheduleModal.addEventListener('click', e => {
+      if (e.target === scheduleModal) closeScheduleModal();
     });
   }
 
