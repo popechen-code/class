@@ -99,7 +99,9 @@ nav{position:sticky;top:0;z-index:50;background:var(--nav-bg);backdrop-filter:bl
 .slide{min-width:100%;height:320px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;overflow:hidden;}
 .slide .photo-icon{width:72px;height:72px;opacity:.9;position:relative;z-index:2;}
 .slide.photo{background-size:cover;background-position:center;}
-.slide.photo .slide-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;}
+.slide.photo[data-album-open]{cursor:pointer;}
+.slide.photo .slide-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:transform .45s ease;}
+.slide.photo:hover .slide-img{transform:scale(1.025);}
 .slide.photo::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(6,12,24,.10),rgba(6,12,24,.72));}
 .slide .caption,.slide .sub{position:relative;z-index:2;}
 .slide.photo .caption{position:absolute;bottom:44px;left:0;right:0;text-align:center;}
@@ -118,6 +120,17 @@ nav{position:sticky;top:0;z-index:50;background:var(--nav-bg);backdrop-filter:bl
 .album-btn:hover{background:rgba(var(--primary-rgb),.6);}
 .album-tip{position:absolute;top:56px;left:12px;z-index:4;display:none;font-size:12px;color:#fff;background:rgba(var(--bg-rgb),.8);border-radius:8px;padding:4px 10px;}
 .album-hint{font-size:12px;color:var(--text-2);margin:-14px 0 22px;text-align:center;}
+.album-view-intro{font-size:13px;line-height:1.75;color:var(--text-2);margin-bottom:16px;}
+.album-view-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;}
+.album-view-card{overflow:hidden;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.04);}
+.album-view-photo{display:block;aspect-ratio:4/3;overflow:hidden;background:rgba(0,0,0,.25);}
+.album-view-photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease;}
+.album-view-photo:hover img{transform:scale(1.035);}
+.album-view-body{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px;}
+.album-view-date{font-size:12px;font-weight:600;line-height:1.5;color:var(--text);}
+.album-view-note{margin-top:2px;font-size:10px;line-height:1.5;color:var(--text-2);}
+.album-download-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid rgba(var(--primary-rgb),.45);border-radius:9px;padding:6px 10px;background:rgba(var(--primary-rgb),.12);color:var(--primary);font-size:12px;line-height:1.4;transition:.2s;}
+.album-download-btn:hover{background:rgba(var(--primary-rgb),.22);transform:translateY(-1px);}
 .login-mask{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:20px;background:var(--login-cover);backdrop-filter:blur(10px);}
 .login-mask.show{display:flex;}
 .login-card{width:100%;max-width:430px;max-height:calc(100vh - 40px);overflow-y:auto;border-radius:18px;padding:24px;background:linear-gradient(135deg,var(--login-a),var(--login-b));border:1px solid var(--glass-border);backdrop-filter:blur(26px) saturate(140%);box-shadow:0 26px 70px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.16);}
@@ -166,6 +179,8 @@ body.intro-active{overflow:hidden;}
 .login-card input{width:100%;padding:12px 14px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--text);font-size:15px;letter-spacing:1px;margin-bottom:12px;}
 .login-card input::placeholder{color:#7c8aa5;}
 .login-card input:focus{outline:none;border-color:var(--primary);}
+.login-remember{display:flex;align-items:center;gap:8px;margin:-2px 0 8px;font-size:12px;line-height:1.5;color:var(--text-2);cursor:pointer;}
+.login-card .login-remember input{flex:none;width:17px;height:17px;padding:0;margin:0;border:0;border-radius:4px;accent-color:var(--primary);cursor:pointer;box-shadow:none;}
 .login-err{color:var(--danger);font-size:12px;min-height:18px;margin-top:4px;line-height:1.5;}
 .login-actions{display:flex;gap:10px;margin-top:4px;}
 .login-actions .btn{flex:1;padding:11px 0;}
@@ -566,6 +581,7 @@ body.feature-open,body.update-open{overflow:hidden;}
 <nav>
   <div class="nav-inner" id="nav">
     <a href="#home" data-view="home"><span class="nav-ico" aria-hidden="true">🏠</span>首页</a>
+    <a href="#album" data-view="album"><span class="nav-ico" aria-hidden="true">🖼️</span>班级相册</a>
     <a href="#committee" data-view="committee"><span class="nav-ico" aria-hidden="true">👥</span>班委一览</a>
     <a href="#notice" data-view="notice"><span class="nav-ico" aria-hidden="true">📣</span>最新通知</a>
     <a href="#lottery" data-view="lottery"><span class="nav-ico" aria-hidden="true">🎲</span>抽号系统</a>
@@ -631,6 +647,16 @@ body.feature-open,body.update-open{overflow:hidden;}
       <a class="quick q1" href="#lottery"><h3>班级抽号系统</h3><p>班委抽号 · 本轮免抽 · 记录备查</p></a>
       <a class="quick q2" href="#notice"><h3>班级通知</h3><p>日常通知 · 班委发布 · 全员可查</p></a>
       <a class="quick q3" href="#league"><h3>党团通知</h3><p>党团公告 · 活动传达 · 要求传达</p></a>
+    </div>
+  </section>
+
+  <section class="view" id="view-album">
+    <div class="card">
+      <div class="card-title"><span class="bar"></span>班级相册
+        <span class="card-hint" id="albumViewHint"></span>
+      </div>
+      <div class="album-view-intro">这里收录了班级的每一张照片。点击图片可以查看大图，点击「下载图片」可以把原图保存到自己的设备；所有同学都可以下载。</div>
+      <div class="album-view-grid" id="albumViewGrid"></div>
     </div>
   </section>
 
@@ -819,6 +845,7 @@ body.feature-open,body.update-open{overflow:hidden;}
     <div class="sub">本平台仅限本班同学使用，请输入本人学号与密码登录。</div>
     <input type="text" id="loginNo" placeholder="请输入本人学号" autocomplete="off">
     <input type="password" id="loginPin" placeholder="请输入密码" autocomplete="off">
+    <label class="login-remember" for="loginRemember"><input type="checkbox" id="loginRemember" checked><span>在本设备记住登录，下次免登录</span></label>
     <div class="login-err" id="loginErr"></div>
     <div class="login-actions">
       <button class="btn" id="loginBtn">登录进入</button>
@@ -958,13 +985,16 @@ body.feature-open,body.update-open{overflow:hidden;}
       <span class="update-pill">📢 平台更新</span>
       <span class="update-version">2027.01.01</span>
     </div>
-    <h2 id="updateTitle">班级智慧平台更新啦</h2>
+    <h2 id="updateTitle">班级智慧平台今日更新汇总</h2>
     <div class="update-time">更新时间：2027年1月1日</div>
     <ul class="update-list">
-      <li><span class="update-num">1</span><div><strong>开场视频新增「跳过」按钮</strong><p>不想等片头？现在可以一键跳过，直接进入平台。</p></div></li>
-      <li><span class="update-num">2</span><div><strong>全新上线「班委信箱」</strong><p>写给指定班委，只有对应班委可见；支持撤回、重新编辑，也可以向班长提交申诉。</p></div></li>
-      <li><span class="update-num">3</span><div><strong>首页新增「考试日历」</strong><p>由班长或学习委员维护，考试日期、时间、地点和备注一目了然。</p></div></li>
-      <li><span class="update-num">4</span><div><strong>首页新增「本周课表」</strong><p>由班长或学习委员按日期录入，首页只展示本周课程；没有课时会提示「本周无课程安排」。</p></div></li>
+      <li><span class="update-num">1</span><div><strong>主题系统焕新</strong><p>14 款主题、节日与考试祝福，网站名区域、按钮和主题元素全面升级，元旦祝福自动带上年份。</p></div></li>
+      <li><span class="update-num">2</span><div><strong>开场视频新增「跳过」按钮</strong><p>不想等片头？现在可以一键跳过，直接进入平台。</p></div></li>
+      <li><span class="update-num">3</span><div><strong>全新上线「班委信箱」</strong><p>写给指定班委，只有对应班委可见；支持撤回、重新编辑，也可以向班长提交申诉。</p></div></li>
+      <li><span class="update-num">4</span><div><strong>首页新增「考试日历」</strong><p>由班长或学习委员维护，考试日期、时间、地点和备注一目了然。</p></div></li>
+      <li><span class="update-num">5</span><div><strong>首页新增「本周课表」</strong><p>由班长或学习委员按日期录入，首页只展示本周课程；没有课时会提示「本周无课程安排」。</p></div></li>
+      <li><span class="update-num">6</span><div><strong>班级相册升级</strong><p>相册时间显示年份，首页不再显示上传人；点击照片进入完整相册，可查看全部图片并下载，所有同学都能下载。</p></div></li>
+      <li><span class="update-num">7</span><div><strong>登录更省心</strong><p>登录时可勾选「在本设备记住登录」，下次打开平台在同一设备上自动登录。</p></div></li>
     </ul>
     <div class="update-note">更多小细节还在继续打磨。使用中遇到问题，也欢迎通过班委信箱告诉我们。</div>
     <div class="update-sign">班长陈梓超<span>时间：2027年1月1日</span></div>
@@ -1020,7 +1050,8 @@ const SYSTEM_NOTICE_PREFIX = '__CLASS_';
 const MAILBOX_TITLE_PREFIX = '__CLASS_MAILBOX_V1__:';
 const EXAM_SETTING_TITLE = '__CLASS_EXAM_CALENDAR_V1__';
 const SCHEDULE_SETTING_TITLE = '__CLASS_CLASS_SCHEDULE_V1__';
-const UPDATE_NOTICE_KEY = 'class_platform_update_20270101';
+const UPDATE_NOTICE_KEY = 'class_platform_update_20270101_all';
+const LOGIN_REMEMBER_KEY = 'class_platform_remember_login_v1';
 const SCHEDULE_PERIODS = [
   { key:'1-2', label:'第1-2节' }, { key:'3-4', label:'第3-4节' }, { key:'5-6', label:'第5-6节' },
   { key:'7-8', label:'第7-8节' }, { key:'9-10', label:'第9-10节' }, { key:'night', label:'晚间' }
@@ -1277,7 +1308,7 @@ let scheduleLoaded = false;
 let scheduleSyncing = false;
 let scheduleSaving = false;
 let scheduleRevision = 0;
-let updatePopupShown = false;
+let updatePopupShownFor = null;
 
 /* ================= 通用工具 ================= */
 function escapeHtml(value) {
@@ -1290,6 +1321,12 @@ function fmtDate(value) {
   const d = new Date(value);
   if (Number.isNaN(d.getTime())) return '';
   return (d.getMonth() + 1) + '月' + d.getDate() + '日';
+}
+
+function fmtDateYear(value) {
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return '';
+  return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日';
 }
 
 function fmtTime(value) {
@@ -2845,17 +2882,23 @@ async function saveScheduleDraft() {
 }
 
 /* ================= 更新公告 ================= */
+function updateNoticeStorageKey() {
+  return currentUser && myId ? UPDATE_NOTICE_KEY + '_' + myId : '';
+}
+
 function hasSeenUpdateNotice() {
+  const key = updateNoticeStorageKey();
+  if (!key) return false;
   try {
-    return localStorage.getItem(UPDATE_NOTICE_KEY) === '1';
+    return localStorage.getItem(key) === '1';
   } catch (e) {
     return false;
   }
 }
 
 function maybeShowUpdatePopup() {
-  if (updatePopupShown || hasSeenUpdateNotice()) return;
-  updatePopupShown = true;
+  if (!currentUser || updatePopupShownFor === myId || hasSeenUpdateNotice()) return;
+  updatePopupShownFor = myId;
   const mask = document.getElementById('updateMask');
   if (!mask) return;
   mask.hidden = false;
@@ -2867,7 +2910,10 @@ function closeUpdatePopup() {
   if (!mask || mask.hidden) return;
   mask.hidden = true;
   document.body.classList.remove('update-open');
-  try { localStorage.setItem(UPDATE_NOTICE_KEY, '1'); } catch (e) {}
+  const key = updateNoticeStorageKey();
+  if (key) {
+    try { localStorage.setItem(key, '1'); } catch (e) {}
+  }
 }
 
 /* ================= 数据库连接 ================= */
@@ -2924,6 +2970,52 @@ function applyRole(role) {
   isCommittee = isParty || myRole === 'committee';
 }
 
+/* ================= 本设备记住登录 ================= */
+function readRememberedLogin() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(LOGIN_REMEMBER_KEY) || 'null');
+    if (saved && typeof saved.student_id === 'string' && saved.student_id.trim()) return saved;
+  } catch (e) {}
+  return null;
+}
+
+function saveRememberedLogin(studentId) {
+  try {
+    localStorage.setItem(LOGIN_REMEMBER_KEY, JSON.stringify({
+      student_id: String(studentId),
+      saved_at: new Date().toISOString()
+    }));
+  } catch (e) {}
+}
+
+function clearRememberedLogin() {
+  try { localStorage.removeItem(LOGIN_REMEMBER_KEY); } catch (e) {}
+}
+
+async function tryAutoLogin() {
+  if (currentUser) return true;
+  const remembered = readRememberedLogin();
+  if (!remembered) return false;
+  try {
+    if (!db) await ensureDb();
+    const { data, error } = await db
+      .from('members')
+      .select('student_id,name,role')
+      .eq('student_id', remembered.student_id)
+      .maybeSingle();
+    if (error) throw error;
+    if (!data) {
+      clearRememberedLogin();
+      return false;
+    }
+    await enterApp(data);
+    return true;
+  } catch (e) {
+    console.warn('自动登录失败:', e);
+    return false;
+  }
+}
+
 /* ================= 登录 ================= */
 function openLogin(force) {
   const mask = document.getElementById('loginMask');
@@ -2951,6 +3043,8 @@ async function doLogin() {
   const pw = document.getElementById('loginPin').value;
   const err = document.getElementById('loginErr');
   const btn = document.getElementById('loginBtn');
+  const rememberBox = document.getElementById('loginRemember');
+  const remember = !rememberBox || rememberBox.checked;
 
   if (!sid || !pw) {
     err.textContent = '请填写学号和密码';
@@ -2978,6 +3072,8 @@ async function doLogin() {
     }
 
     err.textContent = '';
+    if (remember) saveRememberedLogin(m.student_id);
+    else clearRememberedLogin();
     await enterApp(m);
   } catch (e) {
     console.error('登录错误:', e);
@@ -2997,6 +3093,7 @@ async function enterApp(m) {
   refreshAuthUI();
   await reloadAllData();
   refreshAuthUI();
+  maybeShowUpdatePopup();
 }
 
 function logout() {
@@ -3021,6 +3118,8 @@ function logout() {
   myName = '';
   myRole = '';
   applyRole('');
+  clearRememberedLogin();
+  updatePopupShownFor = null;
   ['mailModal', 'examModal', 'scheduleModal'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.hidden = true;
@@ -3125,7 +3224,6 @@ function finishIntro() {
     screen.classList.add('is-leaving');
     setTimeout(() => { screen.hidden = true; }, 650);
   }
-  setTimeout(maybeShowUpdatePopup, 500);
 }
 
 function startIntroVideo() {
@@ -3390,8 +3488,8 @@ function currentSlides() {
     ? albumPhotos.map(p => ({
         cls: 'photo',
         src: p.url,
-        caption: p.uploader_name || '',
-        sub: fmtDate(p.created_at),
+        caption: '班级相册',
+        sub: fmtDateYear(p.created_at),
         id: p.id
       }))
     : defaultSlides;
@@ -3406,13 +3504,13 @@ function renderCarousel() {
 
   const hint = document.getElementById('albumHint');
   hint.textContent = isCommittee
-    ? '班级相册 · 点击左上角可上传照片（' + (isLeader ? '班长可删除' : '班委可上传，删除仅班长可操作') + '）'
-    : (currentUser ? '班级相册 · 只读浏览' : '班级相册 · 点右上角「同学登录」进入平台');
+    ? '班级相册 · 点击照片查看全部；点击左上角可上传照片（' + (isLeader ? '班长可删除' : '班委可上传，删除仅班长可操作') + '）'
+    : (currentUser ? '班级相册 · 点击照片查看全部' : '班级相册 · 点右上角「同学登录」进入平台');
 
   track.innerHTML = list.map(s => {
     if (s.cls === 'photo') {
-      return '<div class="slide photo">'
-        + '<img class="slide-img" src="' + escapeHtml(s.src) + '" alt="' + escapeHtml(s.caption || '班级照片') + '" loading="lazy">'
+      return '<div class="slide photo" data-album-open="1" role="button" tabindex="0" aria-label="打开班级相册查看全部照片">'
+        + '<img class="slide-img" src="' + escapeHtml(s.src) + '" alt="班级相册照片" loading="lazy">'
         + '<div class="caption">' + escapeHtml(s.caption) + '</div>'
         + '<div class="sub">' + escapeHtml(s.sub) + '</div>'
         + (isLeader ? '<button type="button" class="del-photo" data-del-photo="' + escapeHtml(String(s.id)) + '">删除</button>' : '')
@@ -3426,6 +3524,28 @@ function renderCarousel() {
 
   dots.innerHTML = list.map((_, i) => '<span data-i="' + i + '"></span>').join('');
   goSlide(Math.min(Math.max(curSlide, 0), list.length - 1));
+  renderAlbumView();
+}
+
+function renderAlbumView() {
+  const grid = document.getElementById('albumViewGrid');
+  const hint = document.getElementById('albumViewHint');
+  if (hint) hint.textContent = '共 ' + albumPhotos.length + ' 张';
+  if (!grid) return;
+  if (!albumPhotos.length) {
+    grid.innerHTML = '<div class="feature-empty">班级相册还没有照片。</div>';
+    return;
+  }
+  grid.innerHTML = albumPhotos.map(p => {
+    const date = fmtDateYear(p.created_at) || '时间未知';
+    return '<article class="album-view-card">'
+      + '<a class="album-view-photo" href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener" aria-label="查看班级相册大图">'
+      + '<img src="' + escapeHtml(p.url) + '" alt="班级相册照片" loading="lazy"></a>'
+      + '<div class="album-view-body"><div><div class="album-view-date">' + escapeHtml(date) + '</div>'
+      + '<div class="album-view-note">点击图片查看大图</div></div>'
+      + '<button type="button" class="album-download-btn" data-download-photo="' + escapeHtml(String(p.id)) + '">⬇ 下载图片</button>'
+      + '</div></article>';
+  }).join('');
 }
 
 function goSlide(i) {
@@ -3538,6 +3658,63 @@ async function deletePhoto(photoId) {
   } catch (e) {
     console.error('删除照片失败:', e);
     showToast('删除照片失败：' + dbErrorMessage(e), 'error');
+  }
+}
+
+function albumPhotoFilename(photo) {
+  const rawPath = String(photo.storage_path || photo.url || '').split('?')[0];
+  const extMatch = rawPath.match(/\.[a-zA-Z0-9]{2,5}$/);
+  const ext = extMatch ? extMatch[0].toLowerCase() : '.jpg';
+  const datePart = fmtDateYear(photo.created_at).replace(/[^0-9]/g, '') || 'photo';
+  return '班级相册_' + datePart + '_' + String(photo.id) + ext;
+}
+
+async function downloadAlbumPhoto(photoId, button) {
+  const photo = albumPhotos.find(item => String(item.id) === String(photoId));
+  if (!photo || !photo.url) {
+    showToast('找不到这张照片，请刷新后重试', 'error');
+    return;
+  }
+  const filename = albumPhotoFilename(photo);
+  const originalLabel = button ? button.textContent : '';
+  if (button) {
+    button.disabled = true;
+    button.textContent = '下载中…';
+  }
+  try {
+    const response = await fetch(photo.url, { mode: 'cors', cache: 'no-store' });
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    const blob = await response.blob();
+    if (!blob.size) throw new Error('图片内容为空');
+    const objectUrl = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = objectUrl;
+    link.download = filename;
+    link.style.display = 'none';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(objectUrl), 2000);
+    showToast('图片已开始下载：' + filename, 'success');
+  } catch (e) {
+    console.warn('图片直接下载失败:', e);
+    try {
+      const fallback = document.createElement('a');
+      fallback.href = photo.url;
+      fallback.target = '_blank';
+      fallback.rel = 'noopener';
+      document.body.appendChild(fallback);
+      fallback.click();
+      fallback.remove();
+      showToast('已打开原图，请在浏览器中保存图片', 'info');
+    } catch (e2) {
+      showToast('图片下载失败，请稍后重试', 'error');
+    }
+  } finally {
+    if (button) {
+      button.disabled = false;
+      button.textContent = originalLabel;
+    }
   }
 }
 
@@ -4610,7 +4787,18 @@ function bindEvents() {
   });
   document.getElementById('carouselTrack').addEventListener('click', e => {
     const btn = e.target.closest('[data-del-photo]');
-    if (btn) deletePhoto(btn.dataset.delPhoto);
+    if (btn) {
+      deletePhoto(btn.dataset.delPhoto);
+      return;
+    }
+    if (e.target.closest('[data-album-open]')) location.hash = '#album';
+  });
+  document.getElementById('carouselTrack').addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    if (e.target.closest('[data-album-open]')) {
+      e.preventDefault();
+      location.hash = '#album';
+    }
   });
   document.getElementById('carousel').addEventListener('mouseenter', () => {
     if (carTimer) clearInterval(carTimer);
@@ -4630,6 +4818,14 @@ function bindEvents() {
     e.target.value = '';
     if (files.length) await uploadAlbumFiles(files);
   };
+
+  const albumView = document.getElementById('view-album');
+  if (albumView) {
+    albumView.addEventListener('click', e => {
+      const downloadBtn = e.target.closest('[data-download-photo]');
+      if (downloadBtn) downloadAlbumPhoto(downloadBtn.dataset.downloadPhoto, downloadBtn);
+    });
+  }
 
   document.getElementById('editCommitteeBtn').onclick = editCommitteeNote;
 
@@ -4789,8 +4985,11 @@ async function init() {
 
   try {
     await ensureDb();
-    await reloadAllData();
-    refreshAuthUI();
+    const autoLogged = await tryAutoLogin();
+    if (!autoLogged) {
+      await reloadAllData();
+      refreshAuthUI();
+    }
   } catch (e) {
     console.error('初始化失败:', e);
     startupError = '连接班级数据库失败，请检查网络后重试。';
