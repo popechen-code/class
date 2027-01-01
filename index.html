@@ -453,18 +453,17 @@ body.feature-open,body.update-open{overflow:hidden;}
 .exam-item.today .exam-badge{background:rgba(var(--accent-rgb),.18);color:var(--accent);}
 .exam-item.past .exam-badge{background:rgba(255,255,255,.08);color:var(--text-2);}
 .exam-detail{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;line-height:1.65;color:var(--text-2);}
-.schedule-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03);}
-.schedule-table{width:100%;min-width:0;table-layout:fixed;border-collapse:separate;border-spacing:0;font-size:12px;}
-.schedule-table th,.schedule-table td{padding:8px 7px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);vertical-align:top;}
-.schedule-table thead th{position:sticky;top:0;z-index:1;background:rgba(var(--bg-rgb),.96);color:var(--text);font-weight:600;text-align:center;}
-.schedule-table thead th:first-child{width:68px;}
-.schedule-table tbody th{width:68px;background:rgba(255,255,255,.03);color:var(--text-2);font-weight:500;text-align:center;white-space:nowrap;}
-.schedule-table tr:last-child th,.schedule-table tr:last-child td{border-bottom:none;}
-.schedule-table th:last-child,.schedule-table td:last-child{border-right:none;}
-.schedule-cell-course{display:block;font-weight:700;line-height:1.5;color:var(--text);word-break:break-word;}
-.schedule-cell-meta{display:block;margin-top:3px;font-size:11px;line-height:1.5;color:var(--text-2);word-break:break-word;}
-.schedule-cell + .schedule-cell{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);}
-.schedule-empty-cell{display:block;text-align:center;color:var(--text-2);opacity:.35;}
+.week-schedule{display:flex;flex-direction:column;gap:12px;max-height:430px;overflow-y:auto;padding-right:2px;}
+.week-day{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:rgba(255,255,255,.035);}
+.week-day-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line);background:rgba(var(--primary-rgb),.10);}
+.week-date{font-family:var(--tech);font-size:13px;font-weight:700;letter-spacing:.3px;color:var(--primary);}
+.week-count{font-size:11px;color:var(--text-2);white-space:nowrap;}
+.week-course{display:flex;gap:10px;padding:10px 12px;border-bottom:1px dashed var(--line);}
+.week-course:last-child{border-bottom:none;}
+.week-period{flex:none;min-width:62px;height:fit-content;padding:2px 8px;border-radius:8px;background:rgba(var(--accent-rgb),.12);color:var(--accent);font-size:11px;line-height:1.7;text-align:center;white-space:nowrap;}
+.week-course-main{flex:1;min-width:0;}
+.week-course-main strong{display:block;font-size:14px;line-height:1.5;color:var(--text);word-break:break-word;}
+.week-course-meta{display:block;margin-top:2px;font-size:11px;line-height:1.55;color:var(--text-2);word-break:break-word;}
 .academic-draft-list{display:flex;flex-direction:column;gap:8px;margin-top:12px;}
 .academic-draft-item{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.04);}
 .academic-draft-main{min-width:0;font-size:12px;line-height:1.65;color:var(--text-2);word-break:break-word;}
@@ -500,7 +499,6 @@ body.feature-open,body.update-open{overflow:hidden;}
   .feature-form-grid,.feature-form-grid.three{grid-template-columns:1fr;}
   .feature-form-actions .btn{flex:1;}
   .update-list li{padding:11px 12px;}
-  .schedule-table{min-width:540px;}
 }
 </style>
 </head>
@@ -622,7 +620,7 @@ body.feature-open,body.update-open{overflow:hidden;}
         <div id="examCalendar"></div>
       </div>
       <div class="card">
-        <div class="card-title"><span class="bar"></span>班级课表
+        <div class="card-title"><span class="bar"></span>本周课表
           <button type="button" class="mini-btn" id="scheduleManageBtn" style="display:none;">管理</button>
         </div>
         <div id="classSchedule"></div>
@@ -913,18 +911,15 @@ body.feature-open,body.update-open{overflow:hidden;}
     <div class="feature-modal-head">
       <div>
         <h2 id="scheduleModalTitle">管理班级课表</h2>
-        <div class="feature-modal-sub">课表由班长或学习委员录入，保存后会显示在首页。</div>
+        <div class="feature-modal-sub">按具体日期录入课程，首页只展示本周的课程安排。</div>
       </div>
       <button type="button" class="feature-close" id="scheduleModalClose" aria-label="关闭班级课表窗口">×</button>
     </div>
     <form class="feature-form" id="scheduleForm" novalidate>
       <input type="hidden" id="scheduleEditId">
       <div class="feature-form-grid">
-        <label for="scheduleDay"><span>星期 <span class="required-star">*</span></span>
-          <select id="scheduleDay">
-            <option value="1">周一</option><option value="2">周二</option><option value="3">周三</option>
-            <option value="4">周四</option><option value="5">周五</option><option value="6">周六</option><option value="7">周日</option>
-          </select>
+        <label for="scheduleDate"><span>上课日期 <span class="required-star">*</span></span>
+          <input type="date" id="scheduleDate">
         </label>
         <label for="schedulePeriod"><span>节次 <span class="required-star">*</span></span>
           <select id="schedulePeriod">
@@ -969,7 +964,7 @@ body.feature-open,body.update-open{overflow:hidden;}
       <li><span class="update-num">1</span><div><strong>开场视频新增「跳过」按钮</strong><p>不想等片头？现在可以一键跳过，直接进入平台。</p></div></li>
       <li><span class="update-num">2</span><div><strong>全新上线「班委信箱」</strong><p>写给指定班委，只有对应班委可见；支持撤回、重新编辑，也可以向班长提交申诉。</p></div></li>
       <li><span class="update-num">3</span><div><strong>首页新增「考试日历」</strong><p>由班长或学习委员维护，考试日期、时间、地点和备注一目了然。</p></div></li>
-      <li><span class="update-num">4</span><div><strong>首页新增「班级课表」</strong><p>由班长或学习委员录入，每周课程安排随时查看。</p></div></li>
+      <li><span class="update-num">4</span><div><strong>首页新增「本周课表」</strong><p>由班长或学习委员按日期录入，首页只展示本周课程；没有课时会提示「本周无课程安排」。</p></div></li>
     </ul>
     <div class="update-note">更多小细节还在继续打磨。使用中遇到问题，也欢迎通过班委信箱告诉我们。</div>
     <div class="update-sign">班长陈梓超<span>时间：2027年1月1日</span></div>
@@ -1026,10 +1021,6 @@ const MAILBOX_TITLE_PREFIX = '__CLASS_MAILBOX_V1__:';
 const EXAM_SETTING_TITLE = '__CLASS_EXAM_CALENDAR_V1__';
 const SCHEDULE_SETTING_TITLE = '__CLASS_CLASS_SCHEDULE_V1__';
 const UPDATE_NOTICE_KEY = 'class_platform_update_20270101';
-const SCHEDULE_DAYS = [
-  { key:'1', label:'周一' }, { key:'2', label:'周二' }, { key:'3', label:'周三' },
-  { key:'4', label:'周四' }, { key:'5', label:'周五' }, { key:'6', label:'周六' }, { key:'7', label:'周日' }
-];
 const SCHEDULE_PERIODS = [
   { key:'1-2', label:'第1-2节' }, { key:'3-4', label:'第3-4节' }, { key:'5-6', label:'第5-6节' },
   { key:'7-8', label:'第7-8节' }, { key:'9-10', label:'第9-10节' }, { key:'night', label:'晚间' }
@@ -2561,9 +2552,31 @@ async function saveExamDraft() {
 }
 
 /* ================= 班级课表 ================= */
-function scheduleDayLabel(key) {
-  const found = SCHEDULE_DAYS.find(day => day.key === String(key));
-  return found ? found.label : String(key);
+function formatLocalDateValue(date) {
+  return date.getFullYear() + '-' + String(date.getMonth() + 1).padStart(2, '0') + '-' + String(date.getDate()).padStart(2, '0');
+}
+
+function currentWeekBounds() {
+  const now = new Date();
+  now.setHours(0, 0, 0, 0);
+  const weekDay = now.getDay();
+  const mondayOffset = weekDay === 0 ? -6 : 1 - weekDay;
+  const start = new Date(now.getFullYear(), now.getMonth(), now.getDate() + mondayOffset);
+  const end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 6);
+  return { start: formatLocalDateValue(start), end: formatLocalDateValue(end) };
+}
+
+function formatScheduleDate(dateStr) {
+  const date = parseExamDateValue(dateStr);
+  if (!date) return String(dateStr || '');
+  return date.getFullYear() + '年' + (date.getMonth() + 1) + '月' + date.getDate() + '日';
+}
+
+function dateForLegacyWeekday(dayNumber) {
+  const start = parseExamDateValue(currentWeekBounds().start);
+  if (!start) return '';
+  const date = new Date(start.getFullYear(), start.getMonth(), start.getDate() + Number(dayNumber) - 1);
+  return formatLocalDateValue(date);
 }
 
 function schedulePeriodLabel(key) {
@@ -2573,15 +2586,20 @@ function schedulePeriodLabel(key) {
 
 function normalizeScheduleEntry(entry) {
   if (!entry) return null;
-  const day = String(entry.day || '');
+  let date = String(entry.date || '').slice(0, 10);
+  if (!parseExamDateValue(date)) date = '';
+  if (!date) {
+    const legacyDay = Number(entry.day);
+    if (Number.isInteger(legacyDay) && legacyDay >= 1 && legacyDay <= 7) date = dateForLegacyWeekday(legacyDay);
+  }
   const period = String(entry.period || '');
   const course = String(entry.course || '').trim();
-  if (!SCHEDULE_DAYS.some(item => item.key === day)) return null;
+  if (!date) return null;
   if (!SCHEDULE_PERIODS.some(item => item.key === period)) return null;
   if (!course) return null;
   return {
     id: String(entry.id || makeLocalId('course')),
-    day,
+    date,
     period,
     course,
     room: String(entry.room || '').trim(),
@@ -2640,35 +2658,31 @@ function renderClassSchedule() {
     box.innerHTML = '<div class="feature-empty">正在读取班级课表…</div>';
     return;
   }
-  if (!scheduleEntries.length) {
-    box.innerHTML = '<div class="feature-empty">'
-      + (canManage ? '还没有录入课表，点击右上角「管理」添加第一门课程。' : '暂时还没有录入课表。')
-      + '</div>';
+  const bounds = currentWeekBounds();
+  const weekEntries = sortScheduleEntries(scheduleEntries.filter(entry => entry.date >= bounds.start && entry.date <= bounds.end));
+  if (!weekEntries.length) {
+    box.innerHTML = '<div class="feature-empty">本周无课程安排</div>';
     return;
   }
-
-  const activeDays = SCHEDULE_DAYS.filter(day => Number(day.key) <= 5 || scheduleEntries.some(entry => entry.day === day.key));
-  let html = '<div class="schedule-scroll"><table class="schedule-table" aria-label="班级课表"><thead><tr><th>节次</th>'
-    + activeDays.map(day => '<th>' + escapeHtml(day.label) + '</th>').join('') + '</tr></thead><tbody>';
-  SCHEDULE_PERIODS.forEach(period => {
-    html += '<tr><th>' + escapeHtml(period.label) + '</th>' + activeDays.map(day => {
-      const entries = scheduleEntries.filter(entry => entry.day === day.key && entry.period === period.key);
-      if (!entries.length) return '<td><span class="schedule-empty-cell">·</span></td>';
-      return '<td>' + entries.map(entry => {
+  const dates = [...new Set(weekEntries.map(entry => entry.date))];
+  box.innerHTML = '<div class="week-schedule">' + dates.map(date => {
+    const list = weekEntries.filter(entry => entry.date === date);
+    return '<div class="week-day"><div class="week-day-head">'
+      + '<span class="week-date">' + escapeHtml(formatScheduleDate(date)) + '</span>'
+      + '<span class="week-count">' + list.length + ' 门课</span></div>'
+      + list.map(entry => {
         const meta = [entry.room, entry.teacher].filter(Boolean).join(' · ');
-        return '<div class="schedule-cell"><span class="schedule-cell-course">' + escapeHtml(entry.course) + '</span>'
-          + (meta ? '<span class="schedule-cell-meta">' + escapeHtml(meta) + '</span>' : '') + '</div>';
-      }).join('') + '</td>';
-    }).join('') + '</tr>';
-  });
-  html += '</tbody></table></div>';
-  box.innerHTML = html;
+        return '<div class="week-course"><span class="week-period">' + escapeHtml(schedulePeriodLabel(entry.period)) + '</span>'
+          + '<div class="week-course-main"><strong>' + escapeHtml(entry.course) + '</strong>'
+          + (meta ? '<span class="week-course-meta">' + escapeHtml(meta) + '</span>' : '') + '</div></div>';
+      }).join('') + '</div>';
+  }).join('') + '</div>';
 }
 
 function sortScheduleEntries(entries) {
   return [...entries].sort((a, b) => {
-    const dayDiff = Number(a.day) - Number(b.day);
-    if (dayDiff) return dayDiff;
+    const dateDiff = String(a.date || '').localeCompare(String(b.date || ''));
+    if (dateDiff) return dateDiff;
     return SCHEDULE_PERIODS.findIndex(p => p.key === a.period) - SCHEDULE_PERIODS.findIndex(p => p.key === b.period);
   });
 }
@@ -2681,7 +2695,7 @@ function renderScheduleDraft() {
     return;
   }
   box.innerHTML = sortScheduleEntries(scheduleDraft).map(entry => {
-    const detail = [scheduleDayLabel(entry.day), schedulePeriodLabel(entry.period), entry.room, entry.teacher].filter(Boolean).map(escapeHtml).join(' · ');
+    const detail = [formatScheduleDate(entry.date), schedulePeriodLabel(entry.period), entry.room, entry.teacher].filter(Boolean).map(escapeHtml).join(' · ');
     return '<div class="academic-draft-item"><div class="academic-draft-main"><strong>' + escapeHtml(entry.course) + '</strong>'
       + detail + '</div><div class="academic-draft-ops">'
       + '<button type="button" class="mini-btn" data-schedule-edit="' + escapeHtml(entry.id) + '">编辑</button>'
@@ -2693,8 +2707,8 @@ function renderScheduleDraft() {
 function resetScheduleForm() {
   const editId = document.getElementById('scheduleEditId');
   if (editId) editId.value = '';
-  const day = document.getElementById('scheduleDay');
-  if (day) day.value = '1';
+  const date = document.getElementById('scheduleDate');
+  if (date) date.value = formatLocalDateValue(new Date());
   const period = document.getElementById('schedulePeriod');
   if (period) period.value = '1-2';
   ['scheduleCourse', 'scheduleRoom', 'scheduleTeacher'].forEach(id => {
@@ -2738,7 +2752,7 @@ function editScheduleEntry(id) {
   if (!entry) return;
   const values = {
     scheduleEditId: entry.id,
-    scheduleDay: entry.day,
+    scheduleDate: entry.date,
     schedulePeriod: entry.period,
     scheduleCourse: entry.course,
     scheduleRoom: entry.room,
@@ -2760,11 +2774,16 @@ function submitScheduleForm(event) {
     showToast('仅班长或学习委员可以管理班级课表', 'error');
     return;
   }
-  const day = document.getElementById('scheduleDay').value;
+  const date = document.getElementById('scheduleDate').value;
   const period = document.getElementById('schedulePeriod').value;
   const course = (document.getElementById('scheduleCourse').value || '').trim();
-  if (!SCHEDULE_DAYS.some(item => item.key === day) || !SCHEDULE_PERIODS.some(item => item.key === period)) {
-    showToast('请选择星期和节次', 'error');
+  if (!parseExamDateValue(date)) {
+    showToast('请选择有效的上课日期', 'error');
+    document.getElementById('scheduleDate').focus();
+    return;
+  }
+  if (!SCHEDULE_PERIODS.some(item => item.key === period)) {
+    showToast('请选择节次', 'error');
     return;
   }
   if (!course) {
@@ -2773,7 +2792,7 @@ function submitScheduleForm(event) {
     return;
   }
   const values = {
-    day,
+    date,
     period,
     course,
     room: (document.getElementById('scheduleRoom').value || '').trim(),
