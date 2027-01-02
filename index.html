@@ -1229,14 +1229,24 @@ body.exam-expanded-open{overflow:hidden;}
 </div>
 
 <div class="update-mask" id="updateMask" hidden>
-  <div class="update-card update-card-compact" role="dialog" aria-modal="true" aria-labelledby="updateTitle">
+  <div class="update-card" role="dialog" aria-modal="true" aria-labelledby="updateTitle">
     <div class="update-top">
       <span class="update-pill">📢 平台更新</span>
       <span class="update-version">2027.01.02</span>
     </div>
-    <h2 id="updateTitle">班级智慧平台更新提示</h2>
+    <h2 id="updateTitle">班级智慧平台更新汇总</h2>
     <div class="update-time">更新时间：2027年1月2日</div>
-    <div class="update-single-message">优化了已知问题</div>
+    <ul class="update-list">
+      <li><span class="update-num">1</span><div><strong>主题系统焕新</strong><p>14 款主题、节日与考试祝福，网站名区域、按钮和主题元素全面升级，元旦祝福自动带上年份。</p></div></li>
+      <li><span class="update-num">2</span><div><strong>开场视频新增「跳过」按钮</strong><p>不想等片头？现在可以一键跳过，直接进入平台。</p></div></li>
+      <li><span class="update-num">3</span><div><strong>全新上线「班委信箱」</strong><p>写给指定班委，只有对应班委可见；支持撤回、重新编辑，也可以向班长提交申诉。</p></div></li>
+      <li><span class="update-num">4</span><div><strong>首页新增「考试日历」</strong><p>由班长或学习委员维护，考试日期、时间、地点和备注一目了然。</p></div></li>
+      <li><span class="update-num">5</span><div><strong>首页新增「本周课表」</strong><p>由班长或学习委员按日期录入，首页只展示本周课程；没有课时会提示「本周无课程安排」。</p></div></li>
+      <li><span class="update-num">6</span><div><strong>班级相册升级</strong><p>相册时间显示年份，首页不再显示上传人；点击照片进入完整相册，可查看全部图片并下载，所有同学都能下载。</p></div></li>
+      <li><span class="update-num">7</span><div><strong>登录更省心</strong><p>登录时可勾选「在本设备记住登录」，下次打开平台在同一设备上自动登录。</p></div></li>
+      <li><span class="update-num">8</span><div><strong>期末周考试倒计时</strong><p>启用「期末周」主题后，顶部会显示考试倒计时，切换栏目也不会消失；多场考试自动翻阅，点击可展开全部考试卡片，背景自动模糊，并可点击「取消展开」收起。</p></div></li>
+      <li><span class="update-num">9</span><div><strong>优化了已知问题</strong></div></li>
+    </ul>
     <div class="update-sign">班长陈梓超<span>时间：2027年1月2日</span></div>
     <button type="button" class="btn update-close-btn" id="updateCloseBtn">收到啦，去看看</button>
   </div>
@@ -1290,7 +1300,7 @@ const SYSTEM_NOTICE_PREFIX = '__CLASS_';
 const MAILBOX_TITLE_PREFIX = '__CLASS_MAILBOX_V1__:';
 const EXAM_SETTING_TITLE = '__CLASS_EXAM_CALENDAR_V1__';
 const SCHEDULE_SETTING_TITLE = '__CLASS_CLASS_SCHEDULE_V1__';
-const UPDATE_NOTICE_KEY = 'class_platform_update_20270102_ui_polish';
+const UPDATE_NOTICE_KEY = 'class_platform_update_20270102_ui_summary';
 const LOGIN_REMEMBER_KEY = 'class_platform_remember_login_v1';
 const EXAM_COUNTDOWN_INTERVAL = 5000;
 const SCHEDULE_PERIODS = [
