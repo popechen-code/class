@@ -323,8 +323,6 @@ body.intro-active{overflow:hidden;}
 .entry h5{font-size:14px;margin-bottom:4px;word-break:break-word;}
 .entry p{font-size:13px;color:var(--text-2);line-height:1.6;white-space:pre-wrap;word-break:break-word;}
 .entry .meta{font-size:12px;color:var(--text-2);margin-top:4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
-.committee-note{white-space:pre-wrap;font-size:14px;color:var(--text);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:16px;min-height:40px;word-break:break-word;}
-.committee-note.empty-note{color:var(--text-2);}
 .notice-form{display:flex;flex-direction:column;gap:10px;}
 .notice-form input,.notice-form textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.06);color:var(--text);font-size:14px;}
 .notice-form input:focus,.notice-form textarea:focus{outline:none;border-color:var(--primary);}
@@ -930,10 +928,6 @@ body.exam-expanded-open{overflow:hidden;}
     <div class="card">
       <div class="card-title"><span class="bar"></span>班委一览</div>
       <div class="committee-grid" id="committeeGrid"></div>
-      <div class="card-title" style="margin-top:22px;"><span class="bar"></span>班委联系与说明
-        <button class="mini-btn" id="editCommitteeBtn" style="margin-left:auto;display:none;">编辑</button>
-      </div>
-      <div class="committee-note" id="committeeNote"></div>
     </div>
   </section>
 
@@ -1565,7 +1559,6 @@ let isLeader = false, isParty = false, isCommittee = false;
 
 let albumPhotos = [], notices = [], draws = [], roster = [];
 let curSlide = 0, carTimer = null;
-let committeeNoteContent = '';
 let rolling = false;
 let loginBusy = false;
 let noticeSubmitting = false;
@@ -4183,31 +4176,6 @@ async function loadNotices() {
   }
 }
 
-async function loadCommitteeNote() {
-  try {
-    const { data, error } = await db
-      .from('committee_info')
-      .select('content')
-      .eq('id', 1)
-      .maybeSingle();
-    if (error) throw error;
-    committeeNoteContent = data && data.content ? data.content : '';
-    const box = document.getElementById('committeeNote');
-    if (committeeNoteContent) {
-      box.textContent = committeeNoteContent;
-      box.classList.remove('empty-note');
-    } else {
-      box.textContent = '（暂无补充说明，班长可点击「编辑」填写联系方式、值班安排等）';
-      box.classList.add('empty-note');
-    }
-    return true;
-  } catch (e) {
-    console.error('加载班委说明失败:', e);
-    showToast('加载班委说明失败：' + dbErrorMessage(e), 'error');
-    return false;
-  }
-}
-
 async function fetchAllDraws() {
   let all = [];
   let from = 0;
@@ -4254,7 +4222,7 @@ async function loadDraws(options = {}) {
 async function reloadAllData() {
   await loadRoster();
   await Promise.allSettled([
-    loadPhotos(), loadNotices(), loadCommitteeNote(), loadDraws(), loadThemeSetting({ silent: true }),
+    loadPhotos(), loadNotices(), loadDraws(), loadThemeSetting({ silent: true }),
     loadMailbox({ silent: true }), loadExamCalendar({ silent: true }), loadClassSchedule({ silent: true })
   ]);
 }
@@ -4534,26 +4502,6 @@ function renderCommittee() {
         + '<div class="name">' + escapeHtml(m.name) + '</div>'
         + '<div class="contact">' + escapeHtml(m.contact || '') + '</div></div>';
     }).join('') + '</div>';
-  document.getElementById('editCommitteeBtn').style.display = isLeader ? '' : 'none';
-}
-
-async function editCommitteeNote() {
-  if (!isLeader) {
-    showToast('仅班长可编辑班委说明', 'error');
-    return;
-  }
-  const v = prompt('编辑班委联系与说明（可留空）：', committeeNoteContent || '');
-  if (v === null) return;
-  try {
-    const payload = { id: 1, content: v, updated_at: new Date().toISOString() };
-    const { error } = await db.from('committee_info').upsert(payload, { onConflict: 'id' });
-    if (error) throw error;
-    await loadCommitteeNote();
-    showToast('班委说明已保存', 'success');
-  } catch (e) {
-    console.error('保存班委说明失败:', e);
-    showToast('保存班委说明失败：' + dbErrorMessage(e), 'error');
-  }
 }
 
 /* ================= 通知 ================= */
@@ -5638,8 +5586,6 @@ function bindEvents() {
       if (downloadBtn) downloadAlbumPhoto(downloadBtn.dataset.downloadPhoto, downloadBtn);
     });
   }
-
-  document.getElementById('editCommitteeBtn').onclick = editCommitteeNote;
 
   ['view-notice', 'view-league'].forEach(id => {
     document.getElementById(id).addEventListener('click', e => {
