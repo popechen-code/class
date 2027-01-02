@@ -474,10 +474,13 @@ body.feature-open,body.update-open{overflow:hidden;}
 .mail-original-summary span{display:block;font-size:12px;line-height:1.65;color:var(--text-2);white-space:pre-wrap;}
 
 /* ================= 首页考试日历与班级课表 ================= */
-.home-tools-grid{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:24px;margin-bottom:24px;}
+.home-tools-grid{display:grid;grid-template-columns:1fr;gap:24px;margin-bottom:24px;}
 .home-tools-grid .card{margin-bottom:0;min-width:0;}
 .home-tools-grid .card-title .mini-btn{margin-left:auto;}
 .exam-list{display:flex;flex-direction:column;gap:10px;max-height:420px;overflow-y:auto;padding-right:3px;}
+@media(min-width:921px){
+  .home-tools-grid .exam-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));}
+}
 .exam-item{display:flex;gap:12px;padding:12px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.04);}
 .exam-item.today{border-color:rgba(var(--accent-rgb),.5);background:rgba(var(--accent-rgb),.08);}
 .exam-item.past{opacity:.58;}
@@ -490,17 +493,26 @@ body.feature-open,body.update-open{overflow:hidden;}
 .exam-item.today .exam-badge{background:rgba(var(--accent-rgb),.18);color:var(--accent);}
 .exam-item.past .exam-badge{background:rgba(255,255,255,.08);color:var(--text-2);}
 .exam-detail{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;line-height:1.65;color:var(--text-2);}
-.week-schedule{display:flex;flex-direction:column;gap:12px;max-height:430px;overflow-y:auto;padding-right:2px;}
-.week-day{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:rgba(255,255,255,.035);}
-.week-day-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line);background:rgba(var(--primary-rgb),.10);}
-.week-date{font-family:var(--tech);font-size:13px;font-weight:700;letter-spacing:.3px;color:var(--primary);}
-.week-count{font-size:11px;color:var(--text-2);white-space:nowrap;}
-.week-course{display:flex;gap:10px;padding:10px 12px;border-bottom:1px dashed var(--line);}
-.week-course:last-child{border-bottom:none;}
-.week-period{flex:none;min-width:62px;height:fit-content;padding:2px 8px;border-radius:8px;background:rgba(var(--accent-rgb),.12);color:var(--accent);font-size:11px;line-height:1.7;text-align:center;white-space:nowrap;}
-.week-course-main{flex:1;min-width:0;}
-.week-course-main strong{display:block;font-size:14px;line-height:1.5;color:var(--text);word-break:break-word;}
-.week-course-meta{display:block;margin-top:2px;font-size:11px;line-height:1.55;color:var(--text-2);word-break:break-word;}
+.week-schedule-wrap{max-height:560px;overflow:auto;border:0;border-radius:14px;background:transparent;padding:0 2px 2px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(var(--primary-rgb),.45) transparent;}
+.week-schedule-wrap::-webkit-scrollbar{width:6px;height:6px;}
+.week-schedule-wrap::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--primary),var(--accent));border-radius:99px;}
+.week-schedule-wrap::-webkit-scrollbar-track{background:rgba(255,255,255,.04);}
+.week-schedule-table{width:100%;min-width:630px;border-collapse:separate;border-spacing:6px;table-layout:fixed;font-size:12px;}
+.week-schedule-table th:first-child,.week-schedule-table td:first-child{width:108px;}
+.week-schedule-table thead th{position:sticky;top:0;z-index:2;padding:8px 5px;text-align:center;vertical-align:middle;border:1px solid rgba(var(--primary-rgb),.16);border-radius:13px;background-color:var(--bg);background-image:linear-gradient(180deg,rgba(var(--primary-rgb),.22),rgba(var(--bg-rgb),1) 78%);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.10);}
+.week-schedule-table thead th:first-child{left:0;z-index:4;}
+.week-schedule-table tbody th{position:sticky;left:0;z-index:1;padding:9px 8px;text-align:left;vertical-align:top;border:1px solid rgba(var(--accent-rgb),.18);border-radius:13px;background-color:var(--bg);background-image:linear-gradient(145deg,rgba(var(--accent-rgb),.16),rgba(var(--bg-rgb),1) 72%);font-size:10px;line-height:1.5;font-weight:600;color:var(--accent);word-break:break-word;box-shadow:inset 0 1px 0 rgba(255,255,255,.06);}
+.week-corner{font-size:10px;font-weight:600;letter-spacing:1px;color:var(--text-2);text-align:center;}
+.week-day-name{display:block;font-size:12px;font-weight:700;line-height:1.35;color:var(--text);white-space:nowrap;}
+.week-day-date{display:block;margin-top:2px;font-family:var(--tech);font-size:9.5px;line-height:1.35;color:var(--primary);white-space:nowrap;}
+.week-cell{padding:0;vertical-align:top;border:0;border-radius:13px;background:transparent;}
+.week-cell.is-empty{background:transparent;}
+.week-cell.has-course{padding:9px 9px;border:1px solid rgba(var(--primary-rgb),.28);background:linear-gradient(145deg,rgba(var(--primary-rgb),.26),rgba(var(--primary-rgb),.08) 54%,rgba(var(--accent-rgb),.12));box-shadow:inset 0 1px 0 rgba(255,255,255,.11),0 4px 12px rgba(0,0,0,.10);}
+.week-cell.has-course:nth-child(even){border-color:rgba(var(--accent-rgb),.30);background:linear-gradient(145deg,rgba(var(--accent-rgb),.22),rgba(var(--primary-rgb),.07) 56%,rgba(var(--primary-rgb),.14));}
+.week-cell-item + .week-cell-item{margin-top:8px;padding-top:8px;border-top:1px dashed rgba(var(--primary-rgb),.24);}
+.week-cell-course{display:block;font-size:12px;font-weight:600;line-height:1.45;color:var(--text);word-break:break-word;overflow-wrap:anywhere;}
+.week-cell-meta{display:block;margin-top:2px;font-size:10.5px;line-height:1.45;color:var(--text-2);word-break:break-word;overflow-wrap:anywhere;}
+.week-empty-row td{padding:30px 10px;text-align:center;vertical-align:middle;font-size:12px;color:var(--text-2);border:0;border-radius:13px;background:rgba(var(--primary-rgb),.07);}
 .academic-draft-list{display:flex;flex-direction:column;gap:8px;margin-top:12px;}
 .academic-draft-item{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.04);}
 .academic-draft-main{min-width:0;font-size:12px;line-height:1.65;color:var(--text-2);word-break:break-word;}
@@ -726,15 +738,16 @@ body.exam-expanded-open{overflow:hidden;}
   .exam-md{font-size:12px;}
   .exam-name{margin-bottom:2px;font-size:13px;}
   .exam-detail{font-size:11px;line-height:1.55;}
-  .week-schedule{max-height:300px;gap:9px;}
-  .week-day{border-radius:12px;}
-  .week-day-head{padding:7px 10px;}
-  .week-date{font-size:12px;}
-  .week-count{font-size:10px;}
-  .week-course{gap:8px;padding:8px 10px;}
-  .week-course-main strong{font-size:13px;}
-  .week-course-meta{font-size:10px;}
-  .week-period{min-width:54px;padding:1px 6px;font-size:10px;}
+  .week-schedule-wrap{max-height:300px;border-radius:12px;padding:0 0 2px;}
+  .week-schedule-table{min-width:600px;border-spacing:4px;}
+  .week-schedule-table th:first-child,.week-schedule-table td:first-child{width:96px;}
+  .week-schedule-table thead th{padding:7px 4px;border-radius:11px;}
+  .week-schedule-table tbody th{padding:8px 6px;border-radius:11px;font-size:9.5px;}
+  .week-day-name{font-size:11.5px;}
+  .week-day-date{font-size:9px;}
+  .week-cell.has-course{padding:8px 7px;border-radius:11px;}
+  .week-cell-course{font-size:11px;}
+  .week-cell-meta{font-size:9.5px;}
   .quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
   .quick{padding:14px;border-radius:12px;}
   .quick:last-child{grid-column:1 / -1;}
@@ -1207,7 +1220,7 @@ body.exam-expanded-open{overflow:hidden;}
     <div class="feature-modal-head">
       <div>
         <h2 id="scheduleModalTitle">管理班级课表</h2>
-        <div class="feature-modal-sub">按具体日期录入课程，首页只展示本周的课程安排。</div>
+        <div class="feature-modal-sub">按具体日期录入课程，首页以周一至周日表格展示本周课表。</div>
       </div>
       <button type="button" class="feature-close" id="scheduleModalClose" aria-label="关闭班级课表窗口">×</button>
     </div>
@@ -1219,7 +1232,7 @@ body.exam-expanded-open{overflow:hidden;}
         </label>
         <label for="schedulePeriod"><span>节次 <span class="required-star">*</span></span>
           <select id="schedulePeriod">
-            <option value="1-2">第1-2节</option><option value="3-4">第3-4节</option><option value="5-6">第5-6节</option>
+            <option value="1-2">第1-2节</option><option value="3-4">第3-4节</option><option value="5-6">第5-6节（午间）</option>
             <option value="7-8">第7-8节</option><option value="9-10">第9-10节</option><option value="night">晚间</option>
           </select>
         </label>
@@ -1338,7 +1351,7 @@ const UPDATE_NOTICE_KEY = 'class_platform_update_20270102_mailbox_reply';
 const LOGIN_REMEMBER_KEY = 'class_platform_remember_login_v1';
 const EXAM_COUNTDOWN_INTERVAL = 5000;
 const SCHEDULE_PERIODS = [
-  { key:'1-2', label:'第1-2节' }, { key:'3-4', label:'第3-4节' }, { key:'5-6', label:'第5-6节' },
+  { key:'1-2', label:'第1-2节' }, { key:'3-4', label:'第3-4节' }, { key:'5-6', label:'第5-6节（午间）' },
   { key:'7-8', label:'第7-8节' }, { key:'9-10', label:'第9-10节' }, { key:'night', label:'晚间' }
 ];
 const THEME_DECOR_POSITIONS = [
@@ -3385,6 +3398,21 @@ function formatScheduleDate(dateStr) {
   return date.getFullYear() + '年' + (date.getMonth() + 1) + '月' + date.getDate() + '日';
 }
 
+function formatScheduleShortDate(dateStr) {
+  const date = parseExamDateValue(dateStr);
+  if (!date) return String(dateStr || '');
+  return (date.getMonth() + 1) + '月' + date.getDate() + '日';
+}
+
+function currentWeekDateValues() {
+  const start = parseExamDateValue(currentWeekBounds().start);
+  if (!start) return [];
+  return Array.from({ length: 7 }, (_, index) => {
+    const date = new Date(start.getFullYear(), start.getMonth(), start.getDate() + index);
+    return formatLocalDateValue(date);
+  });
+}
+
 function dateForLegacyWeekday(dayNumber) {
   const start = parseExamDateValue(currentWeekBounds().start);
   if (!start) return '';
@@ -3473,23 +3501,32 @@ function renderClassSchedule() {
   }
   const bounds = currentWeekBounds();
   const weekEntries = sortScheduleEntries(scheduleEntries.filter(entry => entry.date >= bounds.start && entry.date <= bounds.end));
+  const weekDates = currentWeekDateValues();
+  const weekdayNames = ['周一', '周二', '周三', '周四', '周五', '周六', '周日'];
+  let tableHtml = '<div class="week-schedule-wrap"><table class="week-schedule-table"><thead><tr>'
+    + '<th class="week-corner" scope="col">节次</th>'
+    + weekDates.map((date, index) => '<th scope="col" title="' + escapeHtml(formatScheduleDate(date)) + '">'
+      + '<span class="week-day-name">' + weekdayNames[index] + '</span>'
+      + '<span class="week-day-date">' + escapeHtml(formatScheduleShortDate(date)) + '</span></th>').join('')
+    + '</tr></thead><tbody>';
   if (!weekEntries.length) {
-    box.innerHTML = '<div class="feature-empty">本周无课程安排</div>';
-    return;
+    tableHtml += '<tr class="week-empty-row"><td colspan="8">本周无课程安排</td></tr>';
+  } else {
+    tableHtml += SCHEDULE_PERIODS.map(period => {
+      const cells = weekDates.map(date => {
+        const list = weekEntries.filter(entry => entry.date === date && entry.period === period.key);
+        if (!list.length) return '<td class="week-cell is-empty"></td>';
+        return '<td class="week-cell has-course">' + list.map(entry => {
+          const meta = [entry.room, entry.teacher].filter(Boolean).join(' · ');
+          return '<div class="week-cell-item"><span class="week-cell-course">' + escapeHtml(entry.course) + '</span>'
+            + (meta ? '<span class="week-cell-meta">' + escapeHtml(meta) + '</span>' : '') + '</div>';
+        }).join('') + '</td>';
+      }).join('');
+      return '<tr><th class="week-period-cell" scope="row">' + escapeHtml(period.label) + '</th>' + cells + '</tr>';
+    }).join('');
   }
-  const dates = [...new Set(weekEntries.map(entry => entry.date))];
-  box.innerHTML = '<div class="week-schedule">' + dates.map(date => {
-    const list = weekEntries.filter(entry => entry.date === date);
-    return '<div class="week-day"><div class="week-day-head">'
-      + '<span class="week-date">' + escapeHtml(formatScheduleDate(date)) + '</span>'
-      + '<span class="week-count">' + list.length + ' 门课</span></div>'
-      + list.map(entry => {
-        const meta = [entry.room, entry.teacher].filter(Boolean).join(' · ');
-        return '<div class="week-course"><span class="week-period">' + escapeHtml(schedulePeriodLabel(entry.period)) + '</span>'
-          + '<div class="week-course-main"><strong>' + escapeHtml(entry.course) + '</strong>'
-          + (meta ? '<span class="week-course-meta">' + escapeHtml(meta) + '</span>' : '') + '</div></div>';
-      }).join('') + '</div>';
-  }).join('') + '</div>';
+  tableHtml += '</tbody></table></div>';
+  box.innerHTML = tableHtml;
 }
 
 function sortScheduleEntries(entries) {
