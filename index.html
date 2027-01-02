@@ -90,6 +90,11 @@ nav{position:sticky;top:0;z-index:50;padding:10px 14px 11px;background:linear-gr
 .nav-inner a:hover{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 48%),linear-gradient(135deg,rgba(var(--primary-rgb),.24),rgba(var(--accent-rgb),.10));border-color:rgba(var(--primary-rgb),.55);color:var(--text);transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 7px 16px rgba(0,0,0,.18),0 0 16px rgba(var(--primary-rgb),.14);}
 .nav-inner a.active{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 48%),linear-gradient(135deg,var(--primary),var(--primary-dark));border-color:rgba(255,255,255,.36);color:var(--on-primary);font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 7px 18px rgba(var(--primary-rgb),.34),0 0 18px rgba(var(--accent-rgb),.16);}
 .nav-inner a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+.nav-mail-notice{display:flex;align-items:center;justify-content:center;gap:7px;width:fit-content;max-width:100%;margin:0 auto 8px;padding:6px 15px;border:1px solid rgba(255,255,255,.38);border-radius:999px;background:linear-gradient(135deg,#ff6b6b,#d9344e);color:#fff;font-size:12px;font-weight:700;line-height:1.4;letter-spacing:.4px;box-shadow:0 9px 24px rgba(217,52,78,.36),inset 0 1px 0 rgba(255,255,255,.34);transition:transform .2s ease,box-shadow .2s ease;animation:navMailPulse 2.8s ease-in-out infinite;}
+.nav-mail-notice:hover{transform:translateY(-1px);box-shadow:0 12px 28px rgba(217,52,78,.46),inset 0 1px 0 rgba(255,255,255,.4);}
+.nav-mail-notice:focus-visible{outline:2px solid #fff;outline-offset:3px;}
+.nav-mail-notice-ico{font-size:14px;line-height:1;}
+@keyframes navMailPulse{0%,100%{box-shadow:0 9px 24px rgba(217,52,78,.34),inset 0 1px 0 rgba(255,255,255,.34);}50%{box-shadow:0 11px 30px rgba(217,52,78,.52),0 0 0 4px rgba(217,52,78,.13),inset 0 1px 0 rgba(255,255,255,.42);}}
 .wrap{position:relative;z-index:2;max-width:1100px;margin:0 auto;padding:24px 16px 60px;}
 .card{border-radius:var(--radius);padding:22px;margin-bottom:24px;}
 .card-title{font-size:17px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px;}
@@ -445,6 +450,16 @@ body.feature-open,body.update-open{overflow:hidden;}
 .mail-card p{font-size:13px;line-height:1.75;color:var(--text-2);white-space:pre-wrap;word-break:break-word;}
 .mail-meta{margin-top:9px;font-size:11px;line-height:1.6;color:var(--text-2);}
 .mail-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);}
+.mail-reply-box{margin-top:12px;padding:12px 14px;border:1px solid rgba(var(--primary-rgb),.38);border-radius:12px;background:linear-gradient(135deg,rgba(var(--primary-rgb),.11),rgba(var(--accent-rgb),.04));}
+.mail-reply-box.is-appeal{border-color:rgba(var(--accent-rgb),.42);background:linear-gradient(135deg,rgba(var(--accent-rgb),.10),rgba(var(--primary-rgb),.04));}
+.mail-reply-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px;font-size:12px;font-weight:700;color:var(--primary);}
+.mail-reply-box.is-appeal .mail-reply-head{color:var(--accent);}
+.mail-reply-head time{font-size:11px;font-weight:400;color:var(--text-2);}
+.mail-reply-box p{color:var(--text);}
+.mail-reply-meta{margin-top:6px;font-size:11px;line-height:1.6;color:var(--text-2);}
+.mail-pill-pending{color:#fff;border-color:transparent;background:linear-gradient(135deg,#ff6b6b,#d9344e);box-shadow:0 3px 10px rgba(217,52,78,.28);}
+.mini-btn.mail-reply-btn{background:linear-gradient(135deg,rgba(var(--primary-rgb),.22),rgba(var(--accent-rgb),.12));border-color:rgba(var(--primary-rgb),.5);color:var(--text);font-weight:600;}
+.mini-btn.mail-reply-btn:hover{background:linear-gradient(135deg,var(--primary),var(--primary-dark));border-color:transparent;color:var(--on-primary);}
 .mail-appeal-box{margin-top:12px;padding:12px 14px;border:1px solid rgba(var(--accent-rgb),.35);border-radius:12px;background:rgba(var(--accent-rgb),.08);}
 .mail-appeal-title{font-size:12px;font-weight:700;letter-spacing:.5px;color:var(--accent);margin-bottom:5px;}
 .mail-appeal-box p{color:var(--text);}
@@ -625,6 +640,7 @@ body.exam-expanded-open{overflow:hidden;}
 /* ================= 手机端紧凑布局 ================= */
 @media(max-width:640px){
   nav{padding:7px 10px 8px;}
+  .nav-mail-notice{gap:5px;margin-bottom:6px;padding:5px 13px;font-size:11px;}
   .nav-inner{flex-wrap:nowrap;justify-content:flex-start;gap:5px;padding:5px;border-radius:18px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;}
   .nav-inner a{flex:0 0 auto;gap:4px;padding:8px 11px;font-size:12px;}
   .nav-ico{font-size:13px;}
@@ -740,6 +756,9 @@ body.exam-expanded-open{overflow:hidden;}
   .home-info-grid .card{height:350px;}
   .nav-inner a{padding:8px 10px;font-size:11.5px;}
 }
+@media(prefers-reduced-motion:reduce){
+  .nav-mail-notice{animation:none;}
+}
 </style>
 </head>
 <body class="intro-active">
@@ -815,6 +834,7 @@ body.exam-expanded-open{overflow:hidden;}
 </div>
 
 <nav aria-label="主导航">
+  <a class="nav-mail-notice" id="navMailAlert" href="#mailbox" hidden aria-live="polite"><span class="nav-mail-notice-ico" aria-hidden="true">📬</span><span>您有信件待处理</span></a>
   <div class="nav-inner" id="nav">
     <a href="#home" data-view="home"><span class="nav-ico" aria-hidden="true">🏠</span>首页</a>
     <a href="#album" data-view="album"><span class="nav-ico" aria-hidden="true">🖼️</span>班级相册</a>
@@ -1016,12 +1036,14 @@ body.exam-expanded-open{overflow:hidden;}
       <div class="card-title"><span class="bar"></span>班委信箱
         <span class="card-hint">心事有回音 · 件件有着落</span>
       </div>
-      <div class="mailbox-intro">想给班委提建议、说说心里话，或者反映班级里的小问题？写一封信吧。所有同学都可以写信，班委也可以给其他班委写信；信件只会出现在收件班委自己的信箱里。</div>
+      <div class="mailbox-intro">想给班委提建议、说说心里话，或者反映班级里的小问题？写一封信吧。所有同学都可以写信，班委也可以给其他班委写信；信件只会出现在收件班委自己的信箱里，班委会在信下回信，申诉由班长答复。</div>
       <div class="mailbox-rules">
         <span class="mail-rule">✍️ 全员可写信</span>
         <span class="mail-rule">🔒 仅收件班委可见</span>
         <span class="mail-rule">↩️ 可撤回 / 重新编辑</span>
         <span class="mail-rule">🚨 可向班长申诉</span>
+        <span class="mail-rule">📨 班委可回信</span>
+        <span class="mail-rule">📨 班长答复申诉</span>
       </div>
       <div class="mailbox-toolbar">
         <div class="role-note" id="mailboxRoleNote">登录后即可使用班委信箱。</div>
@@ -1117,6 +1139,13 @@ body.exam-expanded-open{overflow:hidden;}
         <label for="mailAppealReason"><span>申诉理由 <span class="required-star">*</span></span>
           <textarea id="mailAppealReason" maxlength="1000" placeholder="请说明需要班长介入的原因，班长会同时看到原信和申诉理由。"></textarea>
         </label>
+      </div>
+      <div id="mailReplyFields" hidden>
+        <div class="mail-original-summary" id="mailReplySummary"></div>
+        <label for="mailReplyBody"><span id="mailReplyLabel">回信内容 <span class="required-star">*</span></span>
+          <textarea id="mailReplyBody" maxlength="2000" placeholder="写下你的回信…"></textarea>
+        </label>
+        <div class="feature-hint" id="mailReplyHint">回信会显示在寄信人的信件下方。</div>
       </div>
       <div class="feature-form-actions">
         <button type="button" class="btn ghost" id="mailCancel">取消</button>
@@ -1239,7 +1268,7 @@ body.exam-expanded-open{overflow:hidden;}
     <ul class="update-list">
       <li><span class="update-num">1</span><div><strong>主题系统焕新</strong><p>14 款主题、节日与考试祝福，网站名区域、按钮和主题元素全面升级，元旦祝福自动带上年份。</p></div></li>
       <li><span class="update-num">2</span><div><strong>开场视频新增「跳过」按钮</strong><p>不想等片头？现在可以一键跳过，直接进入平台。</p></div></li>
-      <li><span class="update-num">3</span><div><strong>全新上线「班委信箱」</strong><p>写给指定班委，只有对应班委可见；支持撤回、重新编辑，也可以向班长提交申诉。</p></div></li>
+      <li><span class="update-num">3</span><div><strong>全新上线「班委信箱」</strong><p>写给指定班委，只有对应班委可见；支持撤回、重新编辑，也可以向班长提交申诉。班委收到待处理信件时，顶部导览会提示「您有信件待处理」；班委可直接回信，班长可答复申诉，寄信人可在原信下查看回信。</p></div></li>
       <li><span class="update-num">4</span><div><strong>首页新增「考试日历」</strong><p>由班长或学习委员维护，考试日期、时间、地点和备注一目了然。</p></div></li>
       <li><span class="update-num">5</span><div><strong>首页新增「本周课表」</strong><p>由班长或学习委员按日期录入，首页只展示本周课程；没有课时会提示「本周无课程安排」。</p></div></li>
       <li><span class="update-num">6</span><div><strong>班级相册升级</strong><p>相册时间显示年份，首页不再显示上传人；点击照片进入完整相册，可查看全部图片并下载，所有同学都能下载。</p></div></li>
@@ -1298,9 +1327,10 @@ const THEME_CACHE_KEY = 'class_platform_theme_v1';
 const THEME_POLL_MS = 20000;
 const SYSTEM_NOTICE_PREFIX = '__CLASS_';
 const MAILBOX_TITLE_PREFIX = '__CLASS_MAILBOX_V1__:';
+const MAILBOX_REPLY_TITLE_PREFIX = '__CLASS_MAILBOX_REPLY_V1__:';
 const EXAM_SETTING_TITLE = '__CLASS_EXAM_CALENDAR_V1__';
 const SCHEDULE_SETTING_TITLE = '__CLASS_CLASS_SCHEDULE_V1__';
-const UPDATE_NOTICE_KEY = 'class_platform_update_20270102_ui_summary';
+const UPDATE_NOTICE_KEY = 'class_platform_update_20270102_mailbox_reply';
 const LOGIN_REMEMBER_KEY = 'class_platform_remember_login_v1';
 const EXAM_COUNTDOWN_INTERVAL = 5000;
 const SCHEDULE_PERIODS = [
@@ -2089,7 +2119,9 @@ function parseMailboxRecord(row) {
     createdAt: row.created_at || '',
     updatedAt: data.updatedAt || row.created_at || '',
     editedAt: data.editedAt || '',
-    appeal
+    appeal,
+    reply: null,
+    appealReply: null
   };
 }
 
@@ -2147,7 +2179,39 @@ async function loadMailbox(options = {}) {
         if (letter) merged.set(String(letter.id), letter);
       });
     });
-    mailboxLetters = [...merged.values()].sort((a, b) => Number(b.id) - Number(a.id));
+    const letters = [...merged.values()].sort((a, b) => Number(b.id) - Number(a.id));
+    const relevantIds = new Set();
+    letters.forEach(letter => {
+      const visibleForReply = letter.senderId === viewerId
+        || (isCommittee && letter.status === 'active' && (letter.recipientId === viewerId || (isLeader && letter.appeal)));
+      if (visibleForReply) relevantIds.add(String(letter.id));
+    });
+    const replyTitles = [];
+    relevantIds.forEach(id => {
+      replyTitles.push(mailboxReplyTitleFor(id, 'reply'), mailboxReplyTitleFor(id, 'appeal'));
+    });
+    const replies = new Map();
+    if (replyTitles.length) {
+      const batches = [];
+      for (let i = 0; i < replyTitles.length; i += 40) batches.push(replyTitles.slice(i, i + 40));
+      const replyResults = await Promise.all(batches.map(titles => db.from('notices').select('*').in('title', titles)));
+      if (revision !== mailboxRevision || mailboxSaving || !currentUser || myId !== viewerId) return false;
+      replyResults.forEach(result => {
+        if (result.error) throw result.error;
+        (result.data || []).forEach(row => {
+          const reply = parseMailboxReplyRecord(row);
+          if (reply && relevantIds.has(reply.letterId)) replies.set(reply.letterId + ':' + reply.kind, reply);
+        });
+      });
+    }
+    mailboxLetters = letters.map(letter => {
+      const id = String(letter.id);
+      if (!relevantIds.has(id)) return letter;
+      return Object.assign({}, letter, {
+        reply: replies.get(id + ':reply') || null,
+        appealReply: replies.get(id + ':appeal') || null
+      });
+    });
     mailboxLoaded = true;
     renderMailbox();
     return true;
@@ -2180,16 +2244,104 @@ function getSentLetters() {
     .sort((a, b) => Number(b.id) - Number(a.id));
 }
 
+function mailboxReplyTitleFor(letterId, kind) {
+  return MAILBOX_REPLY_TITLE_PREFIX + String(letterId || '') + ':' + (kind === 'appeal' ? 'appeal' : 'reply');
+}
+
+function parseMailboxReplyRecord(row) {
+  let data;
+  try {
+    data = JSON.parse(String((row && row.content) || ''));
+  } catch (e) {
+    return null;
+  }
+  if (!data || data.version !== 1) return null;
+  const kind = data.replyType === 'appeal' ? 'appeal' : 'reply';
+  const letterId = String(data.letterId || '').trim();
+  const body = String(data.body || '').trim();
+  const authorId = String(data.authorId || (row && row.publisher_id) || '').trim();
+  if (!letterId || !body || !authorId) return null;
+  const authorName = String(data.authorName || (row && row.publisher_name) || '').trim();
+  return {
+    id: row.id,
+    letterId,
+    kind,
+    body,
+    authorId,
+    authorName: authorName || (kind === 'appeal' ? '班长' : '班委'),
+    createdAt: String(data.createdAt || row.created_at || ''),
+    updatedAt: String(data.updatedAt || data.createdAt || row.created_at || '')
+  };
+}
+
+function isMailboxReplyPending(reply, referenceTime) {
+  if (!reply || !String(reply.body || '').trim()) return true;
+  const reference = Date.parse(referenceTime || '');
+  const repliedAt = Date.parse(reply.updatedAt || reply.createdAt || '');
+  if (!Number.isFinite(reference) || !Number.isFinite(repliedAt)) return false;
+  return repliedAt < reference;
+}
+
+function mailboxPendingKindFor(letter) {
+  if (!isCommittee || !letter || letter.status !== 'active') return '';
+  if (letter.recipientId === myId) return 'reply';
+  if (isLeader && letter.appeal) return 'appeal';
+  return '';
+}
+
+function isMailboxLetterPending(letter) {
+  const kind = mailboxPendingKindFor(letter);
+  if (!kind) return false;
+  if (kind === 'appeal') return isMailboxReplyPending(letter.appealReply, letter.appeal && letter.appeal.createdAt);
+  return isMailboxReplyPending(letter.reply, letter.editedAt || letter.createdAt);
+}
+
+function getPendingMailboxLetters() {
+  if (!currentUser || !isCommittee || !mailboxLoaded) return [];
+  return getInboxLetters().filter(isMailboxLetterPending);
+}
+
+function updateMailboxPendingNotice() {
+  const notice = document.getElementById('navMailAlert');
+  if (!notice) return;
+  const count = getPendingMailboxLetters().length;
+  notice.hidden = count === 0;
+  if (count) {
+    notice.title = '共 ' + count + ' 封待处理信件';
+    notice.setAttribute('aria-label', '您有信件待处理，共 ' + count + ' 封');
+  } else {
+    notice.removeAttribute('title');
+    notice.setAttribute('aria-label', '您有信件待处理');
+  }
+}
+
+function mailboxReplyHtml(reply, kind) {
+  if (!reply || !String(reply.body || '').trim()) return '';
+  const appeal = kind === 'appeal';
+  const label = appeal ? '⚖️ 班长申诉回信' : '📨 班委回信';
+  const time = fmtTime(reply.updatedAt || reply.createdAt || '');
+  return '<div class="mail-reply-box' + (appeal ? ' is-appeal' : '') + '">'
+    + '<div class="mail-reply-head"><span>' + label + '</span>'
+    + (time ? '<time>' + escapeHtml(time) + '</time>' : '') + '</div>'
+    + '<p>' + escapeHtml(reply.body) + '</p>'
+    + '<div class="mail-reply-meta">回信人：' + escapeHtml(reply.authorName || (appeal ? '班长' : '班委')) + '</div>'
+    + '</div>';
+}
+
 function mailboxLetterHtml(letter, box) {
   const inbox = box === 'inbox';
   const active = letter.status === 'active';
-  const monitorAppeal = inbox && isLeader && letter.appeal;
+  const originalRecipient = inbox && letter.recipientId === myId;
+  const monitorAppeal = inbox && isLeader && !!letter.appeal && !originalRecipient;
+  const pendingKind = inbox ? mailboxPendingKindFor(letter) : '';
+  const pending = inbox && isMailboxLetterPending(letter);
   const classes = 'mail-card' + (monitorAppeal ? ' is-appeal' : '');
   let head = '<div class="mail-card-head">';
   if (inbox) {
     head += '<span class="mail-direction">来自 ' + escapeHtml(letter.senderName) + '</span>'
       + '<span class="mail-pill mail-pill-muted">寄给 ' + escapeHtml(letter.recipientName) + '</span>';
     if (monitorAppeal) head += '<span class="mail-pill mail-pill-appeal">班长申诉</span>';
+    if (pending) head += '<span class="mail-pill mail-pill-pending">' + (pendingKind === 'appeal' ? '待答复申诉' : '待回信') + '</span>';
   } else {
     head += '<span class="mail-direction">寄给 ' + escapeHtml(letter.recipientName) + '</span>';
     if (!active) head += '<span class="mail-pill mail-pill-muted">已撤回</span>';
@@ -2215,9 +2367,29 @@ function mailboxLetterHtml(letter, box) {
       + ' · 原信主题：' + escapeHtml(letter.subject)
       + (letter.appeal.createdAt ? ' · 申诉时间：' + escapeHtml(fmtTime(letter.appeal.createdAt)) : '')
       + '</small></div>';
+    html += mailboxReplyHtml(letter.appealReply, 'appeal');
   }
   if (!inbox && letter.appeal) {
     html += '<div class="mail-meta">申诉理由：' + escapeHtml(letter.appeal.reason) + '</div>';
+  }
+  if (originalRecipient) {
+    html += mailboxReplyHtml(letter.reply, 'reply');
+  }
+  if (!inbox) {
+    html += mailboxReplyHtml(letter.reply, 'reply');
+    html += mailboxReplyHtml(letter.appealReply, 'appeal');
+  }
+  if (inbox && active) {
+    let actions = '';
+    if (originalRecipient && (!letter.reply || letter.reply.authorId === myId)) {
+      actions += '<button type="button" class="mini-btn mail-reply-btn" data-mail-reply="' + escapeHtml(String(letter.id))
+        + '" data-mail-reply-kind="reply">' + (letter.reply ? '修改回信' : '回信') + '</button>';
+    }
+    if (isLeader && letter.appeal && !originalRecipient && (!letter.appealReply || letter.appealReply.authorId === myId)) {
+      actions += '<button type="button" class="mini-btn mail-reply-btn" data-mail-reply="' + escapeHtml(String(letter.id))
+        + '" data-mail-reply-kind="appeal">' + (letter.appealReply ? '修改申诉回信' : '申诉回信') + '</button>';
+    }
+    if (actions) html += '<div class="mail-actions">' + actions + '</div>';
   }
   if (!inbox && active) {
     const leader = getLeaderMember();
@@ -2241,6 +2413,7 @@ function renderMailbox() {
   const sentHint = document.getElementById('mailboxSentHint');
   const composeBtn = document.getElementById('mailOpenCompose');
   if (!inboxCard || !inboxList || !sentList) return;
+  updateMailboxPendingNotice();
 
   if (!currentUser) {
     inboxCard.style.display = 'none';
@@ -2255,8 +2428,8 @@ function renderMailbox() {
   if (composeBtn) composeBtn.disabled = false;
   if (roleNote) {
     roleNote.textContent = isCommittee
-      ? (isLeader ? '你是班长，可以给其他班委写信，也能收到寄给你的信，以及同学提交的班长申诉。' : '你可以给其他班委写信，也可以查看寄给你本人的信；收件内容只有你本人可以看到。')
-      : '你可以选择任意一位班委写信，信件内容只有收件班委可以看到。';
+      ? (isLeader ? '你是班长，可以给其他班委写信，也能收到寄给你的信，以及同学提交的班长申诉；收到待处理信件时顶部会提示，你可以回信或答复申诉。' : '你可以给其他班委写信，也可以查看寄给你本人的信并回信；收件内容只有你本人可以看到。')
+      : '你可以选择任意一位班委写信，信件内容只有收件班委可以看到；班委回信后，会显示在你寄出的信件下方。';
   }
   inboxCard.style.display = isCommittee ? '' : 'none';
   const loading = '<div class="feature-empty">正在读取信箱…</div>';
@@ -2290,17 +2463,36 @@ function openMailComposer(mode, letterId) {
     return;
   }
   if (mailboxSaving) return;
-  mode = mode === 'edit' || mode === 'appeal' ? mode : 'new';
+  const replyMode = mode === 'reply' || mode === 'appealReply';
+  mode = mode === 'edit' || mode === 'appeal' || replyMode ? mode : 'new';
   let letter = null;
   let leader = null;
   if (mode !== 'new') {
     letter = mailboxLetters.find(item => String(item.id) === String(letterId));
-    if (!letter || letter.senderId !== myId) {
+    if (!letter) {
       showToast('找不到这封信，请刷新后重试', 'error');
       return;
     }
+    if (!replyMode && letter.senderId !== myId) {
+      showToast('只能操作自己寄出的信件', 'error');
+      return;
+    }
     if (letter.status !== 'active') {
-      showToast('已撤回的信件不能再编辑或申诉', 'warning');
+      showToast('已撤回的信件不能再操作', 'warning');
+      return;
+    }
+  }
+  if (replyMode) {
+    if (!isCommittee) {
+      showToast('仅收件班委可以回信', 'warning');
+      return;
+    }
+    if (mode === 'reply' && letter.recipientId !== myId) {
+      showToast('只有收件班委可以回复这封信', 'warning');
+      return;
+    }
+    if (mode === 'appealReply' && (!isLeader || !letter.appeal)) {
+      showToast('只有班长可以答复这封申诉', 'warning');
       return;
     }
   }
@@ -2324,19 +2516,27 @@ function openMailComposer(mode, letterId) {
   mailEditingLetterId = letter ? letter.id : null;
   const composeFields = document.getElementById('mailComposeFields');
   const appealFields = document.getElementById('mailAppealFields');
+  const replyFields = document.getElementById('mailReplyFields');
   const recipient = document.getElementById('mailRecipient');
   const subject = document.getElementById('mailSubject');
   const content = document.getElementById('mailContent');
   const reason = document.getElementById('mailAppealReason');
   const summary = document.getElementById('mailOriginalSummary');
+  const replySummary = document.getElementById('mailReplySummary');
+  const replyBody = document.getElementById('mailReplyBody');
+  const replyLabel = document.getElementById('mailReplyLabel');
+  const replyHint = document.getElementById('mailReplyHint');
   const title = document.getElementById('mailModalTitle');
   const sub = document.getElementById('mailModalSub');
   const hint = document.getElementById('mailRecipientHint');
   const submit = document.getElementById('mailSubmit');
-  if (!composeFields || !appealFields || !recipient || !subject || !content || !reason || !summary || !title || !sub || !submit) return;
+  if (!composeFields || !appealFields || !replyFields || !recipient || !subject || !content || !reason || !summary
+    || !replySummary || !replyBody || !replyLabel || !replyHint || !title || !sub || !submit) return;
 
-  composeFields.hidden = mode === 'appeal';
   appealFields.hidden = mode !== 'appeal';
+  replyFields.hidden = !replyMode;
+  composeFields.hidden = mode !== 'new' && mode !== 'edit';
+  const existingReply = mode === 'reply' ? letter.reply : (mode === 'appealReply' ? letter.appealReply : null);
   if (mode === 'appeal') {
     title.textContent = '班长申诉';
     sub.textContent = '写下申诉理由，班长会同时收到原信和申诉理由。';
@@ -2345,6 +2545,27 @@ function openMailComposer(mode, letterId) {
       + '<span>原信内容：' + escapeHtml(letter.body) + '</span>';
     reason.value = '';
     submit.textContent = '提交申诉';
+  } else if (replyMode) {
+    title.textContent = existingReply
+      ? (mode === 'reply' ? '修改回信' : '修改申诉回信')
+      : (mode === 'reply' ? '给同学回信' : '申诉回信');
+    sub.textContent = mode === 'reply'
+      ? '回信会显示在同学寄出的信件下方，寄信人可以看到。'
+      : '答复会显示在申诉人的信件下方，用于反馈申诉处理结果。';
+    let replySummaryHtml = '<strong>' + escapeHtml(letter.subject) + '</strong>'
+      + '<span>寄信人：' + escapeHtml(letter.senderName) + '</span>'
+      + '<span>原信收件班委：' + escapeHtml(letter.recipientName) + '</span>';
+    if (mode === 'appealReply' && letter.appeal) {
+      replySummaryHtml += '<span>申诉理由：' + escapeHtml(letter.appeal.reason) + '</span>';
+    }
+    replySummaryHtml += '<span>原信内容：' + escapeHtml(letter.body) + '</span>';
+    replySummary.innerHTML = replySummaryHtml;
+    replyLabel.innerHTML = (mode === 'reply' ? '回信内容' : '申诉答复') + ' <span class="required-star">*</span>';
+    replyBody.value = existingReply ? existingReply.body : '';
+    replyHint.textContent = mode === 'reply'
+      ? '回信会显示在寄信人的信件下方，寄信人可以看到。'
+      : '答复会显示在申诉人的信件下方，用于反馈申诉处理结果。';
+    submit.textContent = existingReply ? '保存修改' : (mode === 'reply' ? '寄出回信' : '寄出答复');
   } else if (mode === 'edit') {
     title.textContent = '重新编辑信件';
     sub.textContent = '修改后会更新收件班委看到的内容，收件班委保持不变。';
@@ -2376,6 +2597,7 @@ function openMailComposer(mode, letterId) {
   document.body.classList.add('feature-open');
   setTimeout(() => {
     if (mode === 'appeal') reason.focus();
+    else if (replyMode) replyBody.focus();
     else if (mode === 'edit') subject.focus();
     else recipient.focus();
   }, 80);
@@ -2400,6 +2622,7 @@ async function submitMailForm(event) {
   }
   if (mailboxSaving) return;
   const mode = mailModalMode;
+  const replyMode = mode === 'reply' || mode === 'appealReply';
   const submitBtn = document.getElementById('mailSubmit');
   let letter = null;
   let recipientId = '';
@@ -2407,15 +2630,20 @@ async function submitMailForm(event) {
   let subject = '';
   let body = '';
   let appealReason = '';
+  let replyBodyText = '';
 
   if (mode !== 'new') {
     letter = mailboxLetters.find(item => String(item.id) === String(mailEditingLetterId));
-    if (!letter || letter.senderId !== myId) {
+    if (!letter) {
       showToast('找不到这封信，请刷新后重试', 'error');
       return;
     }
+    if (!replyMode && letter.senderId !== myId) {
+      showToast('只能操作自己寄出的信件', 'error');
+      return;
+    }
     if (letter.status !== 'active') {
-      showToast('已撤回的信件不能再编辑或申诉', 'warning');
+      showToast('已撤回的信件不能再操作', 'warning');
       return;
     }
   }
@@ -2431,6 +2659,26 @@ async function submitMailForm(event) {
     const leader = getLeaderMember();
     if (isLeader || !leader || letter.recipientId === leader.student_id || letter.appeal) {
       showToast('这封信当前无法提交班长申诉', 'warning');
+      return;
+    }
+  } else if (replyMode) {
+    const replyEl = document.getElementById('mailReplyBody');
+    replyBodyText = replyEl ? replyEl.value.trim() : '';
+    if (!replyBodyText) {
+      showToast('请填写回信内容', 'error');
+      if (replyEl) replyEl.focus();
+      return;
+    }
+    if (!isCommittee) {
+      showToast('仅收件班委可以回信', 'warning');
+      return;
+    }
+    if (mode === 'reply' && letter.recipientId !== myId) {
+      showToast('只有收件班委可以回复这封信', 'warning');
+      return;
+    }
+    if (mode === 'appealReply' && (!isLeader || !letter.appeal)) {
+      showToast('只有班长可以答复这封申诉', 'warning');
       return;
     }
   } else {
@@ -2490,6 +2738,41 @@ async function submitMailForm(event) {
       if (error) throw error;
       if (!data || !data.length) throw new Error('没有找到可以申诉的信件');
       successMessage = '申诉已提交，班长会收到原信和申诉理由';
+    } else if (replyMode) {
+      const kind = mode === 'reply' ? 'reply' : 'appeal';
+      const existingReply = kind === 'reply' ? letter.reply : letter.appealReply;
+      const now = new Date().toISOString();
+      const replyTitle = mailboxReplyTitleFor(letter.id, kind);
+      const replyPayload = {
+        version: 1,
+        letterId: String(letter.id),
+        replyType: kind,
+        body: replyBodyText,
+        authorId: myId,
+        authorName: myName,
+        createdAt: existingReply && existingReply.createdAt ? existingReply.createdAt : now,
+        updatedAt: now
+      };
+      const { data: updatedRows, error: updateError } = await db
+        .from('notices')
+        .update({ content: JSON.stringify(replyPayload), publisher_name: myName })
+        .eq('title', replyTitle)
+        .eq('publisher_id', myId)
+        .select('id');
+      if (updateError) throw updateError;
+      if (!updatedRows || !updatedRows.length) {
+        const { error: insertError } = await db.from('notices').insert({
+          type: 'daily',
+          title: replyTitle,
+          content: JSON.stringify(replyPayload),
+          publisher_id: myId,
+          publisher_name: myName
+        });
+        if (insertError) throw insertError;
+      }
+      successMessage = kind === 'reply'
+        ? (existingReply ? '回信已更新' : '回信已寄出，寄信人可以看到')
+        : (existingReply ? '申诉回信已更新' : '申诉回信已寄出，申诉人可以看到');
     } else if (mode === 'edit') {
       const now = new Date().toISOString();
       const updated = Object.assign({}, letter, {
@@ -5391,6 +5674,11 @@ function bindEvents() {
       const appealBtn = e.target.closest('[data-mail-appeal]');
       if (appealBtn) {
         openMailComposer('appeal', appealBtn.dataset.mailAppeal);
+        return;
+      }
+      const replyBtn = e.target.closest('[data-mail-reply]');
+      if (replyBtn) {
+        openMailComposer(replyBtn.dataset.mailReplyKind === 'appeal' ? 'appealReply' : 'reply', replyBtn.dataset.mailReply);
         return;
       }
       const withdrawBtn = e.target.closest('[data-mail-withdraw]');
